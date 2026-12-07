@@ -7,7 +7,7 @@
   <meta name="description" content="Book affordable one-way and round-trip outstation taxis across Tamil Nadu. Sedan from ₹14/km and SUV from ₹19/km. Call +91 95859 51177.">
   <meta name="theme-color" content="#0b162c">
   <style>
-    :root{--navy:#0b162c;--navy2:#152547;--gold:#fbbf24;--gold2:#f59e0b;--cream:#fff8e7;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--green:#16a34a;--white:#fff;--shadow:0 12px 30px rgba(11,22,44,.12)}
+    :root{--navy:#0b162c;--navy2:#152547;--gold:#fbbf24;--gold2:#f59e0b;--cream:#fff8e7;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--green:#16a34a;--blue:#2563eb;--white:#fff;--shadow:0 12px 30px rgba(11,22,44,.12)}
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
     body{font-family:Arial,Helvetica,sans-serif;background:#f8fafc;color:var(--ink);line-height:1.6}
@@ -31,9 +31,10 @@
     .highlight{background:#ffffff10;border:1px solid #ffffff20;padding:11px 13px;border-radius:9px;font-weight:700;font-size:14px}
     .highlight b{color:var(--gold);margin-right:7px}
     .actions{display:flex;flex-wrap:wrap;gap:12px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:9px;padding:12px 17px;font-weight:800;cursor:pointer}
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:9px;padding:12px 17px;font-weight:800;cursor:pointer;font-size:14px}
     .btn-light{background:#fff;color:var(--navy)}
     .btn-green{background:var(--green);color:#fff}
+    .btn-blue{background:var(--blue);color:#fff}
     .btn-gold{background:linear-gradient(135deg,#fde68a,var(--gold2));color:var(--navy)}
     .booking{background:#fff;color:var(--ink);border-top:5px solid var(--gold);border-radius:17px;padding:25px;box-shadow:0 22px 50px #0005}
     .booking h2{color:var(--navy);font-size:23px}
@@ -48,6 +49,7 @@
     input:focus,select:focus{outline:2px solid #fbbf2466;border-color:var(--gold2)}
     .hidden{display:none!important}
     .full{width:100%}
+    .submit-group{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
     .note{font-size:12px;color:var(--muted);margin-top:9px}
     section{padding:62px 20px}
     .container{max-width:1180px;margin:auto}
@@ -86,10 +88,10 @@
     footer p,footer a{font-size:14px;color:#cbd5e1;text-decoration:none;display:block;margin:6px 0}
     .copyright{max-width:1180px;margin:auto;border-top:1px solid #ffffff20;padding-top:16px;text-align:center;font-size:12px;color:#94a3b8}
     .floatbar{position:fixed;right:16px;bottom:16px;z-index:15;display:flex;flex-direction:column;gap:9px}
-    .floatbar a{border-radius:30px;padding:11px 15px;text-decoration:none;color:#fff;font-weight:800;box-shadow:0 5px 16px #0004;font-size:13px}
-    .float-wa{background:var(--green)}.float-call{background:var(--navy);border:2px solid var(--gold);color:var(--gold)!important}
+    .floatbar a{border-radius:30px;padding:11px 15px;text-decoration:none;color:#fff;font-weight:800;box-shadow:0 5px 16px #0004;font-size:13px;text-align:center}
+    .float-wa{background:var(--green)}.float-mail{background:var(--blue)}.float-call{background:var(--navy);border:2px solid var(--gold);color:var(--gold)!important}
     @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.tariffs{grid-template-columns:repeat(2,1fr)}.navlinks{gap:12px}.navlinks li:not(:last-child){display:none}}
-    @media(max-width:600px){.nav{padding:9px 14px}.navlinks{display:none}.hero{padding:40px 15px}.booking{padding:19px}.form-row,.calc-box{grid-template-columns:1fr}.tariffs,.routes{grid-template-columns:1fr}.section-head h2{font-size:27px}section{padding:45px 15px}.footer-grid{grid-template-columns:1fr;gap:20px}.highlights{gap:7px}.highlight{font-size:12px;padding:9px}.floatbar{right:10px;bottom:10px}.floatbar a{padding:9px 12px}}
+    @media(max-width:600px){.nav{padding:9px 14px}.navlinks{display:none}.hero{padding:40px 15px}.booking{padding:19px}.form-row,.calc-box,.submit-group{grid-template-columns:1fr}.tariffs,.routes{grid-template-columns:1fr}.section-head h2{font-size:27px}section{padding:45px 15px}.footer-grid{grid-template-columns:1fr;gap:20px}.highlights{gap:7px}.highlight{font-size:12px;padding:9px}.floatbar{right:10px;bottom:10px}.floatbar a{padding:9px 12px}}
   </style>
 </head>
 <body>
@@ -99,10 +101,7 @@
       <span class="brand-mark">1</span><span>TRIP ONE WAY<small>CABS</small></span>
     </a>
     <ul class="navlinks">
-      <li><a href="#tariff">Tariff</a></li>
-      <li><a href="#calculator">Fare Calculator</a></li>
-      <li><a href="#routes">Popular Routes</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#tariff">Tariff</a></li><li><a href="#calculator">Fare Calculator</a></li><li><a href="#routes">Popular Routes</a></li><li><a href="#contact">Contact</a></li>
       <li><a class="nav-call" href="tel:+919585951177">Call +91 95859 51177</a></li>
     </ul>
   </nav>
@@ -112,24 +111,25 @@
 <section class="hero" id="home">
   <div class="hero-grid">
     <div>
-      <span class="eyebrow">24/7 TAMIL NADU OUTSTATION DROP TAXI</span>
+      <span class="eyebrow">24/7 CUSTOMER SERVICE · OUTSTATION DROP TAXI</span>
       <h1>Pay Only For <span>One Way.</span><br>Travel With Comfort.</h1>
-      <p class="hero-copy">Book dependable outstation cabs across Tamil Nadu and selected nearby destinations. One-way drop and round-trip services with clear fare details.</p>
+      <p class="hero-copy">Book dependable outstation cabs across Tamil Nadu and selected nearby destinations with 24/7 customer service support. One-way drop and round-trip services with clear fare details.</p>
       <div class="highlights">
+        <div class="highlight"><b>✓</b> 24/7 Customer Service</div>
         <div class="highlight"><b>✓</b> One-Way Sedan ₹14/km</div>
         <div class="highlight"><b>✓</b> One-Way SUV ₹19/km</div>
-        <div class="highlight"><b>✓</b> Clear fare breakdown</div>
         <div class="highlight"><b>✓</b> Doorstep pickup</div>
       </div>
       <div class="actions">
         <a class="btn btn-light" href="tel:+919585951177">☎ Call +91 95859 51177</a>
         <a class="btn btn-green" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20would%20like%20a%20cab%20quote." target="_blank" rel="noopener">WhatsApp Booking</a>
+        <a class="btn btn-blue" href="mailto:triponewaycabs@gmail.com?subject=Cab%20Booking%20Enquiry%20-%20TRIP%20ONE%20WAY%20CABS">Email Booking</a>
       </div>
     </div>
 
     <div class="booking" id="book">
       <h2>Book Your Cab</h2>
-      <p class="sub">Submit your trip details directly to our WhatsApp booking desk.</p>
+      <p class="sub">Submit your trip details directly via WhatsApp or Email to our 24/7 customer service desk.</p>
       <div class="trip-toggle" role="group" aria-label="Trip type">
         <button type="button" id="btnOneWay" class="active" aria-pressed="true">One-Way Drop</button>
         <button type="button" id="btnTwoWay" aria-pressed="false">Round Trip</button>
@@ -137,8 +137,122 @@
       <form id="bookingForm">
         <input type="hidden" id="tripType" value="One-Way Drop">
         <div class="form-row">
-          <div class="field"><label for="pickup">Pickup city / location *</label><input id="pickup" name="pickup" type="text" placeholder="e.g. Madurai" required maxlength="100"></div>
-          <div class="field"><label for="drop">Drop city / location *</label><input id="drop" name="drop" type="text" placeholder="e.g. Chennai" required maxlength="100"></div>
+          <div class="field">
+            <label for="pickup">Pickup city *</label>
+            <select id="pickup" name="pickup" required>
+              <option value="" disabled selected>Select Pickup City</option>
+              <option value="Ariyalur">Ariyalur</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Chengalpattu">Chengalpattu</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Coimbatore">Coimbatore</option>
+              <option value="Cuddalore">Cuddalore</option>
+              <option value="Dharmapuri">Dharmapuri</option>
+              <option value="Dindigul">Dindigul</option>
+              <option value="Erode">Erode</option>
+              <option value="Hosur">Hosur</option>
+              <option value="Kallakurichi">Kallakurichi</option>
+              <option value="Kanchipuram">Kanchipuram</option>
+              <option value="Kanyakumari">Kanyakumari</option>
+              <option value="Karaikudi">Karaikudi</option>
+              <option value="Karur">Karur</option>
+              <option value="Kodaikanal">Kodaikanal</option>
+              <option value="Krishnagiri">Krishnagiri</option>
+              <option value="Kumbakonam">Kumbakonam</option>
+              <option value="Madurai">Madurai</option>
+              <option value="Mayiladuthurai">Mayiladuthurai</option>
+              <option value="Munnar">Munnar</option>
+              <option value="Nagapattinam">Nagapattinam</option>
+              <option value="Nagercoil">Nagercoil</option>
+              <option value="Namakkal">Namakkal</option>
+              <option value="Ooty">Ooty</option>
+              <option value="Palani">Palani</option>
+              <option value="Perambalur">Perambalur</option>
+              <option value="Pollachi">Pollachi</option>
+              <option value="Puducherry">Puducherry</option>
+              <option value="Pudukkottai">Pudukkottai</option>
+              <option value="Rajapalayam">Rajapalayam</option>
+              <option value="Ramanathapuram">Ramanathapuram</option>
+              <option value="Rameswaram">Rameswaram</option>
+              <option value="Ranipet">Ranipet</option>
+              <option value="Salem">Salem</option>
+              <option value="Sivaganga">Sivaganga</option>
+              <option value="Sivakasi">Sivakasi</option>
+              <option value="Tenkasi">Tenkasi</option>
+              <option value="Thanjavur">Thanjavur</option>
+              <option value="Theni">Theni</option>
+              <option value="Thoothukudi">Thoothukudi</option>
+              <option value="Tiruchirappalli (Trichy)">Tiruchirappalli (Trichy)</option>
+              <option value="Tirunelveli">Tirunelveli</option>
+              <option value="Tirupathur">Tirupathur</option>
+              <option value="Tiruppur">Tiruppur</option>
+              <option value="Tiruvallur">Tiruvallur</option>
+              <option value="Tiruvannamalai">Tiruvannamalai</option>
+              <option value="Tiruvarur">Tiruvarur</option>
+              <option value="Vedasandur">Vedasandur</option>
+              <option value="Vellore">Vellore</option>
+              <option value="Viluppuram">Viluppuram</option>
+              <option value="Virudhunagar">Virudhunagar</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="drop">Drop city *</label>
+            <select id="drop" name="drop" required>
+              <option value="" disabled selected>Select Drop City</option>
+              <option value="Ariyalur">Ariyalur</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Chengalpattu">Chengalpattu</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Coimbatore">Coimbatore</option>
+              <option value="Cuddalore">Cuddalore</option>
+              <option value="Dharmapuri">Dharmapuri</option>
+              <option value="Dindigul">Dindigul</option>
+              <option value="Erode">Erode</option>
+              <option value="Hosur">Hosur</option>
+              <option value="Kallakurichi">Kallakurichi</option>
+              <option value="Kanchipuram">Kanchipuram</option>
+              <option value="Kanyakumari">Kanyakumari</option>
+              <option value="Karaikudi">Karaikudi</option>
+              <option value="Karur">Karur</option>
+              <option value="Kodaikanal">Kodaikanal</option>
+              <option value="Krishnagiri">Krishnagiri</option>
+              <option value="Kumbakonam">Kumbakonam</option>
+              <option value="Madurai">Madurai</option>
+              <option value="Mayiladuthurai">Mayiladuthurai</option>
+              <option value="Munnar">Munnar</option>
+              <option value="Nagapattinam">Nagapattinam</option>
+              <option value="Nagercoil">Nagercoil</option>
+              <option value="Namakkal">Namakkal</option>
+              <option value="Ooty">Ooty</option>
+              <option value="Palani">Palani</option>
+              <option value="Perambalur">Perambalur</option>
+              <option value="Pollachi">Pollachi</option>
+              <option value="Puducherry">Puducherry</option>
+              <option value="Pudukkottai">Pudukkottai</option>
+              <option value="Rajapalayam">Rajapalayam</option>
+              <option value="Ramanathapuram">Ramanathapuram</option>
+              <option value="Rameswaram">Rameswaram</option>
+              <option value="Ranipet">Ranipet</option>
+              <option value="Salem">Salem</option>
+              <option value="Sivaganga">Sivaganga</option>
+              <option value="Sivakasi">Sivakasi</option>
+              <option value="Tenkasi">Tenkasi</option>
+              <option value="Thanjavur">Thanjavur</option>
+              <option value="Theni">Theni</option>
+              <option value="Thoothukudi">Thoothukudi</option>
+              <option value="Tiruchirappalli (Trichy)">Tiruchirappalli (Trichy)</option>
+              <option value="Tirunelveli">Tirunelveli</option>
+              <option value="Tirupathur">Tirupathur</option>
+              <option value="Tiruppur">Tiruppur</option>
+              <option value="Tiruvallur">Tiruvallur</option>
+              <option value="Tiruvannamalai">Tiruvannamalai</option>
+              <option value="Tiruvarur">Tiruvarur</option>
+              <option value="Vedasandur">Vedasandur</option>
+              <option value="Vellore">Vellore</option>
+              <option value="Viluppuram">Viluppuram</option>
+              <option value="Virudhunagar">Virudhunagar</option>
+            </select>
+          </div>
         </div>
         <div class="form-row">
           <div class="field"><label for="date">Pickup date *</label><input id="date" name="date" type="date" required></div>
@@ -154,8 +268,11 @@
           </div>
           <div class="field"><label for="phone">Mobile number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" required title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9."></div>
         </div>
-        <button class="btn btn-gold full" type="submit">Send Booking Request on WhatsApp →</button>
-        <p class="note">Your booking is a request, not a confirmed reservation. Our team will contact you to confirm availability and final pricing.</p>
+        <div class="submit-group">
+          <button class="btn btn-green full" type="button" id="btnSubmitWhatsapp">Book via WhatsApp →</button>
+          <button class="btn btn-blue full" type="button" id="btnSubmitEmail">Book via Email →</button>
+        </div>
+        <p class="note">Your booking is a request, not a confirmed reservation. Our 24/7 customer service team will contact you to confirm availability and final pricing.</p>
       </form>
     </div>
   </div>
@@ -222,7 +339,7 @@
       <article class="route"><div><h3>Madurai → Rameswaram</h3><p>Approx. 175 km · Sedan from ₹2,850</p></div><button type="button" data-from="Madurai" data-to="Rameswaram">Book</button></article>
       <article class="route"><div><h3>Madurai → Kodaikanal</h3><p>Approx. 115 km · Sedan from ₹2,220*</p></div><button type="button" data-from="Madurai" data-to="Kodaikanal">Book</button></article>
       <article class="route"><div><h3>Dindigul → Chennai</h3><p>Approx. 420 km · Sedan from ₹6,280</p></div><button type="button" data-from="Dindigul" data-to="Chennai">Book</button></article>
-      <article class="route"><div><h3>Trichy → Bengaluru</h3><p>Approx. 340 km · Sedan from ₹5,160</p></div><button type="button" data-from="Trichy" data-to="Bengaluru">Book</button></article>
+      <article class="route"><div><h3>Trichy → Bengaluru</h3><p>Approx. 340 km · Sedan from ₹5,160</p></div><button type="button" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru">Book</button></article>
     </div>
     <p class="note" style="text-align:center;margin-top:16px">*Route fares are indicative estimates using the 130 km one-way minimum and exclude toll, parking and permit charges. Actual route distance and final quote may vary.</p>
   </div>
@@ -231,16 +348,17 @@
 
 <footer id="contact">
   <div class="footer-grid">
-    <div><h3>TRIP ONE WAY CABS</h3><p>Your outstation and drop taxi booking service across Tamil Nadu and selected nearby destinations. Contact us to check vehicle availability and confirm your fare.</p></div>
+    <div><h3>TRIP ONE WAY CABS</h3><p>Your outstation and drop taxi booking service across Tamil Nadu and selected nearby destinations. Contact our 24/7 customer service team to check vehicle availability and confirm your fare.</p></div>
     <div><h3>Quick Links</h3><a href="#book">Book a Cab</a><a href="#tariff">Tariff</a><a href="#calculator">Fare Calculator</a><a href="#routes">Popular Routes</a></div>
-    <div><h3>24/7 Booking Desk</h3><a href="tel:+919585951177">☎ +91 95859 51177</a><a href="https://wa.me/919585951177" target="_blank" rel="noopener">WhatsApp: +91 95859 51177</a><a href="mailto:triponewaycabs@gmail.com">triponewaycabs@gmail.com</a></div>
+    <div><h3>24/7 Customer Service</h3><a href="tel:+919585951177">☎ +91 95859 51177</a><a href="https://wa.me/919585951177" target="_blank" rel="noopener">WhatsApp: +91 95859 51177</a><a href="mailto:triponewaycabs@gmail.com">triponewaycabs@gmail.com</a></div>
   </div>
   <div class="copyright">© <span id="year">2026</span> TRIP ONE WAY CABS. All Rights Reserved.</div>
 </footer>
 
 <div class="floatbar">
   <a class="float-wa" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20need%20a%20taxi%20quote." target="_blank" rel="noopener">WhatsApp</a>
-  <a class="float-call" href="tel:+919585951177">Call Now</a>
+  <a class="float-mail" href="mailto:triponewaycabs@gmail.com?subject=Cab%20Booking%20Enquiry%20-%20TRIP%20ONE%20WAY%20CABS">Email</a>
+  <a class="float-call" href="tel:+919585951177">Call 24/7</a>
 </div>
 
 <script>
@@ -276,31 +394,60 @@
   $("btnTwoWay").addEventListener("click", () => setTripType("Two-Way Round Trip"));
   $("date").addEventListener("change", updateReturnMin);
 
-  bookingForm.addEventListener("submit", event => {
-    event.preventDefault();
-    if (!bookingForm.reportValidity()) return;
+  function validateAndGetBookingDetails() {
+    if (!bookingForm.reportValidity()) return null;
+    const pickup = $("pickup").value;
+    const drop = $("drop").value;
+    if (pickup && drop && pickup === drop) {
+      $("drop").setCustomValidity("Drop city must be different from pickup city.");
+      $("drop").reportValidity();
+      $("drop").setCustomValidity("");
+      return null;
+    }
     const phone = $("phone").value.trim();
     if (!/^[6-9]\d{9}$/.test(phone)) {
       $("phone").setCustomValidity("Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.");
       $("phone").reportValidity();
       $("phone").setCustomValidity("");
-      return;
+      return null;
     }
     const fields = [
       ["Trip Type", $("tripType").value],
-      ["Pickup", $("pickup").value.trim()],
-      ["Drop", $("drop").value.trim()],
+      ["Pickup City", pickup],
+      ["Drop City", drop],
       ["Pickup Date", $("date").value],
       ["Pickup Time", $("time").value],
       ...($("tripType").value === "Two-Way Round Trip" ? [["Return Date", $("returnDate").value]] : []),
       ["Vehicle", $("cabType").value],
       ["Customer Mobile", phone]
     ];
-    const message = "New Booking Request - TRIP ONE WAY CABS\n" +
-      fields.map(([label,value]) => `${label}: ${value}`).join("\n") +
-      "\n\nPlease confirm availability and final fare.";
-    const url = "https://wa.me/919585951177?" + new URLSearchParams({text:message}).toString();
+    return {
+      pickup,
+      drop,
+      body: "New Booking Request - TRIP ONE WAY CABS\n\n" +
+        fields.map(([label,value]) => `${label}: ${value}`).join("\n") +
+        "\n\nPlease confirm availability and final fare."
+    };
+  }
+
+  $("btnSubmitWhatsapp").addEventListener("click", () => {
+    const data = validateAndGetBookingDetails();
+    if (!data) return;
+    const url = "https://wa.me/919585951177?" + new URLSearchParams({text: data.body}).toString();
     window.open(url, "_blank", "noopener,noreferrer");
+  });
+
+  $("btnSubmitEmail").addEventListener("click", () => {
+    const data = validateAndGetBookingDetails();
+    if (!data) return;
+    const subject = `New Cab Booking Request: ${data.pickup} to ${data.drop} - TRIP ONE WAY CABS`;
+    const mailtoUrl = `mailto:triponewaycabs@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(data.body)}`;
+    window.location.href = mailtoUrl;
+  });
+
+  bookingForm.addEventListener("submit", event => {
+    event.preventDefault();
+    $("btnSubmitWhatsapp").click();
   });
 
   function calculateFare() {
@@ -345,4 +492,3 @@
 </script>
 </body>
 </html>
-
