@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRIP ONE WAY CABS | Outstation & Drop Taxi</title>
+  <meta name="description" content="Book affordable one-way and round-trip outstation taxis across Tamil Nadu. Sedan from ₹14/km and SUV from ₹19/km. Call +91 95859 51177.">
+  <meta name="theme-color" content="#0b162c">
+  <style>
+    :root{--navy:#0b162c;--navy2:#152547;--gold:#fbbf24;--gold2:#f59e0b;--cream:#fff8e7;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--green:#16a34a;--white:#fff;--shadow:0 12px 30px rgba(11,22,44,.12)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:#f8fafc;color:var(--ink);line-height:1.6}
+    a{color:inherit}
+    header{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:2px solid var(--gold);box-shadow:0 4px 14px #0002}
+    .nav{max-width:1180px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font-weight:900;line-height:1.05}
+    .brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fde68a,var(--gold2));color:var(--navy);font-size:24px}
+    .brand small{display:block;color:#fff;font-size:11px;letter-spacing:2px;margin-top:4px}
+    .navlinks{display:flex;align-items:center;gap:22px;list-style:none}
+    .navlinks a{color:#e2e8f0;text-decoration:none;font-weight:700;font-size:14px}
+    .navlinks a:hover{color:var(--gold)}
+    .nav-call{background:var(--gold);color:var(--navy)!important;padding:9px 14px;border-radius:30px}
+    .hero{background:radial-gradient(circle at 85% 10%,#1e3a8a 0,var(--navy) 48%,#070e1d 100%);color:#fff;padding:58px 20px}
+    .hero-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+    .eyebrow{display:inline-block;color:var(--gold);background:#fbbf2420;border:1px solid #fbbf2466;border-radius:30px;padding:6px 13px;font-size:12px;font-weight:800;letter-spacing:.5px;margin-bottom:15px}
+    h1{font-size:clamp(32px,4.5vw,52px);line-height:1.12;margin-bottom:17px}
+    h1 span{color:var(--gold)}
+    .hero-copy{color:#cbd5e1;font-size:17px;max-width:590px;margin-bottom:22px}
+    .highlights{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+    .highlight{background:#ffffff10;border:1px solid #ffffff20;padding:11px 13px;border-radius:9px;font-weight:700;font-size:14px}
+    .highlight b{color:var(--gold);margin-right:7px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:9px;padding:12px 17px;font-weight:800;cursor:pointer}
+    .btn-light{background:#fff;color:var(--navy)}
+    .btn-green{background:var(--green);color:#fff}
+    .btn-gold{background:linear-gradient(135deg,#fde68a,var(--gold2));color:var(--navy)}
+    .booking{background:#fff;color:var(--ink);border-top:5px solid var(--gold);border-radius:17px;padding:25px;box-shadow:0 22px 50px #0005}
+    .booking h2{color:var(--navy);font-size:23px}
+    .sub{font-size:13px;color:var(--muted);margin-bottom:17px}
+    .trip-toggle{display:grid;grid-template-columns:1fr 1fr;background:#f1f5f9;border-radius:9px;padding:4px;margin-bottom:16px}
+    .trip-toggle button{border:0;background:transparent;border-radius:7px;padding:10px 5px;font-weight:800;color:var(--muted);cursor:pointer}
+    .trip-toggle button.active{background:var(--navy);color:var(--gold)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{margin-bottom:12px}
+    label{display:block;color:var(--navy);font-size:13px;font-weight:800;margin-bottom:5px}
+    input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff;color:var(--ink);min-height:43px}
+    input:focus,select:focus{outline:2px solid #fbbf2466;border-color:var(--gold2)}
+    .hidden{display:none!important}
+    .full{width:100%}
+    .note{font-size:12px;color:var(--muted);margin-top:9px}
+    section{padding:62px 20px}
+    .container{max-width:1180px;margin:auto}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 34px}
+    .section-head h2{font-size:32px;color:var(--navy);margin-bottom:8px}
+    .section-head p{color:var(--muted)}
+    .tariffs{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+    .tariff{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);position:relative}
+    .tariff.featured{border:2px solid var(--gold2)}
+    .tag{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:900;margin-bottom:10px}
+    .tag.round{background:#fef3c7;color:#92400e}
+    .tariff h3{color:var(--navy);font-size:20px}
+    .models{color:var(--muted);font-size:12px;min-height:38px}
+    .price{font-size:34px;font-weight:900;color:var(--navy);margin:9px 0}
+    .price small{font-size:14px;color:var(--muted)}
+    .tariff ul{list-style:none;margin:12px 0 18px;font-size:13px}
+    .tariff li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:7px 0}
+    .tariff li strong{text-align:right}
+    .tariff .btn{width:100%;font-size:13px}
+    .calc{background:var(--navy);color:#fff}
+    .calc .section-head h2{color:#fff}.calc .section-head p{color:#cbd5e1}
+    .calc-box{max-width:850px;margin:auto;background:var(--navy2);border:1px solid #fbbf2455;border-radius:16px;padding:25px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+    .calc label{color:var(--gold)}
+    .calc-result{background:#070e1d;border-radius:13px;padding:23px;text-align:center}
+    .calc-result .muted{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px}
+    .amount{font-size:42px;font-weight:900;color:var(--gold);margin:6px 0}
+    .breakdown{font-size:13px;color:#cbd5e1;margin-bottom:16px}
+    .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .route{background:#fff;border:1px solid var(--line);border-radius:11px;padding:17px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 12px #0b162c08}
+    .route h3{font-size:15px;color:var(--navy)}
+    .route p{font-size:12px;color:var(--muted)}
+    .route button{background:var(--navy);color:var(--gold);border:0;border-radius:7px;padding:8px 12px;font-weight:800;cursor:pointer}
+    footer{background:#070e1d;color:#cbd5e1;padding:45px 20px 18px;border-top:3px solid var(--gold2)}
+    .footer-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:35px;margin-bottom:30px}
+    footer h3{color:var(--gold);margin-bottom:12px}
+    footer p,footer a{font-size:14px;color:#cbd5e1;text-decoration:none;display:block;margin:6px 0}
+    .copyright{max-width:1180px;margin:auto;border-top:1px solid #ffffff20;padding-top:16px;text-align:center;font-size:12px;color:#94a3b8}
+    .floatbar{position:fixed;right:16px;bottom:16px;z-index:15;display:flex;flex-direction:column;gap:9px}
+    .floatbar a{border-radius:30px;padding:11px 15px;text-decoration:none;color:#fff;font-weight:800;box-shadow:0 5px 16px #0004;font-size:13px}
+    .float-wa{background:var(--green)}.float-call{background:var(--navy);border:2px solid var(--gold);color:var(--gold)!important}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.tariffs{grid-template-columns:repeat(2,1fr)}.navlinks{gap:12px}.navlinks li:not(:last-child){display:none}}
+    @media(max-width:600px){.nav{padding:9px 14px}.navlinks{display:none}.hero{padding:40px 15px}.booking{padding:19px}.form-row,.calc-box{grid-template-columns:1fr}.tariffs,.routes{grid-template-columns:1fr}.section-head h2{font-size:27px}section{padding:45px 15px}.footer-grid{grid-template-columns:1fr;gap:20px}.highlights{gap:7px}.highlight{font-size:12px;padding:9px}.floatbar{right:10px;bottom:10px}.floatbar a{padding:9px 12px}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="Trip One Way Cabs home">
+      <span class="brand-mark">1</span><span>TRIP ONE WAY<small>CABS</small></span>
+    </a>
+    <ul class="navlinks">
+      <li><a href="#tariff">Tariff</a></li><li><a href="#calculator">Fare Calculator</a></li><li><a href="#routes">Popular Routes</a></li><li><a href="#contact">Contact</a></li>
+      <li><a class="nav-call" href="tel:+919585951177">Call +91 95859 51177</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">24/7 TAMIL NADU OUTSTATION DROP TAXI</span>
+      <h1>Pay Only For <span>One Way.</span><br>Travel With Comfort.</h1>
+      <p class="hero-copy">Book dependable outstation cabs across Tamil Nadu and selected nearby destinations. One-way drop and round-trip services with clear fare details.</p>
+      <div class="highlights">
+        <div class="highlight"><b>✓</b> One-Way Sedan ₹14/km</div>
+        <div class="highlight"><b>✓</b> One-Way SUV ₹19/km</div>
+        <div class="highlight"><b>✓</b> Clear fare breakdown</div>
+        <div class="highlight"><b>✓</b> Doorstep pickup</div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-light" href="tel:+919585951177">☎ Call +91 95859 51177</a>
+        <a class="btn btn-green" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20would%20like%20a%20cab%20quote." target="_blank" rel="noopener">WhatsApp Booking</a>
+      </div>
+    </div>
+
+    <div class="booking" id="book">
+      <h2>Book Your Cab</h2>
+      <p class="sub">Submit your trip details directly to our WhatsApp booking desk.</p>
+      <div class="trip-toggle" role="group" aria-label="Trip type">
+        <button type="button" id="btnOneWay" class="active" aria-pressed="true">One-Way Drop</button>
+        <button type="button" id="btnTwoWay" aria-pressed="false">Round Trip</button>
+      </div>
+      <form id="bookingForm">
+        <input type="hidden" id="tripType" value="One-Way Drop">
+        <div class="form-row">
+          <div class="field"><label for="pickup">Pickup city / location *</label><input id="pickup" name="pickup" type="text" placeholder="e.g. Madurai" required maxlength="100"></div>
+          <div class="field"><label for="drop">Drop city / location *</label><input id="drop" name="drop" type="text" placeholder="e.g. Chennai" required maxlength="100"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="date">Pickup date *</label><input id="date" name="date" type="date" required></div>
+          <div class="field"><label for="time">Pickup time *</label><input id="time" name="time" type="time" required></div>
+        </div>
+        <div class="field hidden" id="returnDateWrap"><label for="returnDate">Return date *</label><input id="returnDate" name="returnDate" type="date"></div>
+        <div class="form-row">
+          <div class="field"><label for="cabType">Select vehicle *</label>
+            <select id="cabType" name="cabType" required>
+              <option value="Sedan (Dzire / Etios)">Sedan (Dzire / Etios)</option>
+              <option value="SUV (Innova / Ertiga)">SUV (Innova / Ertiga)</option>
+            </select>
+          </div>
+          <div class="field"><label for="phone">Mobile number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" required title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9."></div>
+        </div>
+        <button class="btn btn-gold full" type="submit">Send Booking Request on WhatsApp →</button>
+        <p class="note">Your booking is a request, not a confirmed reservation. Our team will contact you to confirm availability and final pricing.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="tariff">
+  <div class="container">
+    <div class="section-head"><h2>Transparent Outstation Tariff</h2><p>Base fare rates shown below. Toll, parking and applicable state permit charges are extra at actual cost.</p></div>
+    <div class="tariffs">
+      <article class="tariff featured">
+        <span class="tag">ONE-WAY DROP</span><h3>Sedan Cab</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p>
+        <div class="price">₹14 <small>/ km</small></div>
+        <ul><li><span>Minimum billing</span><strong>130 km</strong></li><li><span>Driver allowance</span><strong>₹400</strong></li><li><span>Seating</span><strong>4 + driver</strong></li></ul>
+        <button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="Sedan (Dzire / Etios)">Select Sedan</button>
+      </article>
+      <article class="tariff">
+        <span class="tag">ONE-WAY DROP</span><h3>SUV Cab</h3><p class="models">Toyota Innova, Maruti Ertiga, Marazzo</p>
+        <div class="price">₹19 <small>/ km</small></div>
+        <ul><li><span>Minimum billing</span><strong>130 km</strong></li><li><span>Driver allowance</span><strong>₹500</strong></li><li><span>Seating</span><strong>6 / 7 + driver</strong></li></ul>
+        <button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="SUV (Innova / Ertiga)">Select SUV</button>
+      </article>
+      <article class="tariff">
+        <span class="tag round">ROUND TRIP</span><h3>Sedan Round Trip</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p>
+        <div class="price">₹13 <small>/ km</small></div>
+        <ul><li><span>Minimum billing</span><strong>250 km / day</strong></li><li><span>Driver allowance</span><strong>₹400 / day</strong></li><li><span>Seating</span><strong>4 + driver</strong></li></ul>
+        <button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="Sedan (Dzire / Etios)">Select Round Trip Sedan</button>
+      </article>
+      <article class="tariff">
+        <span class="tag round">ROUND TRIP</span><h3>SUV Round Trip</h3><p class="models">Toyota Innova, Innova Crysta, Ertiga</p>
+        <div class="price">₹18 <small>/ km</small></div>
+        <ul><li><span>Minimum billing</span><strong>250 km / day</strong></li><li><span>Driver allowance</span><strong>₹500 / day</strong></li><li><span>Seating</span><strong>6 / 7 + driver</strong></li></ul>
+        <button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="SUV (Innova / Ertiga)">Select Round Trip SUV</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="calc" id="calculator">
+  <div class="container">
+    <div class="section-head"><h2>Instant Fare Estimator</h2><p>Estimate your base fare. Toll, parking and applicable state permit charges are extra at actual cost.</p></div>
+    <div class="calc-box">
+      <div>
+        <div class="field"><label for="calcTrip">Trip type</label><select id="calcTrip"><option value="oneway">One-way (minimum 130 km)</option><option value="twoway">Round trip (minimum 250 km per day)</option></select></div>
+        <div class="field"><label for="calcVehicle">Vehicle type</label><select id="calcVehicle"><option value="sedan">Sedan</option><option value="suv">SUV</option></select></div>
+        <div class="field"><label for="calcKm">Estimated total billable distance (km)</label><input id="calcKm" type="number" min="1" step="1" value="150" inputmode="numeric"></div>
+        <div class="field hidden" id="calcDaysWrap"><label for="calcDays">Number of calendar days</label><input id="calcDays" type="number" min="1" max="60" step="1" value="1" inputmode="numeric"></div>
+        <p class="note" style="color:#cbd5e1">For round trips, minimum billing is 250 km for each calendar day. Enter the estimated total trip distance above.</p>
+      </div>
+      <div class="calc-result">
+        <div class="muted">Estimated base fare</div><div class="amount" id="estTotal" aria-live="polite">₹2,500</div>
+        <p class="breakdown" id="estBreakdown">150 km × ₹14/km + ₹400 driver allowance</p>
+        <a href="#book" class="btn btn-gold">Proceed to Book</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="container">
+    <div class="section-head"><h2>Popular One-Way Routes</h2><p>Select a route to fill in the pickup and drop locations in the booking form.</p></div>
+    <div class="routes">
+      <article class="route"><div><h3>Chennai → Madurai</h3><p>Approx. 460 km · Sedan from ₹6,840</p></div><button type="button" data-from="Chennai" data-to="Madurai">Book</button></article>
+      <article class="route"><div><h3>Chennai → Coimbatore</h3><p>Approx. 505 km · Sedan from ₹7,470</p></div><button type="button" data-from="Chennai" data-to="Coimbatore">Book</button></article>
+      <article class="route"><div><h3>Madurai → Rameswaram</h3><p>Approx. 175 km · Sedan from ₹2,850</p></div><button type="button" data-from="Madurai" data-to="Rameswaram">Book</button></article>
+      <article class="route"><div><h3>Madurai → Kodaikanal</h3><p>Approx. 115 km · Sedan from ₹2,220*</p></div><button type="button" data-from="Madurai" data-to="Kodaikanal">Book</button></article>
+      <article class="route"><div><h3>Dindigul → Chennai</h3><p>Approx. 420 km · Sedan from ₹6,280</p></div><button type="button" data-from="Dindigul" data-to="Chennai">Book</button></article>
+      <article class="route"><div><h3>Trichy → Bengaluru</h3><p>Approx. 340 km · Sedan from ₹5,160</p></div><button type="button" data-from="Trichy" data-to="Bengaluru">Book</button></article>
+    </div>
+    <p class="note" style="text-align:center;margin-top:16px">*Route fares are indicative estimates using the 130 km one-way minimum and exclude toll, parking and permit charges. Actual route distance and final quote may vary.</p>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div><h3>TRIP ONE WAY CABS</h3><p>Your outstation and drop taxi booking service across Tamil Nadu and selected nearby destinations. Contact us to check vehicle availability and confirm your fare.</p></div>
+    <div><h3>Quick Links</h3><a href="#book">Book a Cab</a><a href="#tariff">Tariff</a><a href="#calculator">Fare Calculator</a><a href="#routes">Popular Routes</a></div>
+    <div><h3>24/7 Booking Desk</h3><a href="tel:+919585951177">☎ +91 95859 51177</a><a href="https://wa.me/919585951177" target="_blank" rel="noopener">WhatsApp: +91 95859 51177</a><a href="mailto:triponewaycabs@gmail.com">triponewaycabs@gmail.com</a></div>
+  </div>
+  <div class="copyright">© <span id="year">2026</span> TRIP ONE WAY CABS. All Rights Reserved.</div>
+</footer>
+
+<div class="floatbar">
+  <a class="float-wa" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20need%20a%20taxi%20quote." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="float-call" href="tel:+919585951177">Call Now</a>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const bookingForm = $("bookingForm");
+  const today = new Date();
+  const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  $("date").min = localDate;
+  $("date").value = localDate;
+  $("returnDate").min = localDate;
+  $("year").textContent = new Date().getFullYear();
+
+  function setTripType(type) {
+    const round = type === "Two-Way Round Trip";
+    $("tripType").value = type;
+    $("btnOneWay").classList.toggle("active", !round);
+    $("btnTwoWay").classList.toggle("active", round);
+    $("btnOneWay").setAttribute("aria-pressed", String(!round));
+    $("btnTwoWay").setAttribute("aria-pressed", String(round));
+    $("returnDateWrap").classList.toggle("hidden", !round);
+    $("returnDate").required = round;
+    if (!round) $("returnDate").value = "";
+    updateReturnMin();
+  }
+  function updateReturnMin() {
+    const pickupDate = $("date").value || localDate;
+    $("returnDate").min = pickupDate;
+    if ($("returnDate").value && $("returnDate").value < pickupDate) $("returnDate").value = pickupDate;
+  }
+  $("btnOneWay").addEventListener("click", () => setTripType("One-Way Drop"));
+  $("btnTwoWay").addEventListener("click", () => setTripType("Two-Way Round Trip"));
+  $("date").addEventListener("change", updateReturnMin);
+
+  bookingForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!bookingForm.reportValidity()) return;
+    const phone = $("phone").value.trim();
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      $("phone").setCustomValidity("Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.");
+      $("phone").reportValidity();
+      $("phone").setCustomValidity("");
+      return;
+    }
+    const fields = [
+      ["Trip Type", $("tripType").value],
+      ["Pickup", $("pickup").value.trim()],
+      ["Drop", $("drop").value.trim()],
+      ["Pickup Date", $("date").value],
+      ["Pickup Time", $("time").value],
+      ...($("tripType").value === "Two-Way Round Trip" ? [["Return Date", $("returnDate").value]] : []),
+      ["Vehicle", $("cabType").value],
+      ["Customer Mobile", phone]
+    ];
+    const message = "New Booking Request - TRIP ONE WAY CABS
+" +
+      fields.map(([label,value]) => `${label}: ${value}`).join("
+") +
+      "
+
+Please confirm availability and final fare.";
+    const url = "https://wa.me/919585951177?" + new URLSearchParams({text:message}).toString();
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+
+  function calculateFare() {
+    const trip = $("calcTrip").value;
+    const vehicle = $("calcVehicle").value;
+    const kmInput = Math.max(0, Number($("calcKm").value) || 0);
+    const days = Math.max(1, Math.min(60, Math.floor(Number($("calcDays").value) || 1)));
+    const round = trip === "twoway";
+    $("calcDaysWrap").classList.toggle("hidden", !round);
+    const minimum = round ? 250 * days : 130;
+    const billedKm = Math.max(kmInput, minimum);
+    const rate = vehicle === "suv" ? (round ? 18 : 19) : (round ? 13 : 14);
+    const allowancePerDay = vehicle === "suv" ? 500 : 400;
+    const allowance = allowancePerDay * (round ? days : 1);
+    const total = billedKm * rate + allowance;
+    $("estTotal").textContent = "₹" + Math.round(total).toLocaleString("en-IN");
+    const minimumText = round ? `${minimum} km minimum (${days} × 250 km/day)` : "130 km minimum";
+    $("estBreakdown").textContent =
+      `${billedKm.toLocaleString("en-IN")} km billed (${minimumText}) × ₹${rate}/km + ₹${allowance.toLocaleString("en-IN")} driver allowance`;
+  }
+  ["calcTrip","calcVehicle","calcKm","calcDays"].forEach(id => $(id).addEventListener("input", calculateFare));
+  ["calcTrip","calcVehicle"].forEach(id => $(id).addEventListener("change", calculateFare));
+
+  document.querySelectorAll(".choose").forEach(button => {
+    button.addEventListener("click", () => {
+      setTripType(button.dataset.trip);
+      $("cabType").value = button.dataset.vehicle;
+      $("book").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  });
+  document.querySelectorAll(".route button").forEach(button => {
+    button.addEventListener("click", () => {
+      setTripType("One-Way Drop");
+      $("pickup").value = button.dataset.from;
+      $("drop").value = button.dataset.to;
+      $("book").scrollIntoView({behavior:"smooth",block:"center"});
+      $("date").focus({preventScroll:true});
+    });
+  });
+  calculateFare();
+})();
+</script>
+</body>
+</html>
