@@ -149,14 +149,14 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:20px;color:var(--gold2);font-weight:900;flex-shrink:0}
 details[open] summary::after{content:"−"}
 details p{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
-.office-section{background:var(--white);border-top:1px solid var(--line)}
-.office-card{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:var(--white);border:1.5px solid rgba(251,191,36,.45);border-radius:18px;padding:30px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;box-shadow:var(--shadow)}
-.office-info h3{color:var(--gold);font-size:22px;font-weight:900;margin-bottom:8px}
-.office-address{color:#f8fafc;font-size:15.5px;font-weight:700;line-height:1.55;margin-bottom:10px;background:rgba(255,255,255,.07);border-left:3.5px solid var(--gold);padding:10px 14px;border-radius:8px;max-width:560px}
-.office-info p.office-sub{color:#cbd5e1;font-size:14px;max-width:560px;margin-bottom:18px}
-.office-actions{display:flex;flex-wrap:wrap;gap:12px}
-.office-map{border-radius:12px;overflow:hidden;border:1.5px solid rgba(251,191,36,.4);background:#070e1d;min-height:220px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
-.office-map iframe{width:100%;height:230px;border:0;display:block}
+.office-section{background:#f4f6f9;border-top:1px solid var(--line)}
+.office-card{background:#0f172a;color:#ffffff;max-width:900px;margin:auto;border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;box-shadow:0 14px 35px rgba(0,0,0,.2)}
+.office-info h2{color:#facc15;font-size:26px;font-weight:800;margin-bottom:18px}
+.address-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;font-size:16px;line-height:1.6;color:#f1f5f9;margin-bottom:22px}
+.map-btn{display:inline-block;background:linear-gradient(135deg,#facc15,#eab308);color:#0f172a;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px;font-size:15px;transition:transform .2s ease,box-shadow .2s ease}
+.map-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(250,204,21,.35)}
+.map-container{width:100%;height:260px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.12)}
+.map-container iframe{width:100%;height:100%;border:0;display:block}
 footer{background:#070e1d;color:#cbd5e1;padding:48px 20px 20px;border-top:3px solid var(--gold2)}
 .footer-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:36px;margin-bottom:32px}
 footer h3{color:var(--gold);margin-bottom:12px;font-size:16px;font-weight:800}
@@ -173,10 +173,13 @@ footer a:hover{color:var(--gold)}
 .hero-grid{grid-template-columns:1fr}
 .tariffs{grid-template-columns:repeat(2,1fr)}
 .reviews{grid-template-columns:1fr}
-.office-card{grid-template-columns:1fr}
 .navlinks{gap:12px}
 .navlinks li:not(:last-child){display:none}
 .mobile-subnav{display:flex}
+}
+@media(max-width:768px){
+.office-card{grid-template-columns:1fr;padding:24px}
+.map-container{height:220px}
 }
 @media(max-width:640px){
 .nav{padding:10px 14px}
@@ -196,7 +199,6 @@ section{padding:48px 15px}
 .highlights{gap:7px}
 .highlight{font-size:12px;padding:7px 9px}
 .hero-call-bar{padding:13px 18px;font-size:20px}
-.office-card{padding:22px}
 footer{padding-bottom:76px}
 .floatbar{right:0;left:0;bottom:0;flex-direction:row;background:rgba(7,14,29,.96);backdrop-filter:blur(8px);padding:8px 10px;border-top:1px solid rgba(251,191,36,.35);gap:8px}
 .floatbar a{flex:1;padding:10px 8px;font-size:12.5px;box-shadow:none}
@@ -387,17 +389,25 @@ footer{padding-bottom:76px}
 </div>
 </section>
 <section class="office-section" id="office">
-<div class="container">
 <div class="office-card">
 <div class="office-info">
-<h3>Our Office &amp; 24/7 Dispatch Center</h3>
-<div class="office-address">📍 No.5, Annai Complex, Thanjavur Main Road,<br>opp SBI Bank, Kailash Nagar, Trichy-620019</div>
-<p class="office-sub">Visit our Trichy dispatch office or open our verified location on Google Maps for directions, in-person bookings, and 24/7 fleet support.</p>
-<div class="office-actions"><a class="btn btn-gold" href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer">📍 Open in Google Maps</a><a class="btn btn-green" href="tel:+919585951177">☎ Call +91 95 85 95 11 77</a></div>
+<h2>Our Office</h2>
+<div class="address-box">
+📍 No.5, Annai Complex, Thanjavur Main Road,<br>
+opp SBI Bank, Kailash Nagar, Trichy-620019
 </div>
-<div class="office-map">
-<iframe title="TRIP ONE WAY CABS Office Location - Kailash Nagar, Trichy" src="https://maps.google.com/maps?q=No.5,+Annai+Complex,+Thanjavur+Main+Road,+Kailash+Nagar,+Trichy+620019&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<a href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer" class="map-btn">
+📍 Open in Google Maps
+</a>
 </div>
+<div class="map-container">
+<iframe
+title="TRIP ONE WAY CABS Office Location - Kailash Nagar, Trichy"
+src="https://maps.google.com/maps?q=No.5,+Annai+Complex,+Thanjavur+Main+Road,+Kailash+Nagar,+Trichy+620019&t=&z=15&ie=UTF8&iwloc=&output=embed"
+allowfullscreen=""
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade">
+</iframe>
 </div>
 </div>
 </section>
