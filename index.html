@@ -1,1944 +1,622 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TRIP ONE WAY CABS | Outstation & Drop Taxi</title>
-  <meta name="description" content="Book affordable one-way and round-trip outstation taxis across Tamil Nadu and nearby destinations. 24/7 customer service, doorstep pickup, safe rides, and transparent pricing. Call +91 95859 51177.">
-  <meta name="theme-color" content="#0b162c">
-
-  <!-- Open Graph / WhatsApp Link Preview Tags -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="TRIP ONE WAY CABS | Pay Only For One Way">
-  <meta property="og:description" content="24/7 Outstation Drop & Round-Trip Taxi across Tamil Nadu & Bengaluru. Sedan from ₹14/km, SUV from ₹19/km. Call or WhatsApp +91 95859 51177.">
-  <meta property="og:site_name" content="TRIP ONE WAY CABS">
-
-  <!-- LocalBusiness / TaxiService SEO Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "TaxiService",
-    "name": "TRIP ONE WAY CABS",
-    "description": "24/7 outstation one-way drop and round-trip taxi service across Tamil Nadu and nearby destinations.",
-    "telephone": "+91-95859-51177",
-    "email": "triponewaycabs@gmail.com",
-    "hasMap": "https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw",
-    "areaServed": ["Tamil Nadu", "Bengaluru", "Puducherry", "Munnar"],
-    "openingHours": "Mo-Su 00:00-23:59",
-    "priceRange": "₹13/km - ₹19/km"
-  }
-  </script>
-
-  <style>
-    :root {
-      --navy: #0b162c;
-      --navy2: #152547;
-      --navy3: #1e3a8a;
-      --gold: #fbbf24;
-      --gold2: #f59e0b;
-      --gold-light: #fde68a;
-      --cream: #fff8e7;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --green: #16a34a;
-      --green-dark: #15803d;
-      --blue: #2563eb;
-      --blue-dark: #1d4ed8;
-      --white: #ffffff;
-      --surface: #f8fafc;
-      --shadow: 0 12px 30px rgba(11, 22, 44, 0.08);
-      --shadow-lg: 0 24px 54px rgba(7, 14, 29, 0.28);
-      --radius: 14px;
-      --transition: all 0.22s ease;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
-      background: var(--surface);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      font-variant-numeric: tabular-nums;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 2px;
-    }
-
-    /* Header & Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(11, 22, 44, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--gold);
-      box-shadow: 0 6px 20px rgba(7, 14, 29, 0.16);
-    }
-
-    .nav {
-      max-width: 1180px;
-      margin: auto;
-      padding: 11px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--gold);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: 0.3px;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold2));
-      color: var(--navy);
-      font-size: 22px;
-      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
-      flex-shrink: 0;
-    }
-
-    .brand small {
-      display: block;
-      color: #f8fafc;
-      font-size: 11px;
-      letter-spacing: 2.4px;
-      margin-top: 4px;
-      font-weight: 700;
-    }
-
-    .navlinks {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      list-style: none;
-    }
-
-    .navlinks a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      transition: var(--transition);
-    }
-
-    .navlinks a:hover {
-      color: var(--gold);
-    }
-
-    .nav-call {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold2));
-      color: var(--navy) !important;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-weight: 800 !important;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
-      white-space: nowrap;
-    }
-
-    .nav-call:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
-    }
-
-    /* Mobile Sub-Nav */
-    .mobile-subnav {
-      display: none;
-      background: #070e1d;
-      border-top: 1px solid rgba(251, 191, 36, 0.2);
-      padding: 8px 14px;
-      overflow-x: auto;
-      white-space: nowrap;
-      gap: 14px;
-      justify-content: center;
-    }
-
-    .mobile-subnav a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-
-    .mobile-subnav a:hover {
-      color: var(--gold);
-    }
-
-    /* Hero Section */
-    .hero {
-      background:
-        radial-gradient(circle at 88% 12%, rgba(30, 58, 138, 0.72) 0%, transparent 45%),
-        radial-gradient(circle at 12% 85%, rgba(245, 158, 11, 0.12) 0%, transparent 42%),
-        linear-gradient(160deg, var(--navy) 0%, #070e1d 100%);
-      color: var(--white);
-      padding: 58px 20px;
-    }
-
-    .hero-grid {
-      max-width: 1180px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 42px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(32px, 4.4vw, 52px);
-      line-height: 1.1;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-
-    h1 span {
-      color: var(--gold);
-    }
-
-    .hero-copy {
-      color: #cbd5e1;
-      font-size: 17px;
-      max-width: 590px;
-      margin-bottom: 22px;
-    }
-
-    /* Compact Gold-Accented Highlight Badges */
-    .highlights {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin: 20px auto 26px;
-      max-width: 540px;
-    }
-
-    .highlight {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-left: 3.5px solid var(--gold);
-      color: #f8fafc;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: var(--transition);
-    }
-
-    .highlight:hover {
-      background: rgba(251, 191, 36, 0.12);
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    .highlight b {
-      color: var(--navy);
-      background: var(--gold);
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      display: inline-grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 900;
-    }
-
-    /* Centered Golden Yellow Call Bar & Book Your Cab CTA */
-    .hero-cta-block {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 12px auto 0;
-      max-width: 540px;
-      width: 100%;
-    }
-
-    .hero-call-bar {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold2) 100%);
-      color: var(--navy);
-      border: 1.5px solid #fef08a;
-      border-radius: 14px;
-      padding: 14px 24px;
-      font-size: clamp(20px, 2.8vw, 26px);
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      text-decoration: none;
-      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.35);
-      transition: var(--transition);
-    }
-
-    .hero-call-bar:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.45);
-    }
-
-    .hero-call-bar svg {
-      width: 28px;
-      height: 28px;
-      color: var(--navy);
-      flex-shrink: 0;
-    }
-
-    .btn-book-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      max-width: 420px;
-      background: #070e1d;
-      color: var(--white);
-      border: 1.5px solid rgba(251, 191, 36, 0.55);
-      border-radius: 999px;
-      padding: 14px 32px;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.9px;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-      transition: var(--transition);
-    }
-
-    .btn-book-pill:hover {
-      background: rgba(251, 191, 36, 0.16);
-      color: var(--gold);
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    /* Standard Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      border: 0;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 14px;
-      transition: var(--transition);
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn:active {
-      transform: translateY(0);
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: var(--white);
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
-    }
-
-    .btn-green:hover {
-      background: var(--green-dark);
-    }
-
-    .btn-blue {
-      background: var(--blue);
-      color: var(--white);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
-    }
-
-    .btn-blue:hover {
-      background: var(--blue-dark);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold2));
-      color: var(--navy);
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
-    }
-
-    .btn-gold:hover {
-      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.38);
-    }
-
-    /* Booking Card */
-    .booking {
-      background: var(--white);
-      color: var(--ink);
-      border-top: 5px solid var(--gold);
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .booking h2 {
-      color: var(--navy);
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: -0.01em;
-    }
-
-    .sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .trip-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #f1f5f9;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 4px;
-      margin-bottom: 14px;
-    }
-
-    .trip-toggle button {
-      border: 0;
-      background: transparent;
-      border-radius: 8px;
-      padding: 10px 8px;
-      font-weight: 800;
-      font-size: 13px;
-      color: var(--muted);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .trip-toggle button.active {
-      background: var(--navy);
-      color: var(--gold);
-      box-shadow: 0 3px 10px rgba(11, 22, 44, 0.18);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      color: var(--navy);
-      font-size: 12.5px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 14.5px;
-      background: var(--white);
-      color: var(--ink);
-      min-height: 42px;
-      transition: var(--transition);
-    }
-
-    input:hover,
-    select:hover {
-      border-color: #94a3b8;
-    }
-
-    input:focus,
-    select:focus {
-      outline: none;
-      border-color: var(--gold2);
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
-    }
-
-    .route-preview {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .full {
-      width: 100%;
-    }
-
-    .submit-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .note {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    /* Trust Stats Strip */
-    .trust-strip {
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-      padding: 24px 20px;
-    }
-
-    .trust-grid {
-      max-width: 1180px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      text-align: center;
-    }
-
-    .trust-item strong {
-      display: block;
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--navy);
-      line-height: 1.2;
-    }
-
-    .trust-item span {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Sections */
-    section {
-      padding: 66px 20px;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: auto;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 38px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(27px, 3.2vw, 34px);
-      font-weight: 900;
-      letter-spacing: -0.015em;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    /* Tariff Cards */
-    .tariffs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .tariff {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: var(--transition);
-    }
-
-    .tariff:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 36px rgba(11, 22, 44, 0.13);
-    }
-
-    .tariff.featured {
-      border: 2px solid var(--gold2);
-      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 35%);
-    }
-
-    .tag {
-      display: inline-block;
-      align-self: flex-start;
-      background: #eff6ff;
-      color: #1d4ed8;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      margin-bottom: 10px;
-    }
-
-    .tag.round {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .tariff h3 {
-      color: var(--navy);
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .models {
-      color: var(--muted);
-      font-size: 12.5px;
-      min-height: 38px;
-      margin-top: 4px;
-    }
-
-    .price {
-      font-size: 32px;
-      font-weight: 900;
-      color: var(--navy);
-      margin: 12px 0 6px;
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .price .orig-price {
-      font-size: 18px;
-      color: #94a3b8;
-      font-weight: 700;
-      text-decoration: line-through;
-    }
-
-    .price small {
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .offer-badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #fff1c2;
-      color: #9a4d00;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      align-self: center;
-    }
-
-    .tariff ul {
-      list-style: none;
-      margin: 12px 0 20px;
-      font-size: 13.5px;
-      flex-grow: 1;
-    }
-
-    .tariff li {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px dashed var(--line);
-      padding: 8px 0;
-    }
-
-    .tariff li span {
-      color: var(--muted);
-    }
-
-    .tariff li strong {
-      text-align: right;
-      color: var(--navy);
-    }
-
-    .tariff .btn {
-      width: 100%;
-      font-size: 13.5px;
-    }
-
-    /* Fare Calculator */
-    .calc {
-      background: linear-gradient(165deg, var(--navy) 0%, #070e1d 100%);
-      color: var(--white);
-    }
-
-    .calc .section-head h2 {
-      color: var(--white);
-    }
-
-    .calc .section-head p {
-      color: #cbd5e1;
-    }
-
-    .calc-box {
-      max-width: 880px;
-      margin: auto;
-      background: rgba(21, 37, 71, 0.9);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 18px;
-      padding: 28px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: center;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
-    }
-
-    .calc label {
-      color: var(--gold);
-    }
-
-    .calc input,
-    .calc select {
-      background: #0b162c;
-      color: var(--white);
-      border-color: #334155;
-    }
-
-    .calc input:focus,
-    .calc select:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22);
-    }
-
-    .calc-result {
-      background: #070e1d;
-      border: 1px solid rgba(251, 191, 36, 0.2);
-      border-radius: 14px;
-      padding: 26px 22px;
-      text-align: center;
-    }
-
-    .calc-result .muted {
-      font-size: 12px;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
-      font-weight: 700;
-    }
-
-    .amount {
-      font-size: 42px;
-      font-weight: 900;
-      color: var(--gold);
-      margin: 8px 0;
-    }
-
-    .breakdown {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-bottom: 18px;
-    }
-
-    /* Popular Routes */
-    .routes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .route {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 14px rgba(11, 22, 44, 0.05);
-      transition: var(--transition);
-    }
-
-    .route:hover {
-      border-color: var(--gold2);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(11, 22, 44, 0.09);
-    }
-
-    .route h3 {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .route p {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .route button {
-      background: var(--navy);
-      color: var(--gold);
-      border: 0;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      transition: var(--transition);
-      flex-shrink: 0;
-    }
-
-    .route button:hover {
-      background: var(--navy2);
-      transform: translateY(-1px);
-    }
-
-    /* Customer Reviews */
-    .reviews-section {
-      background: var(--white);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .reviews {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .review-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .stars {
-      color: var(--gold2);
-      font-size: 15px;
-      letter-spacing: 2px;
-      margin-bottom: 6px;
-    }
-
-    .review-card p {
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    .reviewer {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .reviewer strong {
-      color: var(--navy);
-      display: block;
-    }
-
-    /* FAQ Section */
-    .faq-list {
-      max-width: 840px;
-      margin: auto;
-      display: grid;
-      gap: 12px;
-    }
-
-    details {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 20px;
-      box-shadow: 0 4px 12px rgba(11, 22, 44, 0.04);
-    }
-
-    summary {
-      font-weight: 800;
-      font-size: 15.5px;
-      color: var(--navy);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      content: "+";
-      font-size: 20px;
-      color: var(--gold2);
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    details[open] summary::after {
-      content: "−";
-    }
-
-    details p {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--line);
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Office & Location Card */
-    .office-section {
-      background: var(--white);
-      border-top: 1px solid var(--line);
-    }
-
-    .office-card {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
-      color: var(--white);
-      border: 1.5px solid rgba(251, 191, 36, 0.45);
-      border-radius: 18px;
-      padding: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .office-info h3 {
-      color: var(--gold);
-      font-size: 22px;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .office-info p {
-      color: #cbd5e1;
-      font-size: 14.5px;
-      max-width: 580px;
-    }
-
-    .office-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    /* Footer */
-    footer {
-      background: #070e1d;
-      color: #cbd5e1;
-      padding: 48px 20px 20px;
-      border-top: 3px solid var(--gold2);
-    }
-
-    .footer-grid {
-      max-width: 1180px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1.3fr;
-      gap: 36px;
-      margin-bottom: 32px;
-    }
-
-    footer h3 {
-      color: var(--gold);
-      margin-bottom: 12px;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    footer p,
-    footer a {
-      font-size: 14px;
-      color: #cbd5e1;
-      text-decoration: none;
-      display: block;
-      margin: 7px 0;
-      transition: var(--transition);
-    }
-
-    footer a:hover {
-      color: var(--gold);
-    }
-
-    .copyright {
-      max-width: 1180px;
-      margin: auto;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding-top: 18px;
-      text-align: center;
-      font-size: 12.5px;
-      color: #94a3b8;
-    }
-
-    /* Floating Action Bar */
-    .floatbar {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .floatbar a {
-      border-radius: 999px;
-      padding: 11px 16px;
-      text-decoration: none;
-      color: var(--white);
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-      font-size: 13px;
-      text-align: center;
-      transition: var(--transition);
-    }
-
-    .floatbar a:hover {
-      transform: translateY(-2px);
-    }
-
-    .float-wa {
-      background: var(--green);
-    }
-
-    .float-mail {
-      background: var(--blue);
-    }
-
-    .float-call {
-      background: var(--navy);
-      border: 2px solid var(--gold);
-      color: var(--gold) !important;
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .tariffs {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .reviews {
-        grid-template-columns: 1fr;
-      }
-      .office-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .navlinks {
-        gap: 12px;
-      }
-      .navlinks li:not(:last-child) {
-        display: none;
-      }
-      .mobile-subnav {
-        display: flex;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .nav {
-        padding: 10px 14px;
-      }
-      .hero {
-        padding: 38px 15px;
-      }
-      .booking {
-        padding: 20px;
-      }
-      .form-row,
-      .calc-box,
-      .submit-group {
-        grid-template-columns: 1fr;
-      }
-      .trust-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-      }
-      .tariffs,
-      .routes {
-        grid-template-columns: 1fr;
-      }
-      section {
-        padding: 48px 15px;
-      }
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-      .highlights {
-        gap: 7px;
-      }
-      .highlight {
-        font-size: 12px;
-        padding: 7px 9px;
-      }
-      .hero-call-bar {
-        padding: 13px 18px;
-        font-size: 20px;
-      }
-      .office-card {
-        padding: 22px;
-      }
-      .floatbar {
-        right: 12px;
-        bottom: 12px;
-      }
-      .floatbar a {
-        padding: 9px 13px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRIP ONE WAY CABS | Outstation & Drop Taxi</title>
+<meta name="description" content="Book affordable one-way and round-trip outstation taxis across Tamil Nadu and nearby destinations. 24/7 customer service, doorstep pickup, safe rides, and transparent pricing. Call +91 95859 51177.">
+<meta name="theme-color" content="#0b162c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TRIP ONE WAY CABS | Pay Only For One Way">
+<meta property="og:description" content="24/7 Outstation Drop & Round-Trip Taxi across Tamil Nadu & Bengaluru. Sedan from ₹14/km, SUV from ₹19/km. Call or WhatsApp +91 95859 51177.">
+<meta property="og:site_name" content="TRIP ONE WAY CABS">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TaxiService","name":"TRIP ONE WAY CABS","description":"24/7 outstation one-way drop and round-trip taxi service across Tamil Nadu and nearby destinations.","telephone":"+91-95859-51177","email":"triponewaycabs@gmail.com","hasMap":"https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw","areaServed":["Tamil Nadu","Bengaluru","Puducherry","Munnar"],"openingHours":"Mo-Su 00:00-23:59","priceRange":"₹13/km - ₹19/km"}</script>
+<style>
+:root{--navy:#0b162c;--navy2:#152547;--navy3:#1e3a8a;--gold:#fbbf24;--gold2:#f59e0b;--gold-light:#fde68a;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--green:#16a34a;--green-dark:#15803d;--blue:#2563eb;--blue-dark:#1d4ed8;--white:#fff;--surface:#f8fafc;--shadow:0 12px 30px rgba(11,22,44,.08);--shadow-lg:0 24px 54px rgba(7,14,29,.28);--radius:14px;--transition:all .22s ease}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;background:var(--surface);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section,[id]{scroll-margin-top:84px}
+header{position:sticky;top:0;z-index:30;background:rgba(11,22,44,.96);backdrop-filter:blur(10px);border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(7,14,29,.16)}
+.nav{max-width:1180px;margin:auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--gold);font-weight:900;line-height:1.05;letter-spacing:.3px}
+.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-light),var(--gold2));color:var(--navy);font-size:22px;box-shadow:0 4px 12px rgba(251,191,36,.35);flex-shrink:0}
+.brand small{display:block;color:#f8fafc;font-size:11px;letter-spacing:2.4px;margin-top:4px;font-weight:700}
+.navlinks{display:flex;align-items:center;gap:20px;list-style:none}
+.navlinks a{color:#e2e8f0;text-decoration:none;font-weight:700;font-size:14px;transition:var(--transition)}
+.navlinks a:hover{color:var(--gold)}
+.nav-call{background:linear-gradient(135deg,var(--gold-light),var(--gold2));color:var(--navy)!important;padding:9px 16px;border-radius:999px;font-weight:800!important;box-shadow:0 4px 14px rgba(245,158,11,.25);white-space:nowrap}
+.nav-call:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(245,158,11,.35)}
+.mobile-subnav{display:none;background:#070e1d;border-top:1px solid rgba(251,191,36,.2);padding:8px 14px;overflow-x:auto;white-space:nowrap;gap:14px;justify-content:center}
+.mobile-subnav a{color:#e2e8f0;text-decoration:none;font-size:12.5px;font-weight:700;padding:4px 8px;border-radius:6px}
+.mobile-subnav a:hover{color:var(--gold)}
+.hero{background:radial-gradient(circle at 88% 12%,rgba(30,58,138,.72) 0%,transparent 45%),radial-gradient(circle at 12% 85%,rgba(245,158,11,.12) 0%,transparent 42%),linear-gradient(160deg,var(--navy) 0%,#070e1d 100%);color:var(--white);padding:58px 20px}
+.hero-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+.eyebrow{display:inline-block;color:var(--gold);background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.45);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:.6px;margin-bottom:16px}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.1;font-weight:900;letter-spacing:-.02em;margin-bottom:16px}
+h1 span{color:var(--gold)}
+.hero-copy{color:#cbd5e1;font-size:17px;max-width:590px;margin-bottom:22px}
+.highlights{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px auto 26px;max-width:540px}
+.highlight{background:rgba(255,255,255,.06);border:1px solid rgba(251,191,36,.35);border-left:3.5px solid var(--gold);color:#f8fafc;padding:8px 12px;border-radius:8px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;transition:var(--transition)}
+.highlight:hover{background:rgba(251,191,36,.12);border-color:var(--gold);transform:translateY(-1px)}
+.highlight b{color:var(--navy);background:var(--gold);width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;flex-shrink:0;font-size:11px;font-weight:900}
+.hero-cta-block{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin:12px auto 0;max-width:540px;width:100%}
+.hero-call-bar{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 52%,var(--gold2) 100%);color:var(--navy);border:1.5px solid #fef08a;border-radius:14px;padding:14px 24px;font-size:clamp(20px,2.8vw,26px);font-weight:900;letter-spacing:.4px;text-decoration:none;box-shadow:0 12px 28px rgba(245,158,11,.35);transition:var(--transition)}
+.hero-call-bar:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(245,158,11,.45)}
+.hero-call-bar svg{width:28px;height:28px;color:var(--navy);flex-shrink:0}
+.btn-book-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;background:#070e1d;color:var(--white);border:1.5px solid rgba(251,191,36,.55);border-radius:999px;padding:14px 32px;font-size:14px;font-weight:800;letter-spacing:.9px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:var(--transition)}
+.btn-book-pill:hover{background:rgba(251,191,36,.16);color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:14px;transition:var(--transition)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+.btn-green{background:var(--green);color:var(--white);box-shadow:0 6px 16px rgba(22,163,74,.28)}
+.btn-green:hover{background:var(--green-dark)}
+.btn-blue{background:var(--blue);color:var(--white);box-shadow:0 6px 16px rgba(37,99,235,.28)}
+.btn-blue:hover{background:var(--blue-dark)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold2));color:var(--navy);box-shadow:0 6px 18px rgba(245,158,11,.28)}
+.btn-gold:hover{box-shadow:0 10px 22px rgba(245,158,11,.38)}
+.btn-book-now{width:100%;padding:14px 20px;font-size:15.5px;font-weight:900;letter-spacing:.5px;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 50%,var(--gold2) 100%);color:var(--navy);border:1.5px solid #f59e0b;border-radius:11px;box-shadow:0 8px 20px rgba(245,158,11,.32)}
+.btn-book-now:hover{box-shadow:0 12px 26px rgba(245,158,11,.42)}
+.booking{background:var(--white);color:var(--ink);border-top:5px solid var(--gold);border-radius:18px;padding:26px;box-shadow:var(--shadow-lg)}
+.booking h2{color:var(--navy);font-size:24px;font-weight:900;letter-spacing:-.01em}
+.sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.trip-toggle{display:grid;grid-template-columns:1fr 1fr;background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:14px}
+.trip-toggle button{border:0;background:transparent;border-radius:8px;padding:10px 8px;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer;transition:var(--transition)}
+.trip-toggle button.active{background:var(--navy);color:var(--gold);box-shadow:0 3px 10px rgba(11,22,44,.18)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.city-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.swap-btn{height:42px;width:36px;margin-bottom:12px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:var(--navy);font-weight:900;font-size:16px;cursor:pointer;display:grid;place-items:center;transition:var(--transition)}
+.swap-btn:hover{background:var(--gold-light);border-color:var(--gold2)}
+.field{margin-bottom:12px}
+label{display:block;color:var(--navy);font-size:12.5px;font-weight:800;margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:14.5px;background:var(--white);color:var(--ink);min-height:42px;transition:var(--transition)}
+input:hover,select:hover{border-color:#94a3b8}
+input:focus,select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(251,191,36,.25)}
+.route-preview{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hidden{display:none!important}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.confirm-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:20px;text-align:center}
+.confirm-badge{width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--white);font-size:22px;font-weight:900;display:grid;place-items:center;margin:0 auto 10px}
+.confirm-box h3{color:#14532d;font-size:19px;font-weight:900;margin-bottom:4px}
+.confirm-box p{font-size:13px;color:#166534;margin-bottom:14px}
+.confirm-summary{background:var(--white);border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;text-align:left;font-size:12.5px;color:var(--ink);white-space:pre-line;margin-bottom:14px}
+.quick-channels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.quick-channels .btn{padding:10px 8px;font-size:12.5px}
+.btn-reset{background:transparent;border:1px solid #cbd5e1;color:var(--muted);width:100%;padding:9px;font-size:12.5px}
+.btn-reset:hover{background:#f1f5f9;color:var(--navy)}
+.trust-strip{background:var(--white);border-bottom:1px solid var(--line);padding:24px 20px}
+.trust-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.trust-item strong{display:block;font-size:24px;font-weight:900;color:var(--navy);line-height:1.2}
+.trust-item span{font-size:13px;color:var(--muted);font-weight:600}
+section{padding:66px 20px}
+.container{max-width:1180px;margin:auto}
+.section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+.section-head h2{font-size:clamp(27px,3.2vw,34px);font-weight:900;letter-spacing:-.015em;color:var(--navy);margin-bottom:8px}
+.section-head p{color:var(--muted);font-size:15px}
+.tariffs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tariff{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:var(--transition)}
+.tariff:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(11,22,44,.13)}
+.tariff.featured{border:2px solid var(--gold2);background:linear-gradient(180deg,#fffdf7 0%,#fff 35%)}
+.tag{display:inline-block;align-self:flex-start;background:#eff6ff;color:#1d4ed8;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.4px;margin-bottom:10px}
+.tag.round{background:#fef3c7;color:#92400e}
+.tariff h3{color:var(--navy);font-size:20px;font-weight:800}
+.models{color:var(--muted);font-size:12.5px;min-height:38px;margin-top:4px}
+.price{font-size:32px;font-weight:900;color:var(--navy);margin:12px 0 6px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+.price .orig-price{font-size:18px;color:#94a3b8;font-weight:700;text-decoration:line-through}
+.price small{font-size:14px;color:var(--muted);font-weight:700}
+.offer-badge{display:inline-block;padding:3px 8px;border-radius:999px;background:#fff1c2;color:#9a4d00;font-size:11px;font-weight:800;letter-spacing:.4px;align-self:center}
+.tariff ul{list-style:none;margin:12px 0 20px;font-size:13.5px;flex-grow:1}
+.tariff li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:8px 0}
+.tariff li span{color:var(--muted)}
+.tariff li strong{text-align:right;color:var(--navy)}
+.tariff .btn{width:100%;font-size:13.5px}
+.calc{background:linear-gradient(165deg,var(--navy) 0%,#070e1d 100%);color:var(--white)}
+.calc .section-head h2{color:var(--white)}
+.calc .section-head p{color:#cbd5e1}
+.calc-box{max-width:880px;margin:auto;background:rgba(21,37,71,.9);backdrop-filter:blur(10px);border:1px solid rgba(251,191,36,.35);border-radius:18px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;box-shadow:0 20px 44px rgba(0,0,0,.3)}
+.calc label{color:var(--gold)}
+.calc input,.calc select{background:#0b162c;color:var(--white);border-color:#334155}
+.calc input:focus,.calc select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(251,191,36,.22)}
+.calc-result{background:#070e1d;border:1px solid rgba(251,191,36,.2);border-radius:14px;padding:26px 22px;text-align:center}
+.calc-result .muted{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:1.1px;font-weight:700}
+.min-pill{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.4);color:var(--gold);font-size:11px;font-weight:800}
+.amount{font-size:42px;font-weight:900;color:var(--gold);margin:8px 0}
+.breakdown{font-size:13px;color:#cbd5e1;margin-bottom:18px}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.route{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 14px rgba(11,22,44,.05);transition:var(--transition)}
+.route:hover{border-color:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,22,44,.09)}
+.route h3{font-size:15.5px;font-weight:800;color:var(--navy)}
+.route p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.route button{background:var(--navy);color:var(--gold);border:0;border-radius:8px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer;transition:var(--transition);flex-shrink:0}
+.route button:hover{background:var(--navy2);transform:translateY(-1px)}
+.reviews-section{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.stars{color:var(--gold2);font-size:15px;letter-spacing:2px;margin-bottom:6px}
+.review-card p{font-size:14px;color:var(--ink)}
+.reviewer{font-size:13px;color:var(--muted);font-weight:700}
+.reviewer strong{color:var(--navy);display:block}
+.faq-list{max-width:840px;margin:auto;display:grid;gap:12px}
+details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:0 4px 12px rgba(11,22,44,.04)}
+summary{font-weight:800;font-size:15.5px;color:var(--navy);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;color:var(--gold2);font-weight:900;flex-shrink:0}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.office-section{background:var(--white);border-top:1px solid var(--line)}
+.office-card{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:var(--white);border:1.5px solid rgba(251,191,36,.45);border-radius:18px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:var(--shadow)}
+.office-info h3{color:var(--gold);font-size:22px;font-weight:900;margin-bottom:6px}
+.office-info p{color:#cbd5e1;font-size:14.5px;max-width:580px}
+.office-actions{display:flex;flex-wrap:wrap;gap:12px;flex-shrink:0}
+footer{background:#070e1d;color:#cbd5e1;padding:48px 20px 20px;border-top:3px solid var(--gold2)}
+.footer-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:36px;margin-bottom:32px}
+footer h3{color:var(--gold);margin-bottom:12px;font-size:16px;font-weight:800}
+footer p,footer a{font-size:14px;color:#cbd5e1;text-decoration:none;display:block;margin:7px 0;transition:var(--transition)}
+footer a:hover{color:var(--gold)}
+.copyright{max-width:1180px;margin:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;text-align:center;font-size:12.5px;color:#94a3b8}
+.floatbar{position:fixed;right:16px;bottom:16px;z-index:25;display:flex;flex-direction:column;gap:9px}
+.floatbar a{border-radius:999px;padding:11px 16px;text-decoration:none;color:var(--white);font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.28);font-size:13px;text-align:center;transition:var(--transition)}
+.floatbar a:hover{transform:translateY(-2px)}
+.float-wa{background:var(--green)}
+.float-mail{background:var(--blue)}
+.float-call{background:var(--navy);border:2px solid var(--gold);color:var(--gold)!important}
+@media(max-width:960px){
+.hero-grid{grid-template-columns:1fr}
+.tariffs{grid-template-columns:repeat(2,1fr)}
+.reviews{grid-template-columns:1fr}
+.office-card{flex-direction:column;align-items:flex-start}
+.navlinks{gap:12px}
+.navlinks li:not(:last-child){display:none}
+.mobile-subnav{display:flex}
+}
+@media(max-width:640px){
+.nav{padding:10px 14px}
+.hero{padding:38px 15px}
+.booking{padding:20px}
+.form-row,.calc-box,.city-row{grid-template-columns:1fr}
+.swap-btn{width:100%;height:34px;margin-bottom:12px}
+.trust-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+.tariffs,.routes{grid-template-columns:1fr}
+section{padding:48px 15px}
+.footer-grid{grid-template-columns:1fr;gap:22px}
+.highlights{gap:7px}
+.highlight{font-size:12px;padding:7px 9px}
+.hero-call-bar{padding:13px 18px;font-size:20px}
+.office-card{padding:22px}
+footer{padding-bottom:76px}
+.floatbar{right:0;left:0;bottom:0;flex-direction:row;background:rgba(7,14,29,.96);backdrop-filter:blur(8px);padding:8px 10px;border-top:1px solid rgba(251,191,36,.35);gap:8px}
+.floatbar a{flex:1;padding:10px 8px;font-size:12.5px;box-shadow:none}
+}
+</style>
 </head>
 <body>
 <header>
-  <nav class="nav" aria-label="Main navigation">
-    <a class="brand" href="#home" aria-label="Trip One Way Cabs home">
-      <span class="brand-mark">1</span>
-      <span>TRIP ONE WAY<small>CABS</small></span>
-    </a>
-    <ul class="navlinks">
-      <li><a href="#tariff">Tariff</a></li>
-      <li><a href="#calculator">Fare Calculator</a></li>
-      <li><a href="#routes">Popular Routes</a></li>
-      <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#office">Office</a></li>
-      <li><a class="nav-call" href="tel:+919585951177">Call +91 95859 51177</a></li>
-    </ul>
-  </nav>
-  <div class="mobile-subnav" aria-label="Quick section links">
-    <a href="#book">Book</a>
-    <a href="#tariff">Tariff</a>
-    <a href="#calculator">Calculator</a>
-    <a href="#routes">Routes</a>
-    <a href="#faq">FAQ</a>
-    <a href="#office">Office</a>
-  </div>
+<nav class="nav" aria-label="Main navigation">
+<a class="brand" href="#home" aria-label="Trip One Way Cabs home"><span class="brand-mark">1</span><span>TRIP ONE WAY<small>CABS</small></span></a>
+<ul class="navlinks">
+<li><a href="#tariff">Tariff</a></li>
+<li><a href="#calculator">Fare Calculator</a></li>
+<li><a href="#routes">Popular Routes</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#office">Office</a></li>
+<li><a class="nav-call" href="tel:+919585951177">Call +91 95859 51177</a></li>
+</ul>
+</nav>
+<div class="mobile-subnav" aria-label="Quick section links">
+<a href="#book">Book</a><a href="#tariff">Tariff</a><a href="#calculator">Calculator</a><a href="#routes">Routes</a><a href="#faq">FAQ</a><a href="#office">Office</a>
+</div>
 </header>
-
 <main>
-  <section class="hero" id="home">
-    <div class="hero-grid">
-      <div>
-        <span class="eyebrow">24/7 CUSTOMER SERVICE · OUTSTATION DROP TAXI</span>
-        <h1>Pay Only For <span>One Way.</span><br>Travel With Comfort.</h1>
-        <p class="hero-copy">Book dependable outstation cabs across Tamil Nadu and selected nearby destinations with 24/7 customer service support. One-way drop and round-trip services with clear fare details.</p>
+<section class="hero" id="home">
+<div class="hero-grid">
+<div>
+<span class="eyebrow">24/7 CUSTOMER SERVICE · OUTSTATION DROP TAXI</span>
+<h1>Pay Only For <span>One Way.</span><br>Travel With Comfort.</h1>
+<p class="hero-copy">Book dependable outstation cabs across Tamil Nadu and selected nearby destinations with 24/7 customer service support. One-way drop and round-trip services with clear fare details.</p>
+<div class="highlights">
+<div class="highlight"><b>✓</b> 24/7 Customer Support</div>
+<div class="highlight"><b>✓</b> Doorstep Pickup</div>
+<div class="highlight"><b>✓</b> Safe &amp; Secure Ride</div>
+<div class="highlight"><b>✓</b> Affordable Pricing</div>
+</div>
+<div class="hero-cta-block">
+<a class="hero-call-bar" href="tel:+919585951177" aria-label="Call +91 95859 51177 directly">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path><path d="M12 21h4a2 2 0 0 0 2-2v-1"></path></svg>
+<span>+91 95859 51177</span>
+</a>
+<a class="btn-book-pill" href="#book">BOOK YOUR CAB →</a>
+</div>
+</div>
+<div class="booking" id="book">
+<h2>Book Your Cab</h2>
+<p class="sub">Enter your trip details and tap Book Now to send your request to our 24/7 dispatch desk.</p>
 
-        <div class="highlights">
-          <div class="highlight"><b>✓</b> 24/7 Customer Support</div>
-          <div class="highlight"><b>✓</b> Doorstep Pickup</div>
-          <div class="highlight"><b>✓</b> Safe &amp; Secure Ride</div>
-          <div class="highlight"><b>✓</b> Affordable Pricing</div>
-        </div>
-
-        <div class="hero-cta-block">
-          <a class="hero-call-bar" href="tel:+919585951177" aria-label="Call +91 95859 51177 directly">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-              <path d="M12 21h4a2 2 0 0 0 2-2v-1"></path>
-            </svg>
-            <span>+91 95859 51177</span>
-          </a>
-          <a class="btn-book-pill" href="#book">BOOK YOUR CAB →</a>
-        </div>
-      </div>
-
-      <div class="booking" id="book">
-        <h2>Book Your Cab</h2>
-        <p class="sub">Submit your trip details directly via WhatsApp or Email to our 24/7 customer service desk.</p>
-        <div class="trip-toggle" role="group" aria-label="Trip type">
-          <button type="button" id="btnOneWay" class="active" aria-pressed="true">One-Way Drop</button>
-          <button type="button" id="btnTwoWay" aria-pressed="false">Round Trip</button>
-        </div>
-
-        <form id="bookingForm">
-          <input type="hidden" id="tripType" value="One-Way Drop">
-          <div class="form-row">
-            <div class="field">
-              <label for="pickup">Pickup city *</label>
-              <select id="pickup" name="pickup" required>
-                <option value="" disabled selected>Select Pickup City</option>
-                <option value="Ariyalur">Ariyalur</option>
-                <option value="Bengaluru">Bengaluru</option>
-                <option value="Chengalpattu">Chengalpattu</option>
-                <option value="Chennai">Chennai</option>
-                <option value="Coimbatore">Coimbatore</option>
-                <option value="Cuddalore">Cuddalore</option>
-                <option value="Dharmapuri">Dharmapuri</option>
-                <option value="Dindigul">Dindigul</option>
-                <option value="Erode">Erode</option>
-                <option value="Hosur">Hosur</option>
-                <option value="Kallakurichi">Kallakurichi</option>
-                <option value="Kanchipuram">Kanchipuram</option>
-                <option value="Kanyakumari">Kanyakumari</option>
-                <option value="Karaikudi">Karaikudi</option>
-                <option value="Karur">Karur</option>
-                <option value="Kodaikanal">Kodaikanal</option>
-                <option value="Krishnagiri">Krishnagiri</option>
-                <option value="Kumbakonam">Kumbakonam</option>
-                <option value="Madurai">Madurai</option>
-                <option value="Mayiladuthurai">Mayiladuthurai</option>
-                <option value="Munnar">Munnar</option>
-                <option value="Nagapattinam">Nagapattinam</option>
-                <option value="Nagercoil">Nagercoil</option>
-                <option value="Namakkal">Namakkal</option>
-                <option value="Ooty">Ooty</option>
-                <option value="Palani">Palani</option>
-                <option value="Perambalur">Perambalur</option>
-                <option value="Pollachi">Pollachi</option>
-                <option value="Puducherry">Puducherry</option>
-                <option value="Pudukkottai">Pudukkottai</option>
-                <option value="Rajapalayam">Rajapalayam</option>
-                <option value="Ramanathapuram">Ramanathapuram</option>
-                <option value="Rameswaram">Rameswaram</option>
-                <option value="Ranipet">Ranipet</option>
-                <option value="Salem">Salem</option>
-                <option value="Sivaganga">Sivaganga</option>
-                <option value="Sivakasi">Sivakasi</option>
-                <option value="Tenkasi">Tenkasi</option>
-                <option value="Thanjavur">Thanjavur</option>
-                <option value="Theni">Theni</option>
-                <option value="Thoothukudi">Thoothukudi</option>
-                <option value="Tiruchirappalli (Trichy)">Tiruchirappalli (Trichy)</option>
-                <option value="Tirunelveli">Tirunelveli</option>
-                <option value="Tirupathur">Tirupathur</option>
-                <option value="Tiruppur">Tiruppur</option>
-                <option value="Tiruvallur">Tiruvallur</option>
-                <option value="Tiruvannamalai">Tiruvannamalai</option>
-                <option value="Tiruvarur">Tiruvarur</option>
-                <option value="Vedasandur">Vedasandur</option>
-                <option value="Vellore">Vellore</option>
-                <option value="Viluppuram">Viluppuram</option>
-                <option value="Virudhunagar">Virudhunagar</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="drop">Drop city *</label>
-              <select id="drop" name="drop" required>
-                <option value="" disabled selected>Select Drop City</option>
-                <option value="Ariyalur">Ariyalur</option>
-                <option value="Bengaluru">Bengaluru</option>
-                <option value="Chengalpattu">Chengalpattu</option>
-                <option value="Chennai">Chennai</option>
-                <option value="Coimbatore">Coimbatore</option>
-                <option value="Cuddalore">Cuddalore</option>
-                <option value="Dharmapuri">Dharmapuri</option>
-                <option value="Dindigul">Dindigul</option>
-                <option value="Erode">Erode</option>
-                <option value="Hosur">Hosur</option>
-                <option value="Kallakurichi">Kallakurichi</option>
-                <option value="Kanchipuram">Kanchipuram</option>
-                <option value="Kanyakumari">Kanyakumari</option>
-                <option value="Karaikudi">Karaikudi</option>
-                <option value="Karur">Karur</option>
-                <option value="Kodaikanal">Kodaikanal</option>
-                <option value="Krishnagiri">Krishnagiri</option>
-                <option value="Kumbakonam">Kumbakonam</option>
-                <option value="Madurai">Madurai</option>
-                <option value="Mayiladuthurai">Mayiladuthurai</option>
-                <option value="Munnar">Munnar</option>
-                <option value="Nagapattinam">Nagapattinam</option>
-                <option value="Nagercoil">Nagercoil</option>
-                <option value="Namakkal">Namakkal</option>
-                <option value="Ooty">Ooty</option>
-                <option value="Palani">Palani</option>
-                <option value="Perambalur">Perambalur</option>
-                <option value="Pollachi">Pollachi</option>
-                <option value="Puducherry">Puducherry</option>
-                <option value="Pudukkottai">Pudukkottai</option>
-                <option value="Rajapalayam">Rajapalayam</option>
-                <option value="Ramanathapuram">Ramanathapuram</option>
-                <option value="Rameswaram">Rameswaram</option>
-                <option value="Ranipet">Ranipet</option>
-                <option value="Salem">Salem</option>
-                <option value="Sivaganga">Sivaganga</option>
-                <option value="Sivakasi">Sivakasi</option>
-                <option value="Tenkasi">Tenkasi</option>
-                <option value="Thanjavur">Thanjavur</option>
-                <option value="Theni">Theni</option>
-                <option value="Thoothukudi">Thoothukudi</option>
-                <option value="Tiruchirappalli (Trichy)">Tiruchirappalli (Trichy)</option>
-                <option value="Tirunelveli">Tirunelveli</option>
-                <option value="Tirupathur">Tirupathur</option>
-                <option value="Tiruppur">Tiruppur</option>
-                <option value="Tiruvallur">Tiruvallur</option>
-                <option value="Tiruvannamalai">Tiruvannamalai</option>
-                <option value="Tiruvarur">Tiruvarur</option>
-                <option value="Vedasandur">Vedasandur</option>
-                <option value="Vellore">Vellore</option>
-                <option value="Viluppuram">Viluppuram</option>
-                <option value="Virudhunagar">Virudhunagar</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="routePreview" class="route-preview hidden" aria-live="polite">
-            <span id="routePreviewText"></span>
-          </div>
-
-          <div class="field">
-            <label for="landmark">Pickup area / landmark (optional)</label>
-            <input id="landmark" name="landmark" type="text" placeholder="e.g., Airport Terminal 1, Anna Nagar, Bus Stand">
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="date">Pickup date *</label>
-              <input id="date" name="date" type="date" required>
-            </div>
-            <div class="field">
-              <label for="time">Pickup time *</label>
-              <input id="time" name="time" type="time" required>
-            </div>
-          </div>
-
-          <div class="field hidden" id="returnDateWrap">
-            <label for="returnDate">Return date *</label>
-            <input id="returnDate" name="returnDate" type="date">
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="cabType">Select vehicle *</label>
-              <select id="cabType" name="cabType" required>
-                <option value="Sedan (Dzire / Etios)">Sedan (Dzire / Etios)</option>
-                <option value="SUV (Innova / Ertiga)">SUV (Innova / Ertiga)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="customerName">Your name (optional)</label>
-              <input id="customerName" name="customerName" type="text" autocomplete="name" placeholder="Enter your name">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="phone">Mobile number *</label>
-            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="e.g., 9876543210" pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" required title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.">
-          </div>
-
-          <div class="submit-group">
-            <button class="btn btn-green full" type="button" id="btnSubmitWhatsapp">Book via WhatsApp →</button>
-            <button class="btn btn-blue full" type="button" id="btnSubmitEmail">Book via Email →</button>
-          </div>
-          <p class="note">Your booking is a request, not a confirmed reservation. Our 24/7 customer service team will contact you to confirm availability and final pricing.</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Trust Stats Strip -->
-  <div class="trust-strip">
-    <div class="trust-grid">
-      <div class="trust-item">
-        <strong>24/7</strong>
-        <span>Live Dispatch &amp; Support</span>
-      </div>
-      <div class="trust-item">
-        <strong>50+ Cities</strong>
-        <span>Across Tamil Nadu &amp; Nearby</span>
-      </div>
-      <div class="trust-item">
-        <strong>Verified</strong>
-        <span>Experienced Outstation Drivers</span>
-      </div>
-      <div class="trust-item">
-        <strong>Zero</strong>
-        <span>Return Fare on Drop Trips</span>
-      </div>
-    </div>
-  </div>
-
-  <section id="tariff">
-    <div class="container">
-      <div class="section-head">
-        <h2>Transparent Outstation Tariff</h2>
-        <p>Base fare rates shown below. Toll, parking and applicable state permit charges are extra at actual cost.</p>
-      </div>
-      <div class="tariffs">
-        <article class="tariff featured">
-          <span class="tag">ONE-WAY DROP</span>
-          <h3>Sedan One-Way</h3>
-          <p class="models">Swift Dzire, Toyota Etios, Xcent</p>
-          <div class="price">
-            <span class="orig-price">₹15</span>₹14 <small>/ km</small>
-            <span class="offer-badge">OFFER</span>
-          </div>
-          <ul>
-            <li><span>Minimum billing</span><strong>130 km</strong></li>
-            <li><span>Driver allowance</span><strong>₹400</strong></li>
-            <li><span>Seating</span><strong>4 + driver</strong></li>
-            <li><span>Luggage</span><strong>2 large bags</strong></li>
-          </ul>
-          <button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="Sedan (Dzire / Etios)">Select Sedan</button>
-        </article>
-
-        <article class="tariff">
-          <span class="tag">ONE-WAY DROP</span>
-          <h3>SUV One-Way</h3>
-          <p class="models">Toyota Innova, Maruti Ertiga, Marazzo</p>
-          <div class="price">
-            <span class="orig-price">₹20</span>₹19 <small>/ km</small>
-            <span class="offer-badge">OFFER</span>
-          </div>
-          <ul>
-            <li><span>Minimum billing</span><strong>130 km</strong></li>
-            <li><span>Driver allowance</span><strong>₹500</strong></li>
-            <li><span>Seating</span><strong>6 / 7 + driver</strong></li>
-            <li><span>Luggage</span><strong>4 large bags</strong></li>
-          </ul>
-          <button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="SUV (Innova / Ertiga)">Select SUV</button>
-        </article>
-
-        <article class="tariff">
-          <span class="tag round">ROUND TRIP</span>
-          <h3>Sedan Round Trip</h3>
-          <p class="models">Swift Dzire, Toyota Etios, Xcent</p>
-          <div class="price">
-            <span class="orig-price">₹14</span>₹13 <small>/ km</small>
-            <span class="offer-badge">OFFER</span>
-          </div>
-          <ul>
-            <li><span>Minimum billing</span><strong>250 km / day</strong></li>
-            <li><span>Driver allowance</span><strong>₹400 / day</strong></li>
-            <li><span>Seating</span><strong>4 + driver</strong></li>
-            <li><span>Luggage</span><strong>2 large bags</strong></li>
-          </ul>
-          <button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="Sedan (Dzire / Etios)">Select Round Trip Sedan</button>
-        </article>
-
-        <article class="tariff">
-          <span class="tag round">ROUND TRIP</span>
-          <h3>SUV Round Trip</h3>
-          <p class="models">Toyota Innova, Innova Crysta, Ertiga</p>
-          <div class="price">
-            <span class="orig-price">₹19</span>₹18 <small>/ km</small>
-            <span class="offer-badge">OFFER</span>
-          </div>
-          <ul>
-            <li><span>Minimum billing</span><strong>250 km / day</strong></li>
-            <li><span>Driver allowance</span><strong>₹500 / day</strong></li>
-            <li><span>Seating</span><strong>6 / 7 + driver</strong></li>
-            <li><span>Luggage</span><strong>4 large bags</strong></li>
-          </ul>
-          <button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="SUV (Innova / Ertiga)">Select Round Trip SUV</button>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="calc" id="calculator">
-    <div class="container">
-      <div class="section-head">
-        <h2>Instant Fare Estimator</h2>
-        <p>Estimate your base fare. Toll, parking and applicable state permit charges are extra at actual cost.</p>
-      </div>
-      <div class="calc-box">
-        <div>
-          <div class="field">
-            <label for="calcTrip">Trip type</label>
-            <select id="calcTrip">
-              <option value="oneway">One-way (minimum 130 km)</option>
-              <option value="twoway">Round trip (minimum 250 km per day)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="calcVehicle">Vehicle type</label>
-            <select id="calcVehicle">
-              <option value="sedan">Sedan</option>
-              <option value="suv">SUV</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="calcKm">Estimated total billable distance (km)</label>
-            <input id="calcKm" type="number" min="1" step="1" value="150" inputmode="numeric">
-          </div>
-          <div class="field hidden" id="calcDaysWrap">
-            <label for="calcDays">Number of calendar days</label>
-            <input id="calcDays" type="number" min="1" max="60" step="1" value="1" inputmode="numeric">
-          </div>
-          <p class="note" style="color:#cbd5e1">For round trips, minimum billing is 250 km for each calendar day. Enter the estimated total trip distance above.</p>
-        </div>
-
-        <div class="calc-result">
-          <div class="muted">Estimated base fare</div>
-          <div class="amount" id="estTotal" aria-live="polite">₹2,500</div>
-          <p class="breakdown" id="estBreakdown">150 km billed (130 km minimum) × ₹14/km + ₹400 driver allowance</p>
-          <button type="button" id="btnCalcProceed" class="btn btn-gold">Proceed to Book</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="routes">
-    <div class="container">
-      <div class="section-head">
-        <h2>Popular One-Way Routes</h2>
-        <p>Select a route to fill in the pickup and drop locations in the booking form.</p>
-      </div>
-      <div class="routes">
-        <article class="route">
-          <div>
-            <h3>Chennai → Madurai</h3>
-            <p>Approx. 460 km · Sedan from ₹6,840</p>
-          </div>
-          <button type="button" data-from="Chennai" data-to="Madurai" data-km="460">Book</button>
-        </article>
-        <article class="route">
-          <div>
-            <h3>Chennai → Coimbatore</h3>
-            <p>Approx. 505 km · Sedan from ₹7,470</p>
-          </div>
-          <button type="button" data-from="Chennai" data-to="Coimbatore" data-km="505">Book</button>
-        </article>
-        <article class="route">
-          <div>
-            <h3>Madurai → Rameswaram</h3>
-            <p>Approx. 175 km · Sedan from ₹2,850</p>
-          </div>
-          <button type="button" data-from="Madurai" data-to="Rameswaram" data-km="175">Book</button>
-        </article>
-        <article class="route">
-          <div>
-            <h3>Madurai → Kodaikanal</h3>
-            <p>Approx. 115 km · Sedan from ₹2,220*</p>
-          </div>
-          <button type="button" data-from="Madurai" data-to="Kodaikanal" data-km="115">Book</button>
-        </article>
-        <article class="route">
-          <div>
-            <h3>Dindigul → Chennai</h3>
-            <p>Approx. 420 km · Sedan from ₹6,280</p>
-          </div>
-          <button type="button" data-from="Dindigul" data-to="Chennai" data-km="420">Book</button>
-        </article>
-        <article class="route">
-          <div>
-            <h3>Trichy → Bengaluru</h3>
-            <p>Approx. 340 km · Sedan from ₹5,160</p>
-          </div>
-          <button type="button" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru" data-km="340">Book</button>
-        </article>
-      </div>
-      <p class="note" style="text-align:center;margin-top:18px">*Route fares are indicative estimates using the 130 km one-way minimum and exclude toll, parking and permit charges. Actual route distance and final quote may vary.</p>
-    </div>
-  </section>
-
-  <!-- Customer Reviews -->
-  <section class="reviews-section" id="reviews">
-    <div class="container">
-      <div class="section-head">
-        <h2>What Our Passengers Say</h2>
-        <p>Feedback from travelers booking one-way and round-trip outstation rides across Tamil Nadu.</p>
-      </div>
-      <div class="reviews">
-        <article class="review-card">
-          <div>
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <p>"Booked an early morning Sedan from Chennai Airport to Madurai. The driver arrived 15 minutes early, the car was clean, and the billing matched the exact estimate."</p>
-          </div>
-          <div class="reviewer">
-            <strong>Karthik Subramanian</strong>
-            Chennai → Madurai · One-Way Drop
-          </div>
-        </article>
-
-        <article class="review-card">
-          <div>
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <p>"Very responsive WhatsApp support even at midnight. We booked an Innova for a family trip from Trichy to Bengaluru and had a smooth, safe highway journey."</p>
-          </div>
-          <div class="reviewer">
-            <strong>Priya Darshini</strong>
-            Trichy → Bengaluru · One-Way Drop
-          </div>
-        </article>
-
-        <article class="review-card">
-          <div>
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <p>"Transparent pricing without unnecessary return charges. Used their service twice between Coimbatore and Salem—polite drivers and punctual doorstep pickup."</p>
-          </div>
-          <div class="reviewer">
-            <strong>Senthil Nathan</strong>
-            Coimbatore → Salem · One-Way Drop
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section id="faq">
-    <div class="container">
-      <div class="section-head">
-        <h2>Frequently Asked Questions</h2>
-        <p>Quick answers about one-way billing, toll charges, and cab confirmation.</p>
-      </div>
-      <div class="faq-list">
-        <details>
-          <summary>How is the one-way drop taxi fare calculated?</summary>
-          <p>For one-way drops, you pay only for the pickup-to-drop distance (subject to a 130 km minimum billing) multiplied by the per-km rate, plus a single driver allowance. Toll fees, parking, and inter-state permits (for Bengaluru, Puducherry, or Munnar) are payable at actuals.</p>
-        </details>
-        <details>
-          <summary>When will I receive my driver and vehicle details?</summary>
-          <p>Once you submit your request via WhatsApp or Email, our 24/7 dispatch team confirms vehicle availability immediately. Driver name, phone number, and car registration details are shared via SMS/WhatsApp at least 2 to 3 hours before pickup.</p>
-        </details>
-        <details>
-          <summary>Are hill-station charges applicable for Ooty, Kodaikanal, or Munnar?</summary>
-          <p>Yes, trips involving steep ghat sections such as Ooty, Kodaikanal, or Munnar may include a standard hill-station allowance and applicable state entry permit charges, which our team will clarify clearly before confirming your booking.</p>
-        </details>
-        <details>
-          <summary>Can I modify or cancel my booking after requesting a cab?</summary>
-          <p>Yes. Since there is no advance payment required to submit a booking request, you can call or WhatsApp our 24/7 helpline at +91 95859 51177 anytime to reschedule or cancel your trip.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Office Location Section -->
-  <section class="office-section" id="office">
-    <div class="container">
-      <div class="office-card">
-        <div class="office-info">
-          <h3>Our Office &amp; 24/7 Dispatch Center</h3>
-          <p>Visit our office or open our verified location on Google Maps for directions, in-person bookings, and fleet support.</p>
-        </div>
-        <div class="office-actions">
-          <a class="btn btn-gold" href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer">📍 View Office on Google Maps</a>
-          <a class="btn btn-green" href="tel:+919585951177">☎ Call +91 95859 51177</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer id="contact">
-  <div class="footer-grid">
-    <div>
-      <h3>TRIP ONE WAY CABS</h3>
-      <p>Your outstation and drop taxi booking service across Tamil Nadu and selected nearby destinations. Contact our 24/7 customer service team to check vehicle availability and confirm your fare.</p>
-    </div>
-    <div>
-      <h3>Quick Links</h3>
-      <a href="#book">Book a Cab</a>
-      <a href="#tariff">Tariff</a>
-      <a href="#calculator">Fare Calculator</a>
-      <a href="#routes">Popular Routes</a>
-      <a href="#reviews">Customer Reviews</a>
-      <a href="#faq">FAQ</a>
-      <a href="#office">Office Location</a>
-    </div>
-    <div>
-      <h3>24/7 Customer Service</h3>
-      <a href="tel:+919585951177">☎ +91 95859 51177</a>
-      <a href="https://wa.me/919585951177" target="_blank" rel="noopener">WhatsApp: +91 95859 51177</a>
-      <a href="mailto:triponewaycabs@gmail.com">triponewaycabs@gmail.com</a>
-      <a href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer">📍 Office Location (Google Maps)</a>
-    </div>
-  </div>
-  <div class="copyright">© <span id="year">2026</span> TRIP ONE WAY CABS. All Rights Reserved.</div>
-</footer>
-
-<div class="floatbar">
-  <a class="float-wa" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20need%20a%20taxi%20quote." target="_blank" rel="noopener">WhatsApp</a>
-  <a class="float-mail" href="mailto:triponewaycabs@gmail.com?subject=Cab%20Booking%20Enquiry%20-%20TRIP%20ONE%20WAY%20CABS">Email</a>
-  <a class="float-call" href="tel:+919585951177">Call 24/7</a>
+<div id="bookingFormWrap">
+<div class="trip-toggle" role="group" aria-label="Trip type">
+<button type="button" id="btnOneWay" class="active" aria-pressed="true">One-Way Drop</button>
+<button type="button" id="btnTwoWay" aria-pressed="false">Round Trip</button>
+</div>
+<form id="bookingForm">
+<input type="hidden" id="tripType" value="One-Way Drop">
+<div class="city-row">
+<div class="field"><label for="pickup">Pickup city *</label><select id="pickup" name="pickup" required></select></div>
+<button type="button" id="btnSwapCities" class="swap-btn" title="Swap pickup and drop cities" aria-label="Swap pickup and drop cities">⇄</button>
+<div class="field"><label for="drop">Drop city *</label><select id="drop" name="drop" required></select></div>
+</div>
+<div id="routePreview" class="route-preview hidden" aria-live="polite"><span id="routePreviewText"></span></div>
+<div class="field"><label for="landmark">Pickup area / landmark (optional)</label><input id="landmark" name="landmark" type="text" placeholder="e.g., Airport Terminal 1, Anna Nagar, Bus Stand"></div>
+<div class="form-row">
+<div class="field"><label for="date">Pickup date *</label><input id="date" name="date" type="date" required></div>
+<div class="field"><label for="time">Pickup time *</label><input id="time" name="time" type="time" required></div>
+</div>
+<div class="field hidden" id="returnDateWrap"><label for="returnDate">Return date *</label><input id="returnDate" name="returnDate" type="date"></div>
+<div class="form-row">
+<div class="field"><label for="cabType">Select vehicle *</label><select id="cabType" name="cabType" required><option value="Sedan (Dzire / Etios)">Sedan (Dzire / Etios)</option><option value="SUV (Innova / Ertiga)">SUV (Innova / Ertiga)</option></select></div>
+<div class="field"><label for="customerName">Your name (optional)</label><input id="customerName" name="customerName" type="text" autocomplete="name" placeholder="Enter your name"></div>
+</div>
+<div class="field"><label for="phone">Mobile number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="e.g., 9876543210" pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" required title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9."></div>
+<button class="btn btn-book-now" type="submit" id="btnBookNow">BOOK NOW →</button>
+<p class="note">No advance payment required. Our 24/7 customer service team will call/WhatsApp you shortly to confirm your cab.</p>
+</form>
 </div>
 
+<!-- Instant Multi-Channel Confirmation View -->
+<div id="bookingConfirm" class="confirm-box hidden" aria-live="polite">
+<div class="confirm-badge">✓</div>
+<h3>Booking Request Sent!</h3>
+<p id="confirmStatus">Your request has been dispatched to our 24/7 desk. Need instant confirmation? Tap any channel below:</p>
+<div class="confirm-summary" id="confirmSummary"></div>
+<div class="quick-channels">
+<a id="linkQuickWa" class="btn btn-green" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<a id="linkQuickSms" class="btn btn-blue" href="#">Send SMS</a>
+<a class="btn btn-gold" href="tel:+919585951177">Call Now</a>
+</div>
+<button type="button" id="btnNewBooking" class="btn btn-reset">Book Another Trip</button>
+</div>
+</div>
+</div>
+</section>
+<div class="trust-strip">
+<div class="trust-grid">
+<div class="trust-item"><strong>24/7</strong><span>Live Dispatch &amp; Support</span></div>
+<div class="trust-item"><strong>50+ Cities</strong><span>Across Tamil Nadu &amp; Nearby</span></div>
+<div class="trust-item"><strong>Verified</strong><span>Experienced Outstation Drivers</span></div>
+<div class="trust-item"><strong>Zero</strong><span>Return Fare on Drop Trips</span></div>
+</div>
+</div>
+<section id="tariff">
+<div class="container">
+<div class="section-head"><h2>Transparent Outstation Tariff</h2><p>Base fare rates shown below. Toll, parking and applicable state permit charges are extra at actual cost.</p></div>
+<div class="tariffs">
+<article class="tariff featured">
+<span class="tag">ONE-WAY DROP</span><h3>Sedan One-Way</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p>
+<div class="price"><span class="orig-price">₹15</span>₹14 <small>/ km</small><span class="offer-badge">OFFER</span></div>
+<ul><li><span>Minimum billing</span><strong>130 km</strong></li><li><span>Driver allowance</span><strong>₹400</strong></li><li><span>Seating</span><strong>4 + driver</strong></li><li><span>Luggage</span><strong>2 large bags</strong></li></ul>
+<button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="Sedan (Dzire / Etios)">Select Sedan</button>
+</article>
+<article class="tariff">
+<span class="tag">ONE-WAY DROP</span><h3>SUV One-Way</h3><p class="models">Toyota Innova, Maruti Ertiga, Marazzo</p>
+<div class="price"><span class="orig-price">₹20</span>₹19 <small>/ km</small><span class="offer-badge">OFFER</span></div>
+<ul><li><span>Minimum billing</span><strong>130 km</strong></li><li><span>Driver allowance</span><strong>₹500</strong></li><li><span>Seating</span><strong>6 / 7 + driver</strong></li><li><span>Luggage</span><strong>4 large bags</strong></li></ul>
+<button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="SUV (Innova / Ertiga)">Select SUV</button>
+</article>
+<article class="tariff">
+<span class="tag round">ROUND TRIP</span><h3>Sedan Round Trip</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p>
+<div class="price"><span class="orig-price">₹14</span>₹13 <small>/ km</small><span class="offer-badge">OFFER</span></div>
+<ul><li><span>Minimum billing</span><strong>250 km / day</strong></li><li><span>Driver allowance</span><strong>₹400 / day</strong></li><li><span>Seating</span><strong>4 + driver</strong></li><li><span>Luggage</span><strong>2 large bags</strong></li></ul>
+<button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="Sedan (Dzire / Etios)">Select Round Trip Sedan</button>
+</article>
+<article class="tariff">
+<span class="tag round">ROUND TRIP</span><h3>SUV Round Trip</h3><p class="models">Toyota Innova, Innova Crysta, Ertiga</p>
+<div class="price"><span class="orig-price">₹19</span>₹18 <small>/ km</small><span class="offer-badge">OFFER</span></div>
+<ul><li><span>Minimum billing</span><strong>250 km / day</strong></li><li><span>Driver allowance</span><strong>₹500 / day</strong></li><li><span>Seating</span><strong>6 / 7 + driver</strong></li><li><span>Luggage</span><strong>4 large bags</strong></li></ul>
+<button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="SUV (Innova / Ertiga)">Select Round Trip SUV</button>
+</article>
+</div>
+</div>
+</section>
+<section class="calc" id="calculator">
+<div class="container">
+<div class="section-head"><h2>Instant Fare Estimator</h2><p>Estimate your base fare. Toll, parking and applicable state permit charges are extra at actual cost.</p></div>
+<div class="calc-box">
+<div>
+<div class="field"><label for="calcTrip">Trip type</label><select id="calcTrip"><option value="oneway">One-way (minimum 130 km)</option><option value="twoway">Round trip (minimum 250 km per day)</option></select></div>
+<div class="field"><label for="calcVehicle">Vehicle type</label><select id="calcVehicle"><option value="sedan">Sedan</option><option value="suv">SUV</option></select></div>
+<div class="field"><label for="calcKm">Estimated total billable distance (km)</label><input id="calcKm" type="number" min="1" max="10000" step="1" value="150" inputmode="numeric"></div>
+<div class="field hidden" id="calcDaysWrap"><label for="calcDays">Number of calendar days</label><input id="calcDays" type="number" min="1" max="60" step="1" value="1" inputmode="numeric"></div>
+<p class="note" style="color:#cbd5e1">For round trips, minimum billing is 250 km for each calendar day. Enter the estimated total trip distance above.</p>
+</div>
+<div class="calc-result">
+<div class="muted">Estimated base fare</div>
+<div id="minAppliedBadge" class="min-pill hidden"></div>
+<div class="amount" id="estTotal" aria-live="polite">₹2,500</div>
+<p class="breakdown" id="estBreakdown">150 km billed (130 km minimum) × ₹14/km + ₹400 driver allowance</p>
+<button type="button" id="btnCalcProceed" class="btn btn-gold">Proceed to Book</button>
+</div>
+</div>
+</div>
+</section>
+<section id="routes">
+<div class="container">
+<div class="section-head"><h2>Popular One-Way Routes</h2><p>Select a route to fill in the pickup and drop locations in the booking form.</p></div>
+<div class="routes">
+<article class="route"><div><h3>Chennai → Madurai</h3><p>Approx. 460 km · Sedan from ₹6,840</p></div><button type="button" data-from="Chennai" data-to="Madurai" data-km="460">Book</button></article>
+<article class="route"><div><h3>Chennai → Coimbatore</h3><p>Approx. 505 km · Sedan from ₹7,470</p></div><button type="button" data-from="Chennai" data-to="Coimbatore" data-km="505">Book</button></article>
+<article class="route"><div><h3>Madurai → Rameswaram</h3><p>Approx. 175 km · Sedan from ₹2,850</p></div><button type="button" data-from="Madurai" data-to="Rameswaram" data-km="175">Book</button></article>
+<article class="route"><div><h3>Madurai → Kodaikanal</h3><p>Approx. 115 km · Sedan from ₹2,220*</p></div><button type="button" data-from="Madurai" data-to="Kodaikanal" data-km="115">Book</button></article>
+<article class="route"><div><h3>Dindigul → Chennai</h3><p>Approx. 420 km · Sedan from ₹6,280</p></div><button type="button" data-from="Dindigul" data-to="Chennai" data-km="420">Book</button></article>
+<article class="route"><div><h3>Trichy → Bengaluru</h3><p>Approx. 340 km · Sedan from ₹5,160</p></div><button type="button" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru" data-km="340">Book</button></article>
+</div>
+<p class="note" style="text-align:center;margin-top:18px">*Route fares are indicative estimates using the 130 km one-way minimum and exclude toll, parking and permit charges. Actual route distance and final quote may vary.</p>
+</div>
+</section>
+<section class="reviews-section" id="reviews">
+<div class="container">
+<div class="section-head"><h2>What Our Passengers Say</h2><p>Feedback from travelers booking one-way and round-trip outstation rides across Tamil Nadu.</p></div>
+<div class="reviews">
+<article class="review-card"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"Booked an early morning Sedan from Chennai Airport to Madurai. The driver arrived 15 minutes early, the car was clean, and the billing matched the exact estimate."</p></div><div class="reviewer"><strong>Karthik Subramanian</strong>Chennai → Madurai · One-Way Drop</div></article>
+<article class="review-card"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"Very responsive WhatsApp support even at midnight. We booked an Innova for a family trip from Trichy to Bengaluru and had a smooth, safe highway journey."</p></div><div class="reviewer"><strong>Priya Darshini</strong>Trichy → Bengaluru · One-Way Drop</div></article>
+<article class="review-card"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"Transparent pricing without unnecessary return charges. Used their service twice between Coimbatore and Salem—polite drivers and punctual doorstep pickup."</p></div><div class="reviewer"><strong>Senthil Nathan</strong>Coimbatore → Salem · One-Way Drop</div></article>
+</div>
+</div>
+</section>
+<section id="faq">
+<div class="container">
+<div class="section-head"><h2>Frequently Asked Questions</h2><p>Quick answers about one-way billing, toll charges, and cab confirmation.</p></div>
+<div class="faq-list">
+<details><summary>How is the one-way drop taxi fare calculated?</summary><p>For one-way drops, you pay only for the pickup-to-drop distance (subject to a 130 km minimum billing) multiplied by the per-km rate, plus a single driver allowance. Toll fees, parking, and inter-state permits (for Bengaluru, Puducherry, or Munnar) are payable at actuals.</p></details>
+<details><summary>When will I receive my driver and vehicle details?</summary><p>Once you submit your request via our booking form, WhatsApp, or Email, our 24/7 dispatch team confirms vehicle availability immediately. Driver name, phone number, and car registration details are shared via SMS/WhatsApp at least 2 to 3 hours before pickup.</p></details>
+<details><summary>Are hill-station charges applicable for Ooty, Kodaikanal, or Munnar?</summary><p>Yes, trips involving steep ghat sections such as Ooty, Kodaikanal, or Munnar may include a standard hill-station allowance and applicable state entry permit charges, which our team will clarify clearly before confirming your booking.</p></details>
+<details><summary>Can I modify or cancel my booking after requesting a cab?</summary><p>Yes. Since there is no advance payment required to submit a booking request, you can call or WhatsApp our 24/7 helpline at +91 95859 51177 anytime to reschedule or cancel your trip.</p></details>
+</div>
+</div>
+</section>
+<section class="office-section" id="office">
+<div class="container">
+<div class="office-card">
+<div class="office-info"><h3>Our Office &amp; 24/7 Dispatch Center</h3><p>Visit our office or open our verified location on Google Maps for directions, in-person bookings, and fleet support.</p></div>
+<div class="office-actions"><a class="btn btn-gold" href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer">📍 View Office on Google Maps</a><a class="btn btn-green" href="tel:+919585951177">☎ Call +91 95859 51177</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer id="contact">
+<div class="footer-grid">
+<div><h3>TRIP ONE WAY CABS</h3><p>Your outstation and drop taxi booking service across Tamil Nadu and selected nearby destinations. Contact our 24/7 customer service team to check vehicle availability and confirm your fare.</p></div>
+<div><h3>Quick Links</h3><a href="#book">Book a Cab</a><a href="#tariff">Tariff</a><a href="#calculator">Fare Calculator</a><a href="#routes">Popular Routes</a><a href="#reviews">Customer Reviews</a><a href="#faq">FAQ</a><a href="#office">Office Location</a></div>
+<div><h3>24/7 Customer Service</h3><a href="tel:+919585951177">☎ +91 95859 51177</a><a href="https://wa.me/919585951177" target="_blank" rel="noopener">WhatsApp: +91 95859 51177</a><a href="mailto:triponewaycabs@gmail.com">triponewaycabs@gmail.com</a><a href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer">📍 Office Location (Google Maps)</a></div>
+</div>
+<div class="copyright">© <span id="year">2026</span> TRIP ONE WAY CABS. All Rights Reserved.</div>
+</footer>
+<div class="floatbar">
+<a class="float-wa" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20need%20a%20taxi%20quote." target="_blank" rel="noopener">WhatsApp</a>
+<a class="float-mail" href="mailto:triponewaycabs@gmail.com?subject=Cab%20Booking%20Enquiry%20-%20TRIP%20ONE%20WAY%20CABS">Email</a>
+<a class="float-call" href="tel:+919585951177">Call 24/7</a>
+</div>
 <script>
-(() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const bookingForm = $("bookingForm");
-  const today = new Date();
-  const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  $("date").min = localDate;
-  $("date").value = localDate;
-  $("returnDate").min = localDate;
-  $("year").textContent = new Date().getFullYear();
+(()=>{
+"use strict";
+// Trial Email Endpoint (FormSubmit sends directly to triponewaycabs@gmail.com)
+const EMAIL_ENDPOINT="https://formsubmit.co/ajax/triponewaycabs@gmail.com";
+// Optional: Paste a Google Apps Script / Make.com / Zapier Webhook URL below for simultaneous Google Sheet + SMS/WhatsApp API dispatch
+const WEBHOOK_URL="";
 
-  // Known popular route distances (km) for live preview
-  const knownRoutes = {
-    "Chennai|Madurai": 460,
-    "Madurai|Chennai": 460,
-    "Chennai|Coimbatore": 505,
-    "Coimbatore|Chennai": 505,
-    "Madurai|Rameswaram": 175,
-    "Rameswaram|Madurai": 175,
-    "Madurai|Kodaikanal": 115,
-    "Kodaikanal|Madurai": 115,
-    "Dindigul|Chennai": 420,
-    "Chennai|Dindigul": 420,
-    "Tiruchirappalli (Trichy)|Bengaluru": 340,
-    "Bengaluru|Tiruchirappalli (Trichy)": 340,
-    "Chennai|Bengaluru": 350,
-    "Bengaluru|Chennai": 350,
-    "Chennai|Tiruchirappalli (Trichy)": 330,
-    "Tiruchirappalli (Trichy)|Chennai": 330,
-    "Coimbatore|Bengaluru": 365,
-    "Bengaluru|Coimbatore": 365
+const $=id=>document.getElementById(id),
+cities=["Ariyalur","Bengaluru","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Hosur","Kallakurichi","Kanchipuram","Kanyakumari","Karaikudi","Karur","Kodaikanal","Krishnagiri","Kumbakonam","Madurai","Mayiladuthurai","Munnar","Nagapattinam","Nagercoil","Namakkal","Ooty","Palani","Perambalur","Pollachi","Puducherry","Pudukkottai","Rajapalayam","Ramanathapuram","Rameswaram","Ranipet","Salem","Sivaganga","Sivakasi","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli (Trichy)","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vedasandur","Vellore","Viluppuram","Virudhunagar"],
+populateSelect=(el,placeholder)=>{
+  const frag=document.createDocumentFragment(),def=document.createElement("option");
+  def.value="";def.disabled=true;def.selected=true;def.textContent=placeholder;frag.appendChild(def);
+  cities.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;frag.appendChild(o)});
+  el.appendChild(frag);
+};
+populateSelect($("pickup"),"Select Pickup City");
+populateSelect($("drop"),"Select Drop City");
+
+const bookingForm=$("bookingForm"),
+getLocalDate=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10),
+now=new Date(),localDate=getLocalDate(now);
+$("date").min=localDate;$("date").value=localDate;$("returnDate").min=localDate;
+$("year").textContent=now.getFullYear();
+
+const defTime=new Date(now.getTime()+60*60000);
+defTime.setMinutes(defTime.getMinutes()<30?30:60,0,0);
+if(getLocalDate(defTime)===localDate)$("time").value=defTime.toTimeString().slice(0,5);
+
+const pairs=[["Chennai","Madurai",460],["Chennai","Coimbatore",505],["Madurai","Rameswaram",175],["Madurai","Kodaikanal",115],["Dindigul","Chennai",420],["Tiruchirappalli (Trichy)","Bengaluru",340],["Chennai","Bengaluru",350],["Chennai","Tiruchirappalli (Trichy)",330],["Coimbatore","Bengaluru",365],["Chennai","Puducherry",155],["Chennai","Salem",345],["Coimbatore","Ooty",85],["Madurai","Munnar",155],["Madurai","Kanyakumari",245],["Salem","Bengaluru",205]],
+knownRoutes={};
+pairs.forEach(([a,b,km])=>{knownRoutes[`${a}|${b}`]=km;knownRoutes[`${b}|${a}`]=km});
+
+function updateRoutePreview(){
+  const p=$("pickup").value,d=$("drop").value,round=$("tripType").value==="Two-Way Round Trip",suv=$("cabType").value.startsWith("SUV"),prev=$("routePreview"),txt=$("routePreviewText");
+  if(!p||!d||p===d){prev.classList.add("hidden");return}
+  const km=knownRoutes[`${p}|${d}`];
+  if(!km){prev.classList.add("hidden");return}
+  if(!round){
+    const est=Math.max(km,130)*(suv?19:14)+(suv?500:400);
+    txt.textContent=`Est. ${km} km · Base fare ~₹${est.toLocaleString("en-IN")} + toll/permit`;
+  }else{
+    const rKm=km*2,est=Math.max(rKm,250)*(suv?18:13)+(suv?500:400);
+    txt.textContent=`Est. ~${rKm} km round trip · Base fare from ₹${est.toLocaleString("en-IN")}`;
+  }
+  prev.classList.remove("hidden");
+}
+
+function setTripType(type){
+  const round=type==="Two-Way Round Trip";
+  $("tripType").value=type;
+  $("btnOneWay").classList.toggle("active",!round);
+  $("btnTwoWay").classList.toggle("active",round);
+  $("btnOneWay").setAttribute("aria-pressed",String(!round));
+  $("btnTwoWay").setAttribute("aria-pressed",String(round));
+  $("returnDateWrap").classList.toggle("hidden",!round);
+  $("returnDate").required=round;
+  if(!round)$("returnDate").value="";
+  updateReturnMin();updateRoutePreview();
+}
+
+function updateReturnMin(){
+  const pd=$("date").value||localDate;
+  $("returnDate").min=pd;
+  if($("returnDate").value&&$("returnDate").value<pd)$("returnDate").value=pd;
+}
+
+$("btnOneWay").addEventListener("click",()=>setTripType("One-Way Drop"));
+$("btnTwoWay").addEventListener("click",()=>setTripType("Two-Way Round Trip"));
+$("date").addEventListener("change",updateReturnMin);
+$("pickup").addEventListener("change",updateRoutePreview);
+$("drop").addEventListener("change",updateRoutePreview);
+$("cabType").addEventListener("change",updateRoutePreview);
+$("btnSwapCities").addEventListener("click",()=>{
+  const p=$("pickup").value,d=$("drop").value;
+  if(!p&&!d)return;
+  $("pickup").value=d;$("drop").value=p;updateRoutePreview();
+});
+$("phone").addEventListener("input",e=>{
+  let v=e.target.value.replace(/\D/g,"");
+  if(v.length===12&&v.startsWith("91"))v=v.slice(2);
+  else if(v.length===11&&v.startsWith("0"))v=v.slice(1);
+  e.target.value=v.slice(0,10);
+});
+
+function validateAndGetBookingDetails(){
+  if(!bookingForm.reportValidity())return null;
+  const p=$("pickup").value,d=$("drop").value;
+  if(p&&d&&p===d){
+    $("drop").setCustomValidity("Drop city must be different from pickup city.");
+    $("drop").reportValidity();$("drop").setCustomValidity("");return null;
+  }
+  const todayStr=getLocalDate(new Date());
+  if($("date").value===todayStr&&$("time").value){
+    const cur=new Date().toTimeString().slice(0,5);
+    if($("time").value<cur){
+      $("time").setCustomValidity("Please select an upcoming pickup time for today.");
+      $("time").reportValidity();$("time").setCustomValidity("");return null;
+    }
+  }
+  const phone=$("phone").value.trim();
+  if(!/^[6-9]\d{9}$/.test(phone)){
+    $("phone").setCustomValidity("Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.");
+    $("phone").reportValidity();$("phone").setCustomValidity("");return null;
+  }
+  const lm=$("landmark").value.trim(),nm=$("customerName").value.trim(),trip=$("tripType").value,
+  dt=$("date").value,tm=$("time").value,ret=$("returnDate").value,veh=$("cabType").value,
+  fields=[
+    ...(nm?[["Customer Name",nm]]:[]),
+    ["Trip Type",trip],
+    ["Pickup City",p],
+    ...(lm?[["Pickup Area/Landmark",lm]]:[]),
+    ["Drop City",d],
+    ["Pickup Date",dt],
+    ["Pickup Time",tm],
+    ...(trip==="Two-Way Round Trip"?[["Return Date",ret]]:[]),
+    ["Vehicle",veh],
+    ["Customer Mobile",phone]
+  ],
+  summary=fields.map(([k,v])=>`${k}: ${v}`).join("\n");
+  return{
+    pickup:p,drop:d,summary,
+    payload:{
+      _subject:`New Cab Booking: ${p} to ${d} (${trip})`,
+      _template:"table",
+      Customer_Name:nm||"Not provided",
+      Trip_Type:trip,
+      Pickup_City:p,
+      Pickup_Landmark:lm||"Not provided",
+      Drop_City:d,
+      Pickup_Date:dt,
+      Pickup_Time:tm,
+      Return_Date:trip==="Two-Way Round Trip"?ret:"N/A",
+      Vehicle:veh,
+      Customer_Mobile:phone
+    },
+    fullText:"New Booking Request - TRIP ONE WAY CABS\n\n"+summary+"\n\nPlease confirm availability and final fare."
   };
+}
 
-  function updateRoutePreview() {
-    const pickup = $("pickup").value;
-    const drop = $("drop").value;
-    const isRound = $("tripType").value === "Two-Way Round Trip";
-    const isSuv = $("cabType").value.startsWith("SUV");
-    const preview = $("routePreview");
-    const previewText = $("routePreviewText");
+bookingForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const data=validateAndGetBookingDetails();if(!data)return;
+  const btn=$("btnBookNow"),origLabel=btn.textContent;
+  btn.disabled=true;btn.textContent="SENDING REQUEST...";
 
-    if (!pickup || !drop || pickup === drop) {
-      preview.classList.add("hidden");
-      return;
-    }
-
-    const key = `${pickup}|${drop}`;
-    const oneWayKm = knownRoutes[key];
-
-    if (oneWayKm && !isRound) {
-      const billedKm = Math.max(oneWayKm, 130);
-      const rate = isSuv ? 19 : 14;
-      const allowance = isSuv ? 500 : 400;
-      const est = billedKm * rate + allowance;
-      previewText.textContent = `Est. ${oneWayKm} km · Base fare ~₹${est.toLocaleString("en-IN")} + toll/permit`;
-      preview.classList.remove("hidden");
-    } else if (oneWayKm && isRound) {
-      const roundKm = oneWayKm * 2;
-      const billedKm = Math.max(roundKm, 250);
-      const rate = isSuv ? 18 : 13;
-      const allowance = isSuv ? 500 : 400;
-      const est = billedKm * rate + allowance;
-      previewText.textContent = `Est. ~${roundKm} km round trip · Base fare from ₹${est.toLocaleString("en-IN")}`;
-      preview.classList.remove("hidden");
-    } else {
-      preview.classList.add("hidden");
-    }
+  const requests=[
+    fetch(EMAIL_ENDPOINT,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(data.payload)
+    })
+  ];
+  if(WEBHOOK_URL){
+    requests.push(fetch(WEBHOOK_URL,{
+      method:"POST",
+      mode:"no-cors",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data.payload)
+    }));
   }
 
-  function setTripType(type) {
-    const round = type === "Two-Way Round Trip";
-    $("tripType").value = type;
-    $("btnOneWay").classList.toggle("active", !round);
-    $("btnTwoWay").classList.toggle("active", round);
-    $("btnOneWay").setAttribute("aria-pressed", String(!round));
-    $("btnTwoWay").setAttribute("aria-pressed", String(round));
-    $("returnDateWrap").classList.toggle("hidden", !round);
-    $("returnDate").required = round;
-    if (!round) $("returnDate").value = "";
-    updateReturnMin();
-    updateRoutePreview();
-  }
+  let emailSent=false;
+  try{
+    const [res]=await Promise.allSettled(requests);
+    if(res.status==="fulfilled"&&res.value.ok)emailSent=true;
+  }catch(_){}
 
-  function updateReturnMin() {
-    const pickupDate = $("date").value || localDate;
-    $("returnDate").min = pickupDate;
-    if ($("returnDate").value && $("returnDate").value < pickupDate) {
-      $("returnDate").value = pickupDate;
-    }
-  }
+  btn.disabled=false;btn.textContent=origLabel;
 
-  $("btnOneWay").addEventListener("click", () => setTripType("One-Way Drop"));
-  $("btnTwoWay").addEventListener("click", () => setTripType("Two-Way Round Trip"));
-  $("date").addEventListener("change", updateReturnMin);
-  $("pickup").addEventListener("change", updateRoutePreview);
-  $("drop").addEventListener("change", updateRoutePreview);
-  $("cabType").addEventListener("change", updateRoutePreview);
+  // Populate multi-channel confirmation card
+  $("confirmSummary").textContent=data.summary;
+  $("confirmStatus").textContent=emailSent
+    ?"Your request has been emailed to our 24/7 dispatch desk! For immediate WhatsApp/SMS alert, tap below:"
+    :"Your booking summary is ready below. Tap WhatsApp, SMS, or Call to connect with our 24/7 dispatch desk:";
+  $("linkQuickWa").href="https://wa.me/919585951177?"+new URLSearchParams({text:data.fullText}).toString();
+  $("linkQuickSms").href=`sms:+919585951177?body=${encodeURIComponent(data.fullText)}`;
 
-  function validateAndGetBookingDetails() {
-    if (!bookingForm.reportValidity()) return null;
-    const pickup = $("pickup").value;
-    const drop = $("drop").value;
-    if (pickup && drop && pickup === drop) {
-      $("drop").setCustomValidity("Drop city must be different from pickup city.");
-      $("drop").reportValidity();
-      $("drop").setCustomValidity("");
-      return null;
-    }
-    const phone = $("phone").value.trim();
-    if (!/^[6-9]\d{9}$/.test(phone)) {
-      $("phone").setCustomValidity("Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.");
-      $("phone").reportValidity();
-      $("phone").setCustomValidity("");
-      return null;
-    }
-    const landmark = $("landmark").value.trim();
-    const customerName = $("customerName").value.trim();
-    const fields = [
-      ...(customerName ? [["Customer Name", customerName]] : []),
-      ["Trip Type", $("tripType").value],
-      ["Pickup City", pickup],
-      ...(landmark ? [["Pickup Area/Landmark", landmark]] : []),
-      ["Drop City", drop],
-      ["Pickup Date", $("date").value],
-      ["Pickup Time", $("time").value],
-      ...($("tripType").value === "Two-Way Round Trip" ? [["Return Date", $("returnDate").value]] : []),
-      ["Vehicle", $("cabType").value],
-      ["Customer Mobile", phone]
-    ];
-    return {
-      pickup,
-      drop,
-      body: "New Booking Request - TRIP ONE WAY CABS\n\n" +
-        fields.map(([label, value]) => `${label}: ${value}`).join("\n") +
-        "\n\nPlease confirm availability and final fare."
-    };
-  }
+  $("bookingFormWrap").classList.add("hidden");
+  $("bookingConfirm").classList.remove("hidden");
+});
 
-  $("btnSubmitWhatsapp").addEventListener("click", () => {
-    const data = validateAndGetBookingDetails();
-    if (!data) return;
-    const url = "https://wa.me/919585951177?" + new URLSearchParams({ text: data.body }).toString();
-    window.open(url, "_blank", "noopener,noreferrer");
-  });
+$("btnNewBooking").addEventListener("click",()=>{
+  $("bookingConfirm").classList.add("hidden");
+  $("bookingFormWrap").classList.remove("hidden");
+});
 
-  $("btnSubmitEmail").addEventListener("click", () => {
-    const data = validateAndGetBookingDetails();
-    if (!data) return;
-    const subject = `New Cab Booking Request: ${data.pickup} to ${data.drop} - TRIP ONE WAY CABS`;
-    const mailtoUrl = `mailto:triponewaycabs@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(data.body)}`;
-    window.location.href = mailtoUrl;
-  });
+function calculateFare(){
+  const trip=$("calcTrip").value,veh=$("calcVehicle").value,km=Math.max(0,Math.min(10000,Number($("calcKm").value)||0)),
+  days=Math.max(1,Math.min(60,Math.floor(Number($("calcDays").value)||1))),round=trip==="twoway";
+  $("calcDaysWrap").classList.toggle("hidden",!round);
+  const min=round?250*days:130,billed=Math.max(km,min),rate=veh==="suv"?(round?18:19):(round?13:14),
+  allow=(veh==="suv"?500:400)*(round?days:1),total=billed*rate+allow,badge=$("minAppliedBadge");
+  if(km>0&&km<min){badge.textContent=`${min} km minimum applied`;badge.classList.remove("hidden")}else badge.classList.add("hidden");
+  $("estTotal").textContent="₹"+Math.round(total).toLocaleString("en-IN");
+  $("estBreakdown").textContent=`${billed.toLocaleString("en-IN")} km billed (${round?`${min} km minimum (${days} × 250 km/day)`:"130 km minimum"}) × ₹${rate}/km + ₹${allow.toLocaleString("en-IN")} driver allowance`;
+}
+["calcTrip","calcVehicle","calcKm","calcDays"].forEach(id=>$(id).addEventListener("input",calculateFare));
+["calcTrip","calcVehicle"].forEach(id=>$(id).addEventListener("change",calculateFare));
+$("calcKm").addEventListener("blur",()=>{if(!Number($("calcKm").value)||Number($("calcKm").value)<1){$("calcKm").value=130;calculateFare()}});
+$("calcDays").addEventListener("blur",()=>{if(!Number($("calcDays").value)||Number($("calcDays").value)<1){$("calcDays").value=1;calculateFare()}});
 
-  bookingForm.addEventListener("submit", event => {
-    event.preventDefault();
-    $("btnSubmitWhatsapp").click();
-  });
-
-  function calculateFare() {
-    const trip = $("calcTrip").value;
-    const vehicle = $("calcVehicle").value;
-    const kmInput = Math.max(0, Number($("calcKm").value) || 0);
-    const days = Math.max(1, Math.min(60, Math.floor(Number($("calcDays").value) || 1)));
-    const round = trip === "twoway";
-    $("calcDaysWrap").classList.toggle("hidden", !round);
-    const minimum = round ? 250 * days : 130;
-    const billedKm = Math.max(kmInput, minimum);
-    const rate = vehicle === "suv" ? (round ? 18 : 19) : (round ? 13 : 14);
-    const allowancePerDay = vehicle === "suv" ? 500 : 400;
-    const allowance = allowancePerDay * (round ? days : 1);
-    const total = billedKm * rate + allowance;
-    $("estTotal").textContent = "₹" + Math.round(total).toLocaleString("en-IN");
-    const minimumText = round ? `${minimum} km minimum (${days} × 250 km/day)` : "130 km minimum";
-    $("estBreakdown").textContent =
-      `${billedKm.toLocaleString("en-IN")} km billed (${minimumText}) × ₹${rate}/km + ₹${allowance.toLocaleString("en-IN")} driver allowance`;
-  }
-
-  ["calcTrip", "calcVehicle", "calcKm", "calcDays"].forEach(id => $(id).addEventListener("input", calculateFare));
-  ["calcTrip", "calcVehicle"].forEach(id => $(id).addEventListener("change", calculateFare));
-
-  // Sync Fare Estimator selection directly to Booking Form
-  $("btnCalcProceed").addEventListener("click", () => {
-    const isRound = $("calcTrip").value === "twoway";
-    const isSuv = $("calcVehicle").value === "suv";
-    setTripType(isRound ? "Two-Way Round Trip" : "One-Way Drop");
-    $("cabType").value = isSuv ? "SUV (Innova / Ertiga)" : "Sedan (Dzire / Etios)";
-    updateRoutePreview();
-    $("book").scrollIntoView({ behavior: "smooth", block: "center" });
-    $("pickup").focus({ preventScroll: true });
-  });
-
-  document.querySelectorAll(".choose").forEach(button => {
-    button.addEventListener("click", () => {
-      setTripType(button.dataset.trip);
-      $("cabType").value = button.dataset.vehicle;
-      updateRoutePreview();
-      $("book").scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-  });
-
-  document.querySelectorAll(".route button").forEach(button => {
-    button.addEventListener("click", () => {
-      setTripType("One-Way Drop");
-      $("pickup").value = button.dataset.from;
-      $("drop").value = button.dataset.to;
-      if (button.dataset.km) {
-        $("calcTrip").value = "oneway";
-        $("calcKm").value = button.dataset.km;
-        calculateFare();
-      }
-      updateRoutePreview();
-      $("book").scrollIntoView({ behavior: "smooth", block: "center" });
-      $("date").focus({ preventScroll: true });
-    });
-  });
-
-  calculateFare();
+$("btnCalcProceed").addEventListener("click",()=>{
+  const round=$("calcTrip").value==="twoway",suv=$("calcVehicle").value==="suv";
+  $("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");
+  setTripType(round?"Two-Way Round Trip":"One-Way Drop");
+  $("cabType").value=suv?"SUV (Innova / Ertiga)":"Sedan (Dzire / Etios)";
+  updateRoutePreview();$("book").scrollIntoView({behavior:"smooth",block:"center"});$("pickup").focus({preventScroll:true});
+});
+document.querySelectorAll(".choose").forEach(b=>b.addEventListener("click",()=>{
+  $("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");
+  setTripType(b.dataset.trip);$("cabType").value=b.dataset.vehicle;updateRoutePreview();$("book").scrollIntoView({behavior:"smooth",block:"center"});
+}));
+document.querySelectorAll(".route button").forEach(b=>b.addEventListener("click",()=>{
+  $("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");
+  setTripType("One-Way Drop");$("pickup").value=b.dataset.from;$("drop").value=b.dataset.to;
+  if(b.dataset.km){$("calcTrip").value="oneway";$("calcKm").value=b.dataset.km;calculateFare()}
+  updateRoutePreview();$("book").scrollIntoView({behavior:"smooth",block:"center"});$("date").focus({preventScroll:true});
+}));
+calculateFare();
 })();
 </script>
 </body>
