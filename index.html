@@ -250,8 +250,8 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 9px;
-      margin: 20px 0 26px;
-      max-width: 520px;
+      margin: 20px auto 26px;
+      max-width: 540px;
     }
 
     .highlight {
@@ -288,36 +288,47 @@
       font-weight: 900;
     }
 
-    /* Direct Tap-to-Call & Pill CTA */
+    /* Centered Golden Yellow Call Bar & Book Your Cab CTA */
     .hero-cta-block {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-      margin-top: 8px;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 12px auto 0;
+      max-width: 540px;
+      width: 100%;
     }
 
-    .hero-phone-link {
+    .hero-call-bar {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 12px;
-      color: var(--white);
-      text-decoration: none;
-      font-size: clamp(24px, 3.2vw, 34px);
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold2) 100%);
+      color: var(--navy);
+      border: 1.5px solid #fef08a;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-size: clamp(20px, 2.8vw, 26px);
       font-weight: 900;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.35);
       transition: var(--transition);
     }
 
-    .hero-phone-link:hover {
-      color: var(--gold);
-      transform: translateY(-1px);
+    .hero-call-bar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.45);
     }
 
-    .hero-phone-link svg {
-      width: 34px;
-      height: 34px;
-      color: var(--gold);
+    .hero-call-bar svg {
+      width: 28px;
+      height: 28px;
+      color: var(--navy);
       flex-shrink: 0;
     }
 
@@ -326,22 +337,24 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      width: 100%;
+      max-width: 420px;
       background: #070e1d;
       color: var(--white);
-      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
       border-radius: 999px;
-      padding: 15px 34px;
+      padding: 14px 32px;
       font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       text-decoration: none;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
       transition: var(--transition);
     }
 
     .btn-book-pill:hover {
-      background: var(--gold);
-      color: var(--navy);
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
       border-color: var(--gold);
       transform: translateY(-2px);
     }
@@ -1076,9 +1089,6 @@
       .hero-grid {
         grid-template-columns: 1fr;
       }
-      .hero-cta-block {
-        align-items: center;
-      }
       .tariffs {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1137,6 +1147,10 @@
         font-size: 12px;
         padding: 7px 9px;
       }
+      .hero-call-bar {
+        padding: 13px 18px;
+        font-size: 20px;
+      }
       .office-card {
         padding: 22px;
       }
@@ -1193,8 +1207,8 @@
         </div>
 
         <div class="hero-cta-block">
-          <a class="hero-phone-link" href="tel:+919585951177" aria-label="Call +91 95859 51177 directly">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <a class="hero-call-bar" href="tel:+919585951177" aria-label="Call +91 95859 51177 directly">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
               <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
               <path d="M12 21h4a2 2 0 0 0 2-2v-1"></path>
