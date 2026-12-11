@@ -181,6 +181,11 @@ h1 span{color:var(--gold)}
 .swap-btn{height:42px;width:36px;margin-bottom:12px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:var(--navy);font-weight:900;font-size:16px;cursor:pointer;display:grid;place-items:center;transition:var(--transition)}
 .swap-btn:hover{background:var(--gold-light);border-color:var(--gold2)}
 .field{margin-bottom:12px}
+.gmap-search-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.gmap-search-title{font-size:11.5px;font-weight:800;color:var(--navy2);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gmap-search-title span{color:var(--muted);font-weight:600;font-size:11px}
+.gmap-slot{min-height:40px}
+.gmap-slot gmp-place-autocomplete{width:100%;display:block;--gmp-color-surface:#ffffff;--gmp-color-on-surface:#0f172a;--gmp-color-outline:#cbd5e1}
 label{display:block;color:var(--navy);font-size:12.5px;font-weight:800;margin-bottom:4px}
 input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:14.5px;background:var(--white);color:var(--ink);min-height:42px;transition:var(--transition)}
 input:hover,select:hover{border-color:#94a3b8}
@@ -373,6 +378,11 @@ footer{padding-bottom:84px}
 </div>
 <form id="bookingForm">
 <input type="hidden" id="tripType" value="One-Way Drop">
+<div class="gmap-search-box" id="gmapSearchBox">
+<div class="gmap-search-title">Google Maps Exact Pickup &amp; Drop <span>(Optional live km calculation)</span></div>
+<div class="field" style="margin-bottom:8px;"><label for="gmapPickupSlot">Search pickup area / airport</label><div id="gmapPickupSlot" class="gmap-slot"></div></div>
+<div class="field" style="margin-bottom:0;"><label for="gmapDropSlot">Search drop area / city</label><div id="gmapDropSlot" class="gmap-slot"></div></div>
+</div>
 <div class="city-row">
 <div class="field"><label for="pickup">Pickup city *</label><select id="pickup" name="pickup" required></select></div>
 <button type="button" id="btnSwapCities" class="swap-btn" title="Swap pickup and drop cities" aria-label="Swap pickup and drop cities">⇄</button>
@@ -548,6 +558,7 @@ referrerpolicy="no-referrer-when-downgrade">
 "use strict";
 const EMAIL_ENDPOINT="https://formsubmit.co/ajax/triponewaycabs@gmail.com";
 const WEBHOOK_URL="";
+const GMAPS_API_KEY="YOUR_GOOGLE_MAPS_API_KEY";
 
 const $=id=>document.getElementById(id),
 cities=["Ariyalur","Bengaluru","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Hosur","Kallakurichi","Kanchipuram","Kanyakumari","Karaikudi","Karur","Kodaikanal","Krishnagiri","Kumbakonam","Madurai","Mayiladuthurai","Munnar","Nagapattinam","Nagercoil","Namakkal","Ooty","Palani","Perambalur","Pollachi","Puducherry","Pudukkottai","Rajapalayam","Ramanathapuram","Rameswaram","Ranipet","Salem","Sivaganga","Sivakasi","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli (Trichy)","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vedasandur","Vellore","Viluppuram","Virudhunagar"],
@@ -573,19 +584,67 @@ const pairs=[["Chennai","Madurai",460],["Chennai","Coimbatore",505],["Madurai","
 knownRoutes={};
 pairs.forEach(([a,b,km])=>{knownRoutes[`${a}|${b}`]=km;knownRoutes[`${b}|${a}`]=km});
 
+let selectedPickupPlace=null,selectedDropPlace=null,liveRouteKm=null;
+
+function syncDropdownFromAddress(selectEl,addr){
+  if(!addr||!selectEl)return;
+  const lower=addr.toLowerCase();
+  if(lower.includes("bengaluru")||lower.includes("bangalore")){selectEl.value="Bengaluru";return;}
+  if(lower.includes("tiruchirappalli")||lower.includes("trichy")){selectEl.value="Tiruchirappalli (Trichy)";return;}
+  const match=cities.find(c=>lower.includes(c.toLowerCase()));
+  if(match)selectEl.value=match;
+}
+
+function renderFareSummary(km,sourceLabel){
+  const round=$("tripType").value==="Two-Way Round Trip",suv=$("cabType").value.startsWith("SUV"),prev=$("routePreview"),txt=$("routePreviewText");
+  if(!km){prev.classList.add("hidden");return;}
+  if(!round){
+    const billed=Math.max(km,130),est=billed*(suv?20:15)+400;
+    txt.textContent=`${sourceLabel}: ${km} km (min 130 km) · Base fare ~₹${est.toLocaleString("en-IN")} + toll/permit`;
+  }else{
+    const rKm=km*2,billed=Math.max(rKm,250),est=billed*(suv?19:14)+500;
+    txt.textContent=`${sourceLabel}: ~${rKm} km round (min 250 km) · Base fare from ₹${est.toLocaleString("en-IN")}`;
+  }
+  prev.classList.remove("hidden");
+}
+
+async function computeGoogleRouteKm(){
+  if(!selectedPickupPlace||!selectedDropPlace||typeof google==="undefined"||!google.maps)return false;
+  try{
+    const {Route}=await google.maps.importLibrary("routes");
+    const {routes}=await Route.computeRoutes({
+      origin:selectedPickupPlace.location||selectedPickupPlace.formattedAddress,
+      destination:selectedDropPlace.location||selectedDropPlace.formattedAddress,
+      travelMode:"DRIVING"
+    });
+    if(routes&&routes[0]&&typeof routes[0].distanceMeters==="number"){
+      liveRouteKm=Math.max(1,Math.ceil(routes[0].distanceMeters/1000));
+      renderFareSummary(liveRouteKm,"Google Maps");
+      return true;
+    }
+  }catch(_){}
+  return false;
+}
+
 function updateRoutePreview(){
-  const p=$("pickup").value,d=$("drop").value,round=$("tripType").value==="Two-Way Round Trip",suv=$("cabType").value.startsWith("SUV"),prev=$("routePreview"),txt=$("routePreviewText");
+  const p=$("pickup").value,d=$("drop").value,prev=$("routePreview");
+  if(selectedPickupPlace&&selectedDropPlace){
+    computeGoogleRouteKm().then(ok=>{
+      if(!ok){
+        if(!p||!d||p===d){prev.classList.add("hidden");return;}
+        const km=knownRoutes[`${p}|${d}`];
+        if(!km){prev.classList.add("hidden");return;}
+        liveRouteKm=null;
+        renderFareSummary(km,"Est.");
+      }
+    });
+    return;
+  }
+  liveRouteKm=null;
   if(!p||!d||p===d){prev.classList.add("hidden");return}
   const km=knownRoutes[`${p}|${d}`];
   if(!km){prev.classList.add("hidden");return}
-  if(!round){
-    const est=Math.max(km,130)*(suv?20:15)+400;
-    txt.textContent=`Est. ${km} km · Base fare ~₹${est.toLocaleString("en-IN")} + toll/permit`;
-  }else{
-    const rKm=km*2,est=Math.max(rKm,250)*(suv?19:14)+500;
-    txt.textContent=`Est. ~${rKm} km round trip · Base fare from ₹${est.toLocaleString("en-IN")}`;
-  }
-  prev.classList.remove("hidden");
+  renderFareSummary(km,"Est.");
 }
 
 function setTripType(type){
@@ -610,12 +669,13 @@ function updateReturnMin(){
 $("btnOneWay").addEventListener("click",()=>setTripType("One-Way Drop"));
 $("btnTwoWay").addEventListener("click",()=>setTripType("Two-Way Round Trip"));
 $("date").addEventListener("change",updateReturnMin);
-$("pickup").addEventListener("change",updateRoutePreview);
-$("drop").addEventListener("change",updateRoutePreview);
+$("pickup").addEventListener("change",()=>{selectedPickupPlace=null;updateRoutePreview();});
+$("drop").addEventListener("change",()=>{selectedDropPlace=null;updateRoutePreview();});
 $("cabType").addEventListener("change",updateRoutePreview);
 $("btnSwapCities").addEventListener("click",()=>{
   const p=$("pickup").value,d=$("drop").value;
-  if(!p&&!d)return;
+  const tmpPlace=selectedPickupPlace;selectedPickupPlace=selectedDropPlace;selectedDropPlace=tmpPlace;
+  if(!p&&!d&&!selectedPickupPlace&&!selectedDropPlace)return;
   $("pickup").value=d;$("drop").value=p;updateRoutePreview();
 });
 $("phone").addEventListener("input",e=>{
@@ -625,10 +685,53 @@ $("phone").addEventListener("input",e=>{
   e.target.value=v.slice(0,10);
 });
 
+async function initGooglePlacesInputs(){
+  if(!GMAPS_API_KEY||GMAPS_API_KEY==="YOUR_GOOGLE_MAPS_API_KEY")return;
+  try{
+    const {PlaceAutocompleteElement}=await google.maps.importLibrary("places");
+    const pickupEl=new PlaceAutocompleteElement({includedRegionCodes:["in"]});
+    const dropEl=new PlaceAutocompleteElement({includedRegionCodes:["in"]});
+    pickupEl.setAttribute("placeholder","Pickup (e.g., Trichy Airport or city)");
+    dropEl.setAttribute("placeholder","Drop (e.g., Chennai, Madurai, Coimbatore)");
+
+    $("gmapPickupSlot").innerHTML="";
+    $("gmapDropSlot").innerHTML="";
+    $("gmapPickupSlot").appendChild(pickupEl);
+    $("gmapDropSlot").appendChild(dropEl);
+
+    pickupEl.addEventListener("gmp-select",async ({placePrediction})=>{
+      const place=placePrediction.toPlace();
+      await place.fetchFields({fields:["displayName","formattedAddress","location"]});
+      selectedPickupPlace=place;
+      const label=place.formattedAddress||place.displayName||"";
+      if(label&&!$("landmark").value)$("landmark").value=label;
+      syncDropdownFromAddress($("pickup"),label);
+      updateRoutePreview();
+    });
+
+    dropEl.addEventListener("gmp-select",async ({placePrediction})=>{
+      const place=placePrediction.toPlace();
+      await place.fetchFields({fields:["displayName","formattedAddress","location"]});
+      selectedDropPlace=place;
+      const label=place.formattedAddress||place.displayName||"";
+      syncDropdownFromAddress($("drop"),label);
+      updateRoutePreview();
+    });
+  }catch(_){}
+}
+
+if(GMAPS_API_KEY&&GMAPS_API_KEY!=="YOUR_GOOGLE_MAPS_API_KEY"){
+  const s=document.createElement("script");
+  s.async=true;
+  s.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GMAPS_API_KEY)}&v=weekly`;
+  s.onload=initGooglePlacesInputs;
+  document.head.appendChild(s);
+}
+
 function validateAndGetBookingDetails(){
   if(!bookingForm.reportValidity())return null;
   const p=$("pickup").value,d=$("drop").value;
-  if(p&&d&&p===d){
+  if(p&&d&&p===d&&!liveRouteKm){
     $("drop").setCustomValidity("Drop city must be different from pickup city.");
     $("drop").reportValidity();$("drop").setCustomValidity("");return null;
   }
@@ -647,12 +750,17 @@ function validateAndGetBookingDetails(){
   }
   const lm=$("landmark").value.trim(),nm=$("customerName").value.trim(),trip=$("tripType").value,
   dt=$("date").value,tm=$("time").value,ret=$("returnDate").value,veh=$("cabType").value,
+  exactPickup=(selectedPickupPlace&&(selectedPickupPlace.formattedAddress||selectedPickupPlace.displayName))||"",
+  exactDrop=(selectedDropPlace&&(selectedDropPlace.formattedAddress||selectedDropPlace.displayName))||"",
   fields=[
     ...(nm?[["Customer Name",nm]]:[]),
     ["Trip Type",trip],
     ["Pickup City",p],
+    ...(exactPickup?[["Exact Pickup",exactPickup]]:[]),
     ...(lm?[["Pickup Area/Landmark",lm]]:[]),
     ["Drop City",d],
+    ...(exactDrop?[["Exact Drop",exactDrop]]:[]),
+    ...(liveRouteKm?[["Route Distance",`${liveRouteKm} km`]]:[]),
     ["Pickup Date",dt],
     ["Pickup Time",tm],
     ...(trip==="Two-Way Round Trip"?[["Return Date",ret]]:[]),
@@ -668,8 +776,11 @@ function validateAndGetBookingDetails(){
       Customer_Name:nm||"Not provided",
       Trip_Type:trip,
       Pickup_City:p,
+      Exact_Pickup:exactPickup||"N/A",
       Pickup_Landmark:lm||"Not provided",
       Drop_City:d,
+      Exact_Drop:exactDrop||"N/A",
+      Route_Km:liveRouteKm||"N/A",
       Pickup_Date:dt,
       Pickup_Time:tm,
       Return_Date:trip==="Two-Way Round Trip"?ret:"N/A",
@@ -753,6 +864,7 @@ document.querySelectorAll(".choose").forEach(b=>b.addEventListener("click",()=>{
   setTripType(b.dataset.trip);$("cabType").value=b.dataset.vehicle;updateRoutePreview();$("book").scrollIntoView({behavior:"smooth",block:"center"});
 }));
 document.querySelectorAll(".route button").forEach(b=>b.addEventListener("click",()=>{
+  selectedPickupPlace=null;selectedDropPlace=null;liveRouteKm=null;
   $("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");
   setTripType("One-Way Drop");$("pickup").value=b.dataset.from;$("drop").value=b.dataset.to;
   if(b.dataset.km){$("calcTrip").value="oneway";$("calcKm").value=b.dataset.km;calculateFare()}
