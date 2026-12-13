@@ -155,18 +155,18 @@ header{position:sticky;top:0;z-index:30;background:rgba(11,22,44,.97);backdrop-f
 .eyebrow{display:inline-block;align-self:flex-start;color:var(--gold);background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.45);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:800;letter-spacing:.6px;line-height:1.4;margin-bottom:22px}
 h1{font-size:clamp(36px,4.4vw,54px);line-height:1.12;font-weight:900;letter-spacing:-.02em;margin-bottom:18px}
 h1 span{color:var(--gold)}
-.hero-copy{color:#cbd5e1;font-size:17px;line-height:1.7;margin-bottom:16px}
-.hero-support-bar{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);color:#fde68a;border-radius:11px;padding:11px 15px;font-size:13.5px;font-weight:700;margin-bottom:24px;line-height:1.5}
-.highlights{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:0 0 30px;width:100%}
+.hero-copy{color:#cbd5e1;font-size:17px;line-height:1.7;margin-bottom:24px}
+.hero-cta-block{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;margin-bottom:24px}
+.hero-call-bar{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:440px;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 52%,var(--gold2) 100%);color:var(--navy);border:1.5px solid #fef08a;border-radius:14px;padding:16px 24px;font-size:clamp(22px,2.7vw,28px);font-weight:900;letter-spacing:.5px;text-decoration:none;box-shadow:0 12px 28px rgba(245,158,11,.35);transition:var(--transition)}
+.hero-call-bar:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(245,158,11,.45)}
+.hero-call-bar svg{width:28px;height:28px;color:var(--navy);flex-shrink:0}
+.btn-book-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:440px;background:#070e1d;color:var(--white);border:1.5px solid rgba(251,191,36,.55);border-radius:999px;padding:15px 32px;font-size:14.5px;font-weight:800;letter-spacing:.9px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:var(--transition)}
+.btn-book-pill:hover{background:rgba(251,191,36,.16);color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+.hero-support-bar{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);color:#fde68a;border-radius:11px;padding:11px 15px;font-size:13.5px;font-weight:700;margin-bottom:16px;line-height:1.5;text-align:center}
+.highlights{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:0;width:100%}
 .highlight{background:rgba(255,255,255,.06);border:1px solid rgba(251,191,36,.35);border-left:3.5px solid var(--gold);color:#f8fafc;padding:12px 15px;border-radius:11px;font-weight:700;font-size:14px;min-height:54px;display:flex;align-items:center;gap:10px;transition:var(--transition)}
 .highlight:hover{background:rgba(251,191,36,.12);border-color:var(--gold);transform:translateY(-1px)}
 .highlight b{color:var(--navy);background:var(--gold);width:21px;height:21px;border-radius:50%;display:inline-grid;place-items:center;flex-shrink:0;font-size:12px;font-weight:900}
-.hero-cta-block{display:flex;flex-direction:column;align-items:stretch;gap:14px;width:100%}
-.hero-call-bar{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 52%,var(--gold2) 100%);color:var(--navy);border:1.5px solid #fef08a;border-radius:14px;padding:16px 24px;font-size:clamp(22px,2.7vw,28px);font-weight:900;letter-spacing:.5px;text-decoration:none;box-shadow:0 12px 28px rgba(245,158,11,.35);transition:var(--transition)}
-.hero-call-bar:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(245,158,11,.45)}
-.hero-call-bar svg{width:28px;height:28px;color:var(--navy);flex-shrink:0}
-.btn-book-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#070e1d;color:var(--white);border:1.5px solid rgba(251,191,36,.55);border-radius:999px;padding:15px 32px;font-size:14.5px;font-weight:800;letter-spacing:.9px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:var(--transition)}
-.btn-book-pill:hover{background:rgba(251,191,36,.16);color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:14px;transition:var(--transition)}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
@@ -390,19 +390,19 @@ section{padding:54px 16px}
 <span class="eyebrow">24/7 CUSTOMER SERVICE · OUTSTATION DROP TAXI</span>
 <h1>Pay Only For <span>One Way.</span><br>Travel With Comfort.</h1>
 <p class="hero-copy">Book dependable outstation cabs across Tamil Nadu and selected nearby destinations with 24/7 customer service support. One-way drop and round-trip services with clear fare details.</p>
-<div class="hero-support-bar">24/7 trip one way cabs - instant support by WhatsApp, SMS, and call confirmation</div>
-<div class="highlights">
-<div class="highlight"><b>✓</b> 24/7 Customer Support</div>
-<div class="highlight"><b>✓</b> Doorstep &amp; Airport Pickups</div>
-<div class="highlight"><b>✓</b> Safe &amp; Secure Ride</div>
-<div class="highlight"><b>✓</b> Affordable Pricing</div>
-</div>
 <div class="hero-cta-block">
 <a class="hero-call-bar" href="tel:+919585951177" aria-label="Call +91 95 85 95 11 77 directly">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path><path d="M12 21h4a2 2 0 0 0 2-2v-1"></path></svg>
 <span>+91 95 85 95 11 77</span>
 </a>
 <a class="btn-book-pill" href="#book">BOOK YOUR CAB →</a>
+</div>
+<div class="hero-support-bar">24/7 trip one way cabs - instant support by WhatsApp, SMS, and call confirmation</div>
+<div class="highlights">
+<div class="highlight"><b>✓</b> 24/7 Customer Support</div>
+<div class="highlight"><b>✓</b> Doorstep &amp; Airport Pickups</div>
+<div class="highlight"><b>✓</b> Safe &amp; Secure Ride</div>
+<div class="highlight"><b>✓</b> Affordable Pricing</div>
 </div>
 </div>
 <div class="booking" id="book">
