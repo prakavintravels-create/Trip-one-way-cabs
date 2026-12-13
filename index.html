@@ -207,14 +207,12 @@ section{padding:66px 20px}
 .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
 .section-head h2{font-size:clamp(27px,3.2vw,34px);font-weight:900;letter-spacing:-.015em;color:var(--navy);margin-bottom:8px}
 .section-head p{color:var(--muted);font-size:15px}
-.offer-banner{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:var(--white);border:2px solid var(--gold);border-radius:16px;padding:18px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;box-shadow:0 12px 28px rgba(11,22,44,.14)}
-.offer-banner-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.offer-banner-pill{background:var(--red);color:var(--white);font-size:11.5px;font-weight:900;letter-spacing:.7px;padding:5px 12px;border-radius:999px;text-transform:uppercase;box-shadow:0 3px 10px rgba(220,38,38,.35)}
-.offer-banner-title{font-size:18px;font-weight:900;color:var(--gold);letter-spacing:.3px}
-.offer-banner-sub{font-size:13px;color:#e2e8f0;font-weight:600}
-.offer-banner-rates{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:800}
-.offer-chip{background:rgba(255,255,255,.08);border:1px solid rgba(251,191,36,.45);border-radius:10px;padding:7px 13px;color:#f8fafc}
-.offer-chip b{color:var(--gold)}
+@keyframes offerBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(.97)}}
+.offer-banner{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:var(--white);border:2px solid var(--gold);border-radius:16px;padding:18px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 12px 28px rgba(11,22,44,.14)}
+.offer-banner-left{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.offer-banner-pill{background:var(--red);color:var(--white);font-size:12px;font-weight:900;letter-spacing:.8px;padding:6px 14px;border-radius:999px;text-transform:uppercase;box-shadow:0 3px 12px rgba(220,38,38,.45);animation:offerBlink 1.1s infinite ease-in-out}
+.offer-banner-title{font-size:19px;font-weight:900;color:var(--gold);letter-spacing:.3px}
+.offer-banner-sub{font-size:13.5px;color:#e2e8f0;font-weight:600}
 .tariffs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .tariff{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:var(--transition)}
 .tariff:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(11,22,44,.13)}
@@ -435,13 +433,9 @@ footer{padding-right:15px;padding-bottom:84px}
 <div class="offer-banner-left">
 <span class="offer-banner-pill">SPECIAL OFFER</span>
 <div>
-<div class="offer-banner-title">FLAT : Rs 1/km</div>
-<div class="offer-banner-sub">All SEDAN and SUV cabs · All one way and two way trips</div>
+<div class="offer-banner-title">Flat discount Rs : 1/km</div>
+<div class="offer-banner-sub">All type of SEDAN and SUV cabs</div>
 </div>
-</div>
-<div class="offer-banner-rates">
-<span class="offer-chip">All <b>SEDAN &amp; SUV</b> Cabs</span>
-<span class="offer-chip">All <b>One Way &amp; Two Way</b> Trips</span>
 </div>
 </div>
 <div class="tariffs">
