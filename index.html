@@ -133,8 +133,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(11,22,44,.97);backdrop-f
 .brand-mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-light),var(--gold2));color:var(--navy);font-size:21px;box-shadow:0 4px 12px rgba(251,191,36,.35);flex-shrink:0}
 .brand-title{display:block;font-size:16px;white-space:nowrap}
 .brand small{display:block;color:#f8fafc;font-size:10.5px;letter-spacing:2.4px;margin-top:3px;font-weight:700}
-.navlinks{display:flex;align-items:center;gap:20px;list-style:none}
-.navlinks a{color:#e2e8f0;text-decoration:none;font-weight:700;font-size:14px;transition:var(--transition)}
+.navlinks{display:flex;align-items:center;gap:18px;list-style:none}
+.navlinks a{color:#e2e8f0;text-decoration:none;font-weight:700;font-size:13.5px;transition:var(--transition)}
 .navlinks a:hover{color:var(--gold)}
 .nav-call{background:linear-gradient(135deg,var(--gold-light),var(--gold2));color:var(--navy)!important;padding:9px 16px;border-radius:999px;font-weight:800!important;box-shadow:0 4px 14px rgba(245,158,11,.25);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .nav-call:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(245,158,11,.35)}
@@ -142,7 +142,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(11,22,44,.97);backdrop-f
 .mobile-subnav{display:none;background:#070e1d;border-top:1px solid rgba(251,191,36,.2);padding:8px 14px;overflow-x:auto;white-space:nowrap;gap:14px;justify-content:center}
 .mobile-subnav a{color:#e2e8f0;text-decoration:none;font-size:12.5px;font-weight:700;padding:4px 8px;border-radius:6px}
 .mobile-subnav a:hover{color:var(--gold)}
-.hero{background:radial-gradient(circle at 88% 12%,rgba(30,58,138,.72) 0%,transparent 45%),radial-gradient(circle at 12% 85%,rgba(245,158,11,.12) 0%,transparent 42%),linear-gradient(160deg,var(--navy) 0%,#070e1d 100%);color:var(--white);padding:64px 24px 64px}
+.hero{background:radial-gradient(circle at 88% 12%,rgba(30,58,138,.72) 0%,transparent 45%),radial-gradient(circle at 12% 85%,rgba(245,158,11,.12) 0%,transparent 42%),linear-gradient(160deg,var(--navy) 0%,#070e1d 100%);color:var(--white);padding:64px 24px}
 .hero-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .hero-left{display:flex;flex-direction:column;justify-content:center;padding:8px 0}
 .eyebrow{display:inline-block;align-self:flex-start;color:var(--gold);background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.45);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:800;letter-spacing:.6px;line-height:1.4;margin-bottom:22px}
@@ -159,6 +159,7 @@ h1 span{color:var(--gold)}
 .hero-call-bar svg{width:28px;height:28px;color:var(--navy);flex-shrink:0}
 .btn-book-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#070e1d;color:var(--white);border:1.5px solid rgba(251,191,36,.55);border-radius:999px;padding:15px 32px;font-size:14.5px;font-weight:800;letter-spacing:.9px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:var(--transition)}
 .btn-book-pill:hover{background:rgba(251,191,36,.16);color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+.hero-dispatch-note{text-align:center;font-size:12.5px;color:#94a3b8;font-weight:600;margin-top:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:14px;transition:var(--transition)}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
@@ -207,10 +208,10 @@ section{padding:66px 20px}
 .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
 .section-head h2{font-size:clamp(27px,3.2vw,34px);font-weight:900;letter-spacing:-.015em;color:var(--navy);margin-bottom:8px}
 .section-head p{color:var(--muted);font-size:15px}
-@keyframes offerBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(.97)}}
+@keyframes offerPulse{0%,100%{opacity:1;box-shadow:0 0 14px rgba(251,191,36,.55),0 3px 10px rgba(220,38,38,.45)}50%{opacity:.72;box-shadow:0 0 4px rgba(251,191,36,.2),0 2px 6px rgba(220,38,38,.25)}}
 .offer-banner{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:var(--white);border:2px solid var(--gold);border-radius:16px;padding:18px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 12px 28px rgba(11,22,44,.14)}
 .offer-banner-left{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
-.offer-banner-pill{background:var(--red);color:var(--white);font-size:12px;font-weight:900;letter-spacing:.8px;padding:6px 14px;border-radius:999px;text-transform:uppercase;box-shadow:0 3px 12px rgba(220,38,38,.45);animation:offerBlink 1.1s infinite ease-in-out}
+.offer-banner-pill{background:var(--red);color:var(--white);border:1px solid #fca5a5;font-size:12px;font-weight:900;letter-spacing:.8px;padding:6px 14px;border-radius:999px;text-transform:uppercase;animation:offerPulse 1.2s infinite ease-in-out}
 .offer-banner-title{font-size:19px;font-weight:900;color:var(--gold);letter-spacing:.3px}
 .offer-banner-sub{font-size:13.5px;color:#e2e8f0;font-weight:600}
 .tariffs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -224,12 +225,12 @@ section{padding:66px 20px}
 .price{font-size:32px;font-weight:900;color:var(--navy);margin:12px 0 6px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
 .price .orig-price{font-size:18px;color:var(--red);font-weight:800;text-decoration:line-through;text-decoration-thickness:2px}
 .price small{font-size:14px;color:var(--muted);font-weight:700}
-.offer-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#fee2e2;border:1px solid #fca5a5;color:#b91c1c;font-size:11px;font-weight:900;letter-spacing:.5px;align-self:center;box-shadow:0 2px 6px rgba(220,38,38,.12)}
+.offer-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#fef2f2;border:1px solid #fca5a5;color:#dc2626;font-size:11px;font-weight:900;letter-spacing:.5px;align-self:center;box-shadow:0 2px 6px rgba(220,38,38,.1)}
 .tariff ul{list-style:none;margin:12px 0 20px;font-size:13.5px;flex-grow:1}
 .tariff li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:8px 0}
 .tariff li span{color:var(--muted)}
 .tariff li strong{text-align:right;color:var(--navy)}
-.tariff .btn{width:100%;font-size:13.5px}
+.tariff .btn{width:100%;font-size:13.5px;min-height:44px}
 .calc{background:linear-gradient(165deg,var(--navy) 0%,#070e1d 100%);color:var(--white)}
 .calc .section-head h2{color:var(--white)}
 .calc .section-head p{color:#cbd5e1}
@@ -278,25 +279,28 @@ footer h3{color:var(--gold);margin-bottom:12px;font-size:16px;font-weight:800}
 footer p,footer a{font-size:14px;color:#cbd5e1;text-decoration:none;display:block;margin:7px 0;transition:var(--transition)}
 footer a:hover{color:var(--gold)}
 .copyright{max-width:1180px;margin:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;text-align:center;font-size:12.5px;color:#94a3b8}
-/* Spacious corner floating buttons with clear separation above Tawk.to widget */
 .floatbar{position:fixed;right:24px;bottom:108px;z-index:40;display:flex;flex-direction:column;gap:12px}
-.floatbar a{border-radius:999px;padding:11px 16px;text-decoration:none;color:var(--white);font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.32);font-size:12.5px;text-align:center;min-width:108px;transition:var(--transition)}
+.floatbar a{border-radius:999px;padding:11px 16px;text-decoration:none;color:var(--white);font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.22);font-size:12.5px;text-align:center;min-width:108px;transition:var(--transition)}
 .floatbar a:hover{transform:translateY(-2px)}
 .float-wa{background:var(--green)}
 .float-mail{background:var(--blue)}
 .float-call{background:var(--navy);border:2px solid var(--gold);color:var(--gold)!important}
+@media(max-width:1024px){
+.navlinks li:not(:last-child){display:none}
+.mobile-subnav{display:flex}
+}
 @media(max-width:960px){
 .hero-grid{grid-template-columns:1fr;gap:32px}
 .tariffs{grid-template-columns:repeat(2,1fr)}
 .reviews{grid-template-columns:1fr}
-.navlinks{gap:12px}
-.navlinks li:not(:last-child){display:none}
-.mobile-subnav{display:flex}
 footer{padding-right:20px;padding-bottom:185px}
 }
 @media(max-width:768px){
 .office-card{grid-template-columns:1fr;padding:24px}
 .map-container{height:220px}
+footer{padding-right:15px;padding-bottom:84px}
+.floatbar{right:10px;left:10px;bottom:10px;flex-direction:row;background:rgba(7,14,29,.96);backdrop-filter:blur(8px);padding:10px;border:1px solid rgba(251,191,36,.4);border-radius:16px;gap:10px;min-width:0}
+.floatbar a{flex:1;padding:10px 8px;font-size:12.5px;box-shadow:none;min-width:0}
 }
 @media(max-width:640px){
 .nav{padding:10px 14px}
@@ -316,9 +320,6 @@ section{padding:48px 15px}
 .highlights{gap:8px}
 .highlight{font-size:12.5px;padding:8px 10px}
 .hero-call-bar{padding:13px 18px;font-size:20px}
-footer{padding-right:15px;padding-bottom:84px}
-.floatbar{right:10px;left:10px;bottom:10px;flex-direction:row;background:rgba(7,14,29,.96);backdrop-filter:blur(8px);padding:10px;border:1px solid rgba(251,191,36,.4);border-radius:16px;gap:10px;min-width:0}
-.floatbar a{flex:1;padding:10px 8px;font-size:12.5px;box-shadow:none;min-width:0}
 }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -368,6 +369,7 @@ footer{padding-right:15px;padding-bottom:84px}
 <span>+91 95 85 95 11 77</span>
 </a>
 <a class="btn-book-pill" href="#book">BOOK YOUR CAB →</a>
+<p class="hero-dispatch-note">24/7 Trichy Dispatch · Instant WhatsApp &amp; Call Confirmation</p>
 </div>
 </div>
 <div class="booking" id="book">
@@ -433,8 +435,8 @@ footer{padding-right:15px;padding-bottom:84px}
 <div class="offer-banner-left">
 <span class="offer-banner-pill">SPECIAL OFFER</span>
 <div>
-<div class="offer-banner-title">Flat discount Rs : 1/km</div>
-<div class="offer-banner-sub">All type of SEDAN and SUV cabs</div>
+<div class="offer-banner-title">Flat Discount ₹1/km</div>
+<div class="offer-banner-sub">All types of SEDAN and SUV cabs · One-Way &amp; Round-Trip</div>
 </div>
 </div>
 </div>
@@ -455,13 +457,13 @@ footer{padding-right:15px;padding-bottom:84px}
 <span class="tag round">ROUND TRIP</span><h3>SEDAN Round trip</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p>
 <div class="price"><span class="orig-price">₹15</span>₹14 <small>/ km</small><span class="offer-badge">OFFER</span></div>
 <ul><li><span>Minimum billing</span><strong>250 km / day</strong></li><li><span>Driver allowance</span><strong>₹500 / day</strong></li><li><span>Seating</span><strong>4 + driver</strong></li><li><span>Luggage</span><strong>2 large bags</strong></li></ul>
-<button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="Sedan (Dzire / Etios)">Select Round Trip Sedan</button>
+<button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="Sedan (Dzire / Etios)">Select 2-Way Sedan</button>
 </article>
 <article class="tariff">
 <span class="tag round">ROUND TRIP</span><h3>SUV Round trip</h3><p class="models">Toyota Innova, Maruti Ertiga, Marazzo, Xylo</p>
 <div class="price"><span class="orig-price">₹20</span>₹19 <small>/ km</small><span class="offer-badge">OFFER</span></div>
 <ul><li><span>Minimum billing</span><strong>250 km / day</strong></li><li><span>Driver allowance</span><strong>₹500 / day</strong></li><li><span>Seating</span><strong>6 / 7 + driver</strong></li><li><span>Luggage</span><strong>4 large bags</strong></li></ul>
-<button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="SUV (Innova / Ertiga)">Select Round Trip SUV</button>
+<button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="SUV (Innova / Ertiga)">Select 2-Way SUV</button>
 </article>
 </div>
 </div>
@@ -475,13 +477,13 @@ footer{padding-right:15px;padding-bottom:84px}
 <div class="field"><label for="calcVehicle">Vehicle type</label><select id="calcVehicle"><option value="sedan">Sedan</option><option value="suv">SUV</option></select></div>
 <div class="field"><label for="calcKm">Estimated total billable distance (km)</label><input id="calcKm" type="number" min="1" max="10000" step="1" value="150" inputmode="numeric"></div>
 <div class="field hidden" id="calcDaysWrap"><label for="calcDays">Number of calendar days</label><input id="calcDays" type="number" min="1" max="60" step="1" value="1" inputmode="numeric"></div>
-<p class="note" style="color:#cbd5e1">For round trips, minimum billing is 250 km for each calendar day. Enter the estimated total trip distance above.</p>
+<p class="note" style="color:#cbd5e1">For round trips, minimum billing is 250 km per calendar day. Toll, parking, and hill/inter-state permits are payable at actuals.</p>
 </div>
 <div class="calc-result">
 <div class="muted">Estimated base fare</div>
 <div id="minAppliedBadge" class="min-pill hidden"></div>
 <div class="amount" id="estTotal" aria-live="polite">₹2,650</div>
-<p class="breakdown" id="estBreakdown">150 km billed (130 km minimum) × ₹15/km + ₹400 driver allowance</p>
+<p class="breakdown" id="estBreakdown">150 km billed (above 130 km min.) × ₹15/km + ₹400 driver allowance</p>
 <button type="button" id="btnCalcProceed" class="btn btn-gold">Proceed to Book</button>
 </div>
 </div>
@@ -750,8 +752,9 @@ function calculateFare(){
   const min=round?250*days:130,billed=Math.max(km,min),rate=veh==="suv"?(round?19:20):(round?14:15),
   allow=round?500*days:400,total=billed*rate+allow,badge=$("minAppliedBadge");
   if(km>0&&km<min){badge.textContent=`${min} km minimum applied`;badge.classList.remove("hidden")}else badge.classList.add("hidden");
+  const minNote=round?`${min} km minimum (${days} × 250 km/day)`:(km>min?"above 130 km min.":"130 km minimum");
   $("estTotal").textContent="₹"+Math.round(total).toLocaleString("en-IN");
-  $("estBreakdown").textContent=`${billed.toLocaleString("en-IN")} km billed (${round?`${min} km minimum (${days} × 250 km/day)`:"130 km minimum"}) × ₹${rate}/km + ₹${allow.toLocaleString("en-IN")} driver allowance`;
+  $("estBreakdown").textContent=`${billed.toLocaleString("en-IN")} km billed (${minNote}) × ₹${rate}/km + ₹${allow.toLocaleString("en-IN")} driver allowance`;
 }
 ["calcTrip","calcVehicle","calcKm","calcDays"].forEach(id=>$(id).addEventListener("input",calculateFare));
 ["calcTrip","calcVehicle"].forEach(id=>$(id).addEventListener("change",calculateFare));
@@ -783,7 +786,7 @@ calculateFare();
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 Tawk_API.onLoad=function(){
-  if(window.innerWidth<=640 && Tawk_API.hideWidget){
+  if(window.innerWidth<=768 && Tawk_API.hideWidget){
     Tawk_API.hideWidget();
   }
 };
