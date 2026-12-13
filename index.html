@@ -120,18 +120,19 @@
 }
 </script>
 <style>
-:root{--navy:#0b162c;--navy2:#152547;--navy3:#1e3a8a;--gold:#fbbf24;--gold2:#f59e0b;--gold-light:#fde68a;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--green:#16a34a;--green-dark:#15803d;--blue:#2563eb;--blue-dark:#1d4ed8;--red:#dc2626;--white:#fff;--surface:#f8fafc;--shadow:0 12px 30px rgba(11,22,44,.08);--shadow-lg:0 24px 54px rgba(7,14,29,.28);--radius:14px;--transition:all .22s ease}
+:root{--navy:#0b162c;--navy2:#152547;--navy3:#1e3a8a;--gold:#fbbf24;--gold2:#f59e0b;--gold-light:#fde68a;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--green:#16a34a;--green-dark:#15803d;--blue:#2563eb;--blue-dark:#1d4ed8;--red:#dc2626;--white:#fff;--surface:#f8fafc;--shadow:0 12px 30px rgba(11,22,44,.08);--shadow-lg:0 24px 54px rgba(7,14,29,.28);--radius:14px;--transition:all .22s ease;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;--font-heading:"Plus Jakarta Sans","Inter","Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;background:var(--surface);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body{font-family:var(--font-sans);background:var(--surface);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,.brand-title,.offer-banner-title{font-family:var(--font-heading);letter-spacing:-.02em;line-height:1.18}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 section,[id]{scroll-margin-top:88px}
 header{position:sticky;top:0;z-index:30;background:rgba(11,22,44,.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(7,14,29,.18)}
 .nav{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font-weight:900;line-height:1.08;letter-spacing:.3px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font-weight:900;line-height:1.08;flex-shrink:0}
 .brand-mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-light),var(--gold2));color:var(--navy);font-size:21px;box-shadow:0 4px 12px rgba(251,191,36,.35);flex-shrink:0}
-.brand-title{display:block;font-size:16px;white-space:nowrap}
+.brand-title{display:block;font-size:16px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
 .brand small{display:block;color:#f8fafc;font-size:10.5px;letter-spacing:2.4px;margin-top:3px;font-weight:700}
 .navlinks{display:flex;align-items:center;gap:18px;list-style:none}
 .navlinks a{color:#e2e8f0;text-decoration:none;font-weight:700;font-size:13.5px;transition:var(--transition)}
@@ -148,9 +149,10 @@ header{position:sticky;top:0;z-index:30;background:rgba(11,22,44,.97);backdrop-f
 .eyebrow{display:inline-block;align-self:flex-start;color:var(--gold);background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.45);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:800;letter-spacing:.6px;line-height:1.4;margin-bottom:22px}
 h1{font-size:clamp(34px,4.2vw,52px);line-height:1.12;font-weight:900;letter-spacing:-.02em;margin-bottom:18px}
 h1 span{color:var(--gold)}
-.hero-copy{color:#cbd5e1;font-size:16.5px;line-height:1.68;margin-bottom:26px}
+.hero-copy{color:#cbd5e1;font-size:16.5px;line-height:1.68;margin-bottom:16px}
+.hero-support-bar{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);color:#fde68a;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;margin-bottom:22px;line-height:1.45}
 .highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 30px;width:100%}
-.highlight{background:rgba(255,255,255,.06);border:1px solid rgba(251,191,36,.35);border-left:3.5px solid var(--gold);color:#f8fafc;padding:11px 14px;border-radius:10px;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:10px;transition:var(--transition)}
+.highlight{background:rgba(255,255,255,.06);border:1px solid rgba(251,191,36,.35);border-left:3.5px solid var(--gold);color:#f8fafc;padding:11px 14px;border-radius:10px;font-weight:700;font-size:13.5px;min-height:52px;display:flex;align-items:center;gap:10px;transition:var(--transition)}
 .highlight:hover{background:rgba(251,191,36,.12);border-color:var(--gold);transform:translateY(-1px)}
 .highlight b{color:var(--navy);background:var(--gold);width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;flex-shrink:0;font-size:11.5px;font-weight:900}
 .hero-cta-block{display:flex;flex-direction:column;align-items:stretch;gap:14px;width:100%}
@@ -159,7 +161,6 @@ h1 span{color:var(--gold)}
 .hero-call-bar svg{width:28px;height:28px;color:var(--navy);flex-shrink:0}
 .btn-book-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#070e1d;color:var(--white);border:1.5px solid rgba(251,191,36,.55);border-radius:999px;padding:15px 32px;font-size:14.5px;font-weight:800;letter-spacing:.9px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:var(--transition)}
 .btn-book-pill:hover{background:rgba(251,191,36,.16);color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
-.hero-dispatch-note{text-align:center;font-size:12.5px;color:#94a3b8;font-weight:600;margin-top:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:14px;transition:var(--transition)}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
@@ -170,10 +171,10 @@ h1 span{color:var(--gold)}
 .btn-blue:hover{background:var(--blue-dark)}
 .btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold2));color:var(--navy);box-shadow:0 6px 18px rgba(245,158,11,.28)}
 .btn-gold:hover{box-shadow:0 10px 22px rgba(245,158,11,.38)}
-.btn-book-now{width:100%;padding:15px 22px;font-size:15.5px;font-weight:900;letter-spacing:.5px;margin-top:4px;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 50%,var(--gold2) 100%);color:var(--navy);border:1.5px solid #f59e0b;border-radius:11px;box-shadow:0 8px 20px rgba(245,158,11,.32)}
-.btn-book-now:hover{box-shadow:0 12px 26px rgba(245,158,11,.42)}
+.btn-book-now{width:100%;padding:16px 24px;font-size:16px;font-weight:900;letter-spacing:.8px;margin-top:6px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:var(--gold);border:2px solid var(--gold);border-radius:12px;box-shadow:0 10px 24px rgba(11,22,44,.22)}
+.btn-book-now:hover{background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 55%,var(--gold2) 100%);color:var(--navy);border-color:var(--gold2);box-shadow:0 12px 26px rgba(245,158,11,.38)}
 .booking{background:var(--white);color:var(--ink);border-top:5px solid var(--gold);border-radius:18px;padding:32px;box-shadow:var(--shadow-lg)}
-.booking h2{color:var(--navy);font-size:25px;font-weight:900;letter-spacing:-.01em;margin-bottom:4px}
+.booking h2{color:var(--navy);font-size:clamp(26px,3vw,32px);font-weight:900;margin-bottom:8px}
 .sub{font-size:13.5px;color:var(--muted);margin-bottom:18px}
 .trip-toggle{display:grid;grid-template-columns:1fr 1fr;background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:18px}
 .trip-toggle button{border:0;background:transparent;border-radius:8px;padding:10px 10px;font-weight:800;font-size:13.5px;color:var(--muted);cursor:pointer;transition:var(--transition)}
@@ -192,7 +193,7 @@ input:focus,select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0
 .note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
 .confirm-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:22px;text-align:center}
 .confirm-badge{width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--white);font-size:22px;font-weight:900;display:grid;place-items:center;margin:0 auto 10px}
-.confirm-box h3{color:#14532d;font-size:19px;font-weight:900;margin-bottom:4px}
+.confirm-box h3{color:#14532d;font-size:19px;font-weight:800;margin-bottom:4px}
 .confirm-box p{font-size:13px;color:#166534;margin-bottom:14px}
 .confirm-summary{background:var(--white);border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;text-align:left;font-size:12.5px;color:var(--ink);white-space:pre-line;margin-bottom:14px}
 .quick-channels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
@@ -201,18 +202,19 @@ input:focus,select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0
 .btn-reset:hover{background:#f1f5f9;color:var(--navy)}
 .trust-strip{background:var(--white);border-bottom:1px solid var(--line);padding:24px 20px}
 .trust-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
-.trust-item strong{display:block;font-size:24px;font-weight:900;color:var(--navy);line-height:1.2}
+.trust-item strong{display:block;font-family:var(--font-heading);font-size:24px;font-weight:900;color:var(--navy);line-height:1.2}
 .trust-item span{font-size:13px;color:var(--muted);font-weight:600}
 section{padding:66px 20px}
 .container{max-width:1180px;margin:auto}
 .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
-.section-head h2{font-size:clamp(27px,3.2vw,34px);font-weight:900;letter-spacing:-.015em;color:var(--navy);margin-bottom:8px}
+.section-head h2{font-family:var(--font-heading);font-size:clamp(28px,3.3vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1.18;color:var(--navy);display:inline-block;position:relative;padding-bottom:12px;margin-bottom:10px}
+.section-head h2::after{content:"";display:block;width:64px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin:10px auto 0}
 .section-head p{color:var(--muted);font-size:15px}
 @keyframes offerPulse{0%,100%{opacity:1;box-shadow:0 0 14px rgba(251,191,36,.55),0 3px 10px rgba(220,38,38,.45)}50%{opacity:.72;box-shadow:0 0 4px rgba(251,191,36,.2),0 2px 6px rgba(220,38,38,.25)}}
 .offer-banner{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:var(--white);border:2px solid var(--gold);border-radius:16px;padding:18px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 12px 28px rgba(11,22,44,.14)}
 .offer-banner-left{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
 .offer-banner-pill{background:var(--red);color:var(--white);border:1px solid #fca5a5;font-size:12px;font-weight:900;letter-spacing:.8px;padding:6px 14px;border-radius:999px;text-transform:uppercase;animation:offerPulse 1.2s infinite ease-in-out}
-.offer-banner-title{font-size:19px;font-weight:900;color:var(--gold);letter-spacing:.3px}
+.offer-banner-title{font-size:20px;font-weight:900;color:var(--gold)}
 .offer-banner-sub{font-size:13.5px;color:#e2e8f0;font-weight:600}
 .tariffs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .tariff{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:var(--transition)}
@@ -222,7 +224,7 @@ section{padding:66px 20px}
 .tag.round{background:#fef3c7;color:#92400e}
 .tariff h3{color:var(--navy);font-size:20px;font-weight:800}
 .models{color:var(--muted);font-size:12.5px;min-height:38px;margin-top:4px}
-.price{font-size:32px;font-weight:900;color:var(--navy);margin:12px 0 6px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+.price{font-family:var(--font-heading);font-size:32px;font-weight:900;color:var(--navy);margin:12px 0 6px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
 .price .orig-price{font-size:18px;color:var(--red);font-weight:800;text-decoration:line-through;text-decoration-thickness:2px}
 .price small{font-size:14px;color:var(--muted);font-weight:700}
 .offer-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#fef2f2;border:1px solid #fca5a5;color:#dc2626;font-size:11px;font-weight:900;letter-spacing:.5px;align-self:center;box-shadow:0 2px 6px rgba(220,38,38,.1)}
@@ -233,6 +235,7 @@ section{padding:66px 20px}
 .tariff .btn{width:100%;font-size:13.5px;min-height:44px}
 .calc{background:linear-gradient(165deg,var(--navy) 0%,#070e1d 100%);color:var(--white)}
 .calc .section-head h2{color:var(--white)}
+.calc .section-head h2::after{background:linear-gradient(90deg,var(--gold-light),var(--gold))}
 .calc .section-head p{color:#cbd5e1}
 .calc-box{max-width:880px;margin:auto;background:rgba(21,37,71,.9);backdrop-filter:blur(10px);border:1px solid rgba(251,191,36,.35);border-radius:18px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;box-shadow:0 20px 44px rgba(0,0,0,.3)}
 .calc label{color:var(--gold)}
@@ -241,12 +244,12 @@ section{padding:66px 20px}
 .calc-result{background:#070e1d;border:1px solid rgba(251,191,36,.2);border-radius:14px;padding:26px 22px;text-align:center}
 .calc-result .muted{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:1.1px;font-weight:700}
 .min-pill{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.4);color:var(--gold);font-size:11px;font-weight:800}
-.amount{font-size:42px;font-weight:900;color:var(--gold);margin:8px 0}
+.amount{font-family:var(--font-heading);font-size:42px;font-weight:900;color:var(--gold);margin:8px 0}
 .breakdown{font-size:13px;color:#cbd5e1;margin-bottom:18px}
 .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .route{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 14px rgba(11,22,44,.05);transition:var(--transition)}
 .route:hover{border-color:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,22,44,.09)}
-.route h3{font-size:15.5px;font-weight:800;color:var(--navy)}
+.route h3{font-size:16px;font-weight:800;color:var(--navy)}
 .route p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
 .route .fare-line{color:var(--navy2);font-weight:700;display:block;margin-top:2px}
 .route button{background:var(--navy);color:var(--gold);border:0;border-radius:8px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer;transition:var(--transition);flex-shrink:0}
@@ -260,14 +263,14 @@ section{padding:66px 20px}
 .reviewer strong{color:var(--navy);display:block}
 .faq-list{max-width:840px;margin:auto;display:grid;gap:12px}
 details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:0 4px 12px rgba(11,22,44,.04)}
-summary{font-weight:800;font-size:15.5px;color:var(--navy);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+summary{font-family:var(--font-heading);font-weight:800;font-size:16px;color:var(--navy);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:20px;color:var(--gold2);font-weight:900;flex-shrink:0}
 details[open] summary::after{content:"−"}
 details p{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
 .office-section{background:#f4f6f9;border-top:1px solid var(--line)}
 .office-card{background:#0f172a;color:#ffffff;max-width:900px;margin:auto;border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;box-shadow:0 14px 35px rgba(0,0,0,.2)}
-.office-info h2{color:#facc15;font-size:26px;font-weight:800;margin-bottom:18px}
+.office-info h2{font-family:var(--font-heading);color:#facc15;font-size:clamp(26px,3vw,32px);font-weight:900;letter-spacing:-.02em;line-height:1.18;margin-bottom:18px;padding-bottom:10px;border-bottom:3px solid rgba(250,204,21,.45);display:inline-block}
 .address-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;font-size:16px;line-height:1.6;color:#f1f5f9;margin-bottom:22px}
 .map-btn{display:inline-block;background:linear-gradient(135deg,#facc15,#eab308);color:#0f172a;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px;font-size:15px;transition:transform .2s ease,box-shadow .2s ease}
 .map-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(250,204,21,.35)}
@@ -275,7 +278,7 @@ details p{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);fon
 .map-container iframe{width:100%;height:100%;border:0;display:block}
 footer{background:#070e1d;color:#cbd5e1;padding:48px 20px 32px;padding-right:190px;border-top:3px solid var(--gold2)}
 .footer-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:36px;margin-bottom:32px}
-footer h3{color:var(--gold);margin-bottom:12px;font-size:16px;font-weight:800}
+footer h3{color:var(--gold);margin-bottom:12px;font-size:17px;font-weight:800}
 footer p,footer a{font-size:14px;color:#cbd5e1;text-decoration:none;display:block;margin:7px 0;transition:var(--transition)}
 footer a:hover{color:var(--gold)}
 .copyright{max-width:1180px;margin:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;text-align:center;font-size:12.5px;color:#94a3b8}
@@ -308,7 +311,7 @@ footer{padding-right:15px;padding-bottom:84px}
 .nav-call{padding:8px 13px;font-size:13px}
 .nav-call .call-full{display:none}
 .nav-call .call-short{display:inline}
-.hero{padding:48px 15px 40px}
+.hero{padding:48px 15px 104px}
 .eyebrow{padding:7px 14px;font-size:11.5px;margin-bottom:18px}
 .booking{padding:22px}
 .form-row,.calc-box,.city-row{grid-template-columns:1fr}
@@ -357,9 +360,10 @@ section{padding:48px 15px}
 <span class="eyebrow">24/7 CUSTOMER SERVICE · OUTSTATION DROP TAXI</span>
 <h1>Pay Only For <span>One Way.</span><br>Travel With Comfort.</h1>
 <p class="hero-copy">Book dependable outstation cabs across Tamil Nadu and selected nearby destinations with 24/7 customer service support. One-way drop and round-trip services with clear fare details.</p>
+<div class="hero-support-bar">24/7 trip one way cabs - instant support by WhatsApp, SMS, and call confirmation</div>
 <div class="highlights">
 <div class="highlight"><b>✓</b> 24/7 Customer Support</div>
-<div class="highlight"><b>✓</b> Doorstep &amp; Airport Pickup</div>
+<div class="highlight"><b>✓</b> Doorstep &amp; Airport Pickups</div>
 <div class="highlight"><b>✓</b> Safe &amp; Secure Ride</div>
 <div class="highlight"><b>✓</b> Affordable Pricing</div>
 </div>
@@ -369,7 +373,6 @@ section{padding:48px 15px}
 <span>+91 95 85 95 11 77</span>
 </a>
 <a class="btn-book-pill" href="#book">BOOK YOUR CAB →</a>
-<p class="hero-dispatch-note">24/7 Trichy Dispatch · Instant WhatsApp &amp; Call Confirmation</p>
 </div>
 </div>
 <div class="booking" id="book">
@@ -422,21 +425,21 @@ section{padding:48px 15px}
 </section>
 <div class="trust-strip">
 <div class="trust-grid">
-<div class="trust-item"><strong>24/7</strong><span>Live Dispatch &amp; Support</span></div>
-<div class="trust-item"><strong>50+ Cities</strong><span>Across Tamil Nadu &amp; Nearby</span></div>
-<div class="trust-item"><strong>Verified</strong><span>Experienced Outstation Drivers</span></div>
-<div class="trust-item"><strong>Zero</strong><span>Return Fare on Drop Trips</span></div>
+<div class="trust-item"><strong>24/7</strong><span>Instant Cab Dispatch</span></div>
+<div class="trust-item"><strong>50+ Cities</strong><span>Tamil Nadu &amp; Nearby</span></div>
+<div class="trust-item"><strong>Verified</strong><span>Trained Outstation Drivers</span></div>
+<div class="trust-item"><strong>Zero</strong><span>Empty Return Charges</span></div>
 </div>
 </div>
 <section id="tariff">
 <div class="container">
-<div class="section-head"><h2>Transparent Outstation Tariff</h2><p>Special offer rates highlighted below. Toll, parking and applicable state permit charges are extra at actual cost.</p></div>
+<div class="section-head"><h2>Outstation Taxi Tariff</h2><p>Affordable Sedan &amp; SUV fares for 24/7 outstation travel. Toll, permit, parking is extra.</p></div>
 <div class="offer-banner" role="region" aria-label="Special tariff offer">
 <div class="offer-banner-left">
 <span class="offer-banner-pill">SPECIAL OFFER</span>
 <div>
-<div class="offer-banner-title">Flat Discount ₹1/km</div>
-<div class="offer-banner-sub">All types of SEDAN and SUV cabs · One-Way &amp; Round-Trip</div>
+<div class="offer-banner-title">Flat ₹1/km Off Active</div>
+<div class="offer-banner-sub">Applicable on all one-way drops &amp; round trips</div>
 </div>
 </div>
 </div>
@@ -470,14 +473,14 @@ section{padding:48px 15px}
 </section>
 <section class="calc" id="calculator">
 <div class="container">
-<div class="section-head"><h2>Instant Fare Estimator</h2><p>Estimate your base fare. Toll, parking and applicable state permit charges are extra at actual cost.</p></div>
+<div class="section-head"><h2>Instant Fare Estimator</h2><p>Estimate your base fare. Toll, permit, parking is extra at actual cost.</p></div>
 <div class="calc-box">
 <div>
 <div class="field"><label for="calcTrip">Trip type</label><select id="calcTrip"><option value="oneway">One-way (minimum 130 km)</option><option value="twoway">Round trip (minimum 250 km per day)</option></select></div>
 <div class="field"><label for="calcVehicle">Vehicle type</label><select id="calcVehicle"><option value="sedan">Sedan</option><option value="suv">SUV</option></select></div>
 <div class="field"><label for="calcKm">Estimated total billable distance (km)</label><input id="calcKm" type="number" min="1" max="10000" step="1" value="150" inputmode="numeric"></div>
 <div class="field hidden" id="calcDaysWrap"><label for="calcDays">Number of calendar days</label><input id="calcDays" type="number" min="1" max="60" step="1" value="1" inputmode="numeric"></div>
-<p class="note" style="color:#cbd5e1">For round trips, minimum billing is 250 km per calendar day. Toll, parking, and hill/inter-state permits are payable at actuals.</p>
+<p class="note" style="color:#cbd5e1">For round trips, minimum billing is 250 km per calendar day. Toll, permit, parking is extra at actuals.</p>
 </div>
 <div class="calc-result">
 <div class="muted">Estimated base fare</div>
@@ -491,7 +494,7 @@ section{padding:48px 15px}
 </section>
 <section id="routes">
 <div class="container">
-<div class="section-head"><h2>Popular One-Way Routes</h2><p>Select a route to fill in the pickup and drop locations in the booking form.</p></div>
+<div class="section-head"><h2>Popular One-Way Routes</h2><p>Select a route to fill in the pickup and drop locations in the booking form. Toll, permit, parking is extra.</p></div>
 <div class="routes">
 <article class="route"><div><h3>Chennai → Madurai</h3><p>Approx. 460 km<span class="fare-line">Sedan ₹7,300 · SUV ₹9,600</span></p></div><button type="button" data-from="Chennai" data-to="Madurai" data-km="460">Book</button></article>
 <article class="route"><div><h3>Chennai → Coimbatore</h3><p>Approx. 505 km<span class="fare-line">Sedan ₹7,975 · SUV ₹10,500</span></p></div><button type="button" data-from="Chennai" data-to="Coimbatore" data-km="505">Book</button></article>
@@ -500,12 +503,12 @@ section{padding:48px 15px}
 <article class="route"><div><h3>Dindigul → Chennai</h3><p>Approx. 420 km<span class="fare-line">Sedan ₹6,700 · SUV ₹8,800</span></p></div><button type="button" data-from="Dindigul" data-to="Chennai" data-km="420">Book</button></article>
 <article class="route"><div><h3>Trichy → Bengaluru</h3><p>Approx. 340 km<span class="fare-line">Sedan ₹5,500 · SUV ₹7,200</span></p></div><button type="button" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru" data-km="340">Book</button></article>
 </div>
-<p class="note" style="text-align:center;margin-top:18px">*Route fares are indicative base estimates using the 130 km one-way minimum and exclude toll, parking and permit charges. Actual route distance and final quote may vary.</p>
+<p class="note" style="text-align:center;margin-top:18px">*Route fares are indicative base estimates using the 130 km one-way minimum. Toll, permit, parking is extra. Actual route distance and final quote may vary.</p>
 </div>
 </section>
 <section class="reviews-section" id="reviews">
 <div class="container">
-<div class="section-head"><h2>What Our Passengers Say</h2><p>Feedback from travelers booking one-way and round-trip outstation rides across Tamil Nadu.</p></div>
+<div class="section-head"><h2>What Our Passengers Say</h2><p>Feedback from travelers booking one-way and round-trip outstation rides across Tamil Nadu. Toll, permit, parking is extra.</p></div>
 <div class="reviews">
 <article class="review-card"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"Booked an early morning Sedan from Chennai Airport to Madurai. The driver arrived 15 minutes early, the car was clean, and the billing matched the exact estimate."</p></div><div class="reviewer"><strong>Karthik Subramanian</strong>Chennai → Madurai · One-Way Drop</div></article>
 <article class="review-card"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"Very responsive WhatsApp support even at midnight. We booked an Innova for a family trip from Trichy to Bengaluru and had a smooth, safe highway journey."</p></div><div class="reviewer"><strong>Priya Darshini</strong>Trichy → Bengaluru · One-Way Drop</div></article>
@@ -515,9 +518,9 @@ section{padding:48px 15px}
 </section>
 <section id="faq">
 <div class="container">
-<div class="section-head"><h2>Frequently Asked Questions</h2><p>Quick answers about one-way billing, toll charges, and cab confirmation.</p></div>
+<div class="section-head"><h2>Frequently Asked Questions</h2><p>Quick answers about one-way billing, cab confirmation, and travel details. Toll, permit, parking is extra.</p></div>
 <div class="faq-list">
-<details><summary>How is the one-way drop taxi fare calculated?</summary><p>For one-way drops, you pay only for the pickup-to-drop distance (subject to a 130 km minimum billing) multiplied by the per-km rate, plus a single driver allowance. Toll fees, parking, and inter-state permits (for Bengaluru, Puducherry, or Munnar) are payable at actuals.</p></details>
+<details><summary>How is the one-way drop taxi fare calculated?</summary><p>For one-way drops, you pay only for the pickup-to-drop distance (subject to a 130 km minimum billing) multiplied by the per-km rate, plus a single driver allowance. Toll, permit, parking is extra at actuals.</p></details>
 <details><summary>Do you offer 24/7 airport and railway station pickups?</summary><p>Yes. We provide punctual 24/7 pickups and drops at Trichy International Airport (TRZ), Trichy Junction, Chennai Airport, Madurai Airport, and all major bus stands and railway stations across Tamil Nadu.</p></details>
 <details><summary>When will I receive my driver and vehicle details?</summary><p>Once you submit your request via our booking form, WhatsApp, or Email, our 24/7 dispatch team confirms vehicle availability immediately. Driver name, phone number, and car registration details are shared via SMS/WhatsApp at least 2 to 3 hours before pickup.</p></details>
 <details><summary>Are hill-station charges applicable for Ooty, Kodaikanal, or Munnar?</summary><p>Yes, trips involving steep ghat sections such as Ooty, Kodaikanal, or Munnar may include a standard hill-station allowance and applicable state entry permit charges, which our team will clarify clearly before confirming your booking.</p></details>
@@ -551,7 +554,7 @@ referrerpolicy="no-referrer-when-downgrade">
 </main>
 <footer id="contact">
 <div class="footer-grid">
-<div><h3>TRIP ONE WAY CABS</h3><p>Your outstation and drop taxi booking service across Tamil Nadu and selected nearby destinations. Contact our 24/7 customer service team to check vehicle availability and confirm your fare.</p></div>
+<div><h3>TRIP ONE WAY CABS</h3><p>Your outstation and drop taxi booking service across Tamil Nadu and selected nearby destinations. Contact our 24/7 customer service team to check vehicle availability and confirm your fare. Toll, permit, parking is extra.</p></div>
 <div><h3>Quick Links</h3><a href="#book">Book a Cab</a><a href="#tariff">Tariff</a><a href="#calculator">Fare Calculator</a><a href="#routes">Popular Routes</a><a href="#reviews">Customer Reviews</a><a href="#faq">FAQ</a><a href="#office">Office Location</a></div>
 <div><h3>24/7 Customer Service</h3><a href="tel:+919585951177">☎ +91 95 85 95 11 77</a><a href="https://wa.me/919585951177" target="_blank" rel="noopener">WhatsApp: +91 95 85 95 11 77</a><a href="mailto:triponewaycabs@gmail.com">triponewaycabs@gmail.com</a><a href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer">📍 No.5, Annai Complex, Thanjavur Main Road, opp SBI Bank, Kailash Nagar, Trichy-620019</a></div>
 </div>
