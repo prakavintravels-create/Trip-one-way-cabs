@@ -160,8 +160,8 @@ section,[id]{scroll-margin-top:88px}
 }
 header{position:sticky;top:0;z-index:30;background:rgba(7,16,41,.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(4,9,24,.25)}
 .nav{max-width:1200px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font-weight:900;line-height:1.08;flex-shrink:0}
-.brand-mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));color:var(--navy);font-size:21px;box-shadow:0 4px 14px rgba(251,191,36,.35);flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--gold);font-weight:900;line-height:1.08;flex-shrink:0}
+.brand-wing-logo{width:54px;height:40px;flex-shrink:0;display:block;filter:drop-shadow(0 3px 10px rgba(251,191,36,.35))}
 .brand-title{display:block;font-size:16.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
 .brand small{display:block;color:#f8fafc;font-size:10.5px;letter-spacing:2.4px;margin-top:3px;font-weight:700}
 .navlinks{display:flex;align-items:center;gap:20px;list-style:none}
@@ -373,14 +373,16 @@ footer{padding-right:22px;padding-bottom:185px}
 @media(max-width:768px){
 .office-card{grid-template-columns:1fr;padding:24px}
 .map-container{height:220px}
-footer{padding-right:16px;padding-bottom:136px}
-.floating-offer{left:10px;bottom:74px;padding:8px 12px;font-size:11.5px;gap:7px}
-.floating-offer-icon{width:20px;height:20px;font-size:11px}
-.floatbar{right:10px;left:10px;bottom:10px;flex-direction:row;background:rgba(4,9,24,.96);backdrop-filter:blur(8px);padding:10px;border:1px solid rgba(251,191,36,.42);border-radius:16px;gap:10px;min-width:0}
-.floatbar a{flex:1;padding:10px 8px;font-size:12.5px;box-shadow:none;min-width:0}
+footer{padding-right:16px;padding-bottom:146px}
+.floating-offer{left:10px;bottom:76px;padding:7px 11px;font-size:11px;gap:6px}
+.floating-offer-icon{width:19px;height:19px;font-size:10.5px}
+.floatbar{right:8px;left:8px;bottom:8px;z-index:40;flex-direction:row;background:rgba(4,9,24,.96);backdrop-filter:blur(8px);padding:8px;border:1px solid rgba(251,191,36,.42);border-radius:16px;gap:6px;min-width:0}
+.floatbar a{flex:1;padding:9px 5px;font-size:11px;line-height:1.2;box-shadow:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tawk-mobile-lift{bottom:76px!important}
 }
 @media(max-width:640px){
 .nav{padding:10px 14px}
+.brand-wing-logo{width:46px;height:34px}
 .brand-title{font-size:15px}
 .nav-call{padding:8px 13px;font-size:13px}
 .nav-call .call-full{display:none}
@@ -413,7 +415,29 @@ section{padding:54px 16px}
 <body>
 <header>
 <nav class="nav" aria-label="Main navigation">
-<a class="brand" href="#home" aria-label="Trip One Way Cabs home"><span class="brand-mark">1</span><span><span class="brand-title">TRIP ONE WAY</span><small>CABS</small></span></a>
+<a class="brand" href="#home" aria-label="Trip One Way Cabs home">
+<svg class="brand-wing-logo" viewBox="0 0 112 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="wingGold" x1="0" y1="0" x2="112" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="shieldNavy" x1="56" y1="16" x2="56" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172e69"/>
+      <stop offset="100%" stop-color="#071029"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#wingGold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 30L8 22L28 36L5 34L27 44L11 47L32 51" stroke-width="3.4"/>
+    <path d="M76 30L104 22L84 36L107 34L85 44L101 47L80 51" stroke-width="3.4"/>
+  </g>
+  <path d="M36 16C48 11 64 11 76 16L74 44C72 58 63 67 56 72C49 67 40 58 38 44L36 16Z" fill="url(#shieldNavy)" stroke="url(#wingGold)" stroke-width="3"/>
+  <path d="M49 28L56 24V56H51V33L47 35L49 28Z" fill="url(#wingGold)"/>
+  <path d="M45 47C52 42 60 41 67 43L65 39L72 44L64 49L65 45.5C59 44 52 45 45 47Z" fill="#fef08a"/>
+</svg>
+<span><span class="brand-title">TRIP ONE WAY</span><small>CABS</small></span>
+</a>
 <ul class="navlinks">
 <li><a href="#tariff">Tariff</a></li>
 <li><a href="#calculator">Fare Calculator</a></li>
@@ -956,13 +980,48 @@ calculateFare();
 })();
 </script>
 
-<!--Start of Tawk.to Script--> <script type="text/javascript">
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-Tawk_API.onLoad=function(){
-  if(window.innerWidth<=768 && Tawk_API.hideWidget){
-    Tawk_API.hideWidget();
+Tawk_API.customStyle={
+  visibility:{
+    mobile:{
+      position:'br',
+      xOffset:10,
+      yOffset:76
+    }
   }
 };
+function syncTawkMobileOffset(){
+  var isMob=window.innerWidth<=768;
+  document.querySelectorAll('iframe[src*="tawk.to"], div[id^="tawk"]').forEach(function(el){
+    var cs=window.getComputedStyle(el);
+    if(cs.position==='fixed'){
+      var isFullChat=parseInt(cs.height,10)>200;
+      if(isMob && !isFullChat){
+        el.classList.add('tawk-mobile-lift');
+        el.style.setProperty('bottom','76px','important');
+        el.style.setProperty('right','10px','important');
+      }else{
+        el.classList.remove('tawk-mobile-lift');
+        if(!isMob){
+          el.style.removeProperty('bottom');
+          el.style.removeProperty('right');
+        }
+      }
+    }
+  });
+}
+Tawk_API.onLoad=function(){
+  if(Tawk_API.showWidget)Tawk_API.showWidget();
+  syncTawkMobileOffset();
+  setTimeout(syncTawkMobileOffset,500);
+  setTimeout(syncTawkMobileOffset,1500);
+};
+if(window.MutationObserver){
+  new MutationObserver(syncTawkMobileOffset).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+}
+window.addEventListener('resize',syncTawkMobileOffset,{passive:true});
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
@@ -971,5 +1030,7 @@ s1.charset='UTF-8';
 s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
 })();
-</script> <!--End of Tawk.to Script--> </body>
+</script>
+<!--End of Tawk.to Script-->
+</body>
 </html>
