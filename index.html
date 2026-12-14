@@ -110,8 +110,12 @@
           "@type": "Question",
           "name": "Can I modify or cancel my booking after requesting a cab?",
           "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Since there is no advance payment required to submit a booking request, you can call or WhatsApp our 24/7 helpline at 9585951177 anytime to reschedule or cancel your trip."
+            "@type": "Question",
+            "name": "Can I modify or cancel my booking after requesting a cab?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Since there is no advance payment required to submit a booking request, you can call or WhatsApp our 24/7 helpline at 9585951177 anytime to reschedule or cancel your trip."
+            }
           }
         }
       ]
@@ -445,6 +449,26 @@ section{padding:54px 16px}
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date()); gtag('config', 'G-P7Z2PTERWG');
+</script>
+<!-- Event snippet for CONTACT conversion page -->
+<script>
+  function gtag_report_conversion(url, extraParams) {
+    var callback = function () {
+      if (typeof(url) != 'undefined' && url) {
+        window.location = url;
+      }
+    };
+    var eventParams = Object.assign({
+      'event_callback': callback,
+      'event_timeout': 2000
+    }, extraParams || {});
+    if (typeof gtag === 'function') {
+      gtag('event', 'conversion_event_contact', eventParams);
+    } else {
+      callback();
+    }
+    return false;
+  }
 </script>
 </head>
 <body>
@@ -921,16 +945,11 @@ routesTitle:"பிரபல ஒரு வழி வழித்தடங்க�
 routeBookBtn:"பதிவு",routesNote:"*130 கி.மீ குறைந்தபட்ச தூர அடிப்படையில் மதிப்பிடப்பட்ட கட்டணம். டோல், பெர்மிட், பார்க்கிங் தனி.",
 reviewsTitle:"எங்கள் பயணிகளின் கருத்துகள்",reviewsSub:"தமிழ்நாடு மற்றும் அருகிலுள்ள வழித்தடங்களில் பயணித்த வாடிக்கையாளர்களின் அனுபவங்கள்.",
 faqTitle:"அடிக்கடி கேட்கப்படும் கேள்விகள்",faqSub:"ஒரு வழி கட்டணம் மற்றும் கார் உறுதிப்படுத்தல் குறித்த உடனடி பதில்கள்.",
-faq1Q:"ஒரு வழி டிராப் டாக்ஸி கட்டணம் எவ்வாறு கணக்கிடப்படுகிறது?",
-faq1A:"ஒரு வழி பயணத்திற்கு பிக்கப் முதல் டிராப் வரையிலான தூரத்திற்கு (குறைந்தபட்சம் 130 கி.மீ) மட்டும் கட்டணமும், ஒரு ஓட்டுநர் படியும் வசூலிக்கப்படும். டோல், பெர்மிட், பார்க்கிங் தனி.",
-faq2Q:"24/7 விமான நிலையம் மற்றும் ரயில் நிலைய பிக்கப் உள்ளதா?",
-faq2A:"ஆம். திருச்சி, சென்னை, மதுரை விமான நிலையங்கள் மற்றும் அனைத்து ரயில் நிலையங்கள், பேருந்து நிலையங்களுக்கும் 24/7 சேவை வழங்குகிறோம்.",
-faq3Q:"ஓட்டுநர் மற்றும் கார் விவரங்கள் எப்போது கிடைக்கும்?",
-faq3A:"பதிவு செய்தவுடன் எங்கள் 24/7 குழு உறுதிப்படுத்தும். பயணத்திற்கு 2–3 மணி நேரத்திற்கு முன் ஓட்டுநர் பெயர், எண் மற்றும் கார் எண் SMS/WhatsApp மூலம் அனுப்பப்படும்.",
-faq4Q:"ஊட்டி, கொடைக்கானல், மூணாறு மலைப்பாதை கட்டணம் உண்டா?",
-faq4A:"ஆம், மலைப்பாதை பயணங்களுக்கு நிலையான மலைப் படி மற்றும் மாநில நுழைவு அனுமதி கட்டணம் பொருந்தும்; முன்பதிவுக்கு முன் தெளிவாக தெரிவிக்கப்படும்.",
-faq5Q:"பதிவு செய்த பிறகு பயணத்தை மாற்றவோ ரத்து செய்யவோ முடியுமா?",
-faq5A:"ஆம். முன்பணம் எதுவும் இல்லாததால், 9585951177 என்ற எண்ணில் எப்போது வேண்டுமானாலும் தொடர்பு கொண்டு மாற்றலாம் அல்லது ரத்து செய்யலாம்.",
+faq1Q:"ஒரு வழி டிராப் டாக்ஸி கட்டணம் எவ்வாறு கணக்கிடப்படுகிறது?",faq1A:"ஒரு வழி பயணத்திற்கு பிக்கப் முதல் டிராப் வரையிலான தூரத்திற்கு (குறைந்தபட்சம் 130 கி.மீ) மட்டும் கட்டணமும், ஒரு ஓட்டுநர் படியும் வசூலிக்கப்படும். டோல், பெர்மிட், பார்க்கிங் தனி.",
+faq2Q:"24/7 விமான நிலையம் மற்றும் ரயில் நிலைய பிக்கப் உள்ளதா?",faq2A:"ஆம். திருச்சி, சென்னை, மதுரை விமான நிலையங்கள் மற்றும் அனைத்து ரயில் நிலையங்கள், பேருந்து நிலையங்களுக்கும் 24/7 சேவை வழங்குகிறோம்.",
+faq3Q:"ஓட்டுநர் மற்றும் கார் விவரங்கள் எப்போது கிடைக்கும்?",faq3A:"பதிவு செய்தவுடன் எங்கள் 24/7 குழு உறுதிப்படுத்தும். பயணத்திற்கு 2–3 மணி நேரத்திற்கு முன் ஓட்டுநர் பெயர், எண் மற்றும் கார் எண் SMS/WhatsApp மூலம் அனுப்பப்படும்.",
+faq4Q:"ஊட்டி, கொடைக்கானல், மூணாறு மலைப்பாதை கட்டணம் உண்டா?",faq4A:"ஆம், மலைப்பாதை பயணங்களுக்கு நிலையான மலைப் படி மற்றும் மாநில நுழைவு அனுமதி கட்டணம் பொருந்தும்; முன்பதிவுக்கு முன் தெளிவாக தெரிவிக்கப்படும்.",
+faq5Q:"பதிவு செய்த பிறகு பயணத்தை மாற்றவோ ரத்து செய்யவோ முடியுமா?",faq5A:"ஆம். முன்பணம் எதுவும் இல்லாததால், 9585951177 என்ற எண்ணில் எப்போது வேண்டுமானாலும் தொடர்பு கொண்டு மாற்றலாம் அல்லது ரத்து செய்யலாம்.",
 officeTitle:"எங்கள் அலுவலகம்",officeMapBtn:"📍 கூகுள் மேப்பில் திறக்க",
 footerAbout:"தமிழ்நாடு மற்றும் அருகிலுள்ள நகரங்களுக்கு நம்பகமான வெளியூர் டாக்ஸி சேவை. கட்டண விவரங்களுக்கு 24/7 தொடர்பு கொள்ளவும். டோல், பெர்மிட், பார்க்கிங் தனி.",
 footerLinks:"விரைவு இணைப்புகள்",footerSupport:"24/7 வாடிக்கையாளர் சேவை",btnClose:"மூடு",
@@ -969,16 +988,11 @@ routesTitle:"लोकप्रिय वन-वे रूट",routesSub:"फॉ
 routeBookBtn:"बुक",routesNote:"*130 किमी न्यूनतम दूरी के आधार पर अनुमानित किराया। टोल, परमिट, पार्किंग अतिरिक्त।",
 reviewsTitle:"हमारे यात्रियों की राय",reviewsSub:"तमिलनाडु और आसपास के रूट पर यात्रियों के अनुभव पढ़ें।",
 faqTitle:"अक्सर पूछे जाने वाले प्रश्न",faqSub:"वन-वे बिलिंग और कैब पुष्टि से जुड़े त्वरित उत्तर।",
-faq1Q:"वन-वे ड्रॉप टैक्सी का किराया कैसे तय होता है?",
-faq1A:"वन-वे ड्रॉप में केवल पिकअप से ड्रॉप की दूरी (न्यूनतम 130 किमी) और एक ड्राइवर भत्ता लिया जाता है। टोल, परमिट और पार्किंग अतिरिक्त हैं।",
-faq2Q:"क्या 24/7 एयरपोर्ट और रेलवे स्टेशन पिकअप उपलब्ध है?",
-faq2A:"हाँ, त्रिची, चेन्नई, मदुरै एयरपोर्ट और सभी प्रमुख रेलवे स्टेशनों के लिए 24/7 पिकअप व ड्रॉप उपलब्ध है।",
-faq3Q:"ड्राइवर और गाड़ी की जानकारी कब मिलेगी?",
-faq3A:"बुकिंग के बाद हमारी 24/7 टीम तुरंत उपलब्धता की पुष्टि करती है और पिकअप से 2-3 घंटे पहले SMS/WhatsApp द्वारा विवरण भेजती है।",
-faq4Q:"क्या ऊटी, कोडाइकनाल या मुन्नार के लिए हिल-स्टेशन चार्ज लगता है?",
-faq4A:"हाँ, पहाड़ी रास्तों के लिए मानक हिल-स्टेशन भत्ता और राज्य प्रवेश परमिट लागू हो सकता है, जिसकी जानकारी बुकिंग से पहले दी जाती है।",
-faq5Q:"क्या बुकिंग के बाद समय बदला या रद्द किया जा सकता है?",
-faq5A:"हाँ, कोई एडवांस पेमेंट नहीं होने के कारण आप 9585951177 पर कभी भी कॉल या WhatsApp करके बदलाव या रद्दीकरण कर सकते हैं।",
+faq1Q:"वन-वे ड्रॉप टैक्सी का किराया कैसे तय होता है?",faq1A:"वन-वे ड्रॉप में केवल पिकअप से ड्रॉप की दूरी (न्यूनतम 130 किमी) और एक ड्राइवर भत्ता लिया जाता है। टोल, परमिट और पार्किंग अतिरिक्त हैं।",
+faq2Q:"क्या 24/7 एयरपोर्ट और रेलवे स्टेशन पिकअप उपलब्ध है?",faq2A:"हाँ, त्रिची, चेन्नई, मदुरै एयरपोर्ट और सभी प्रमुख रेलवे स्टेशनों के लिए 24/7 पिकअप व ड्रॉप उपलब्ध है।",
+faq3Q:"ड्राइवर और गाड़ी की जानकारी कब मिलेगी?",faq3A:"बुकिंग के बाद हमारी 24/7 टीम तुरंत उपलब्धता की पुष्टि करती है और पिकअप से 2-3 घंटे पहले SMS/WhatsApp द्वारा विवरण भेजती है।",
+faq4Q:"क्या ऊटी, कोडाइकनाल या मुन्नार के लिए हिल-स्टेशन चार्ज लगता है?",faq4A:"हाँ, पहाड़ी रास्तों के लिए मानक हिल-स्टेशन भत्ता और राज्य प्रवेश परमिट लागू हो सकता है, जिसकी जानकारी बुकिंग से पहले दी जाती है।",
+faq5Q:"क्या बुकिंग के बाद समय बदला या रद्द किया जा सकता है?",faq5A:"हाँ, कोई एडवांस पेमेंट नहीं होने के कारण आप 9585951177 पर कभी भी कॉल या WhatsApp करके बदलाव या रद्दीकरण कर सकते हैं।",
 officeTitle:"हमारा कार्यालय",officeMapBtn:"📍 Google Maps में खोलें",
 footerAbout:"तमिलनाडु और आसपास के शहरों में 24/7 आउटस्टेशन ड्रॉप टैक्सी सेवा। किराए की पुष्टि के लिए संपर्क करें। टोल, परमिट, पार्किंग अतिरिक्त।",
 footerLinks:"त्वरित लिंक",footerSupport:"24/7 ग्राहक सेवा",btnClose:"बंद करें",
@@ -1002,7 +1016,7 @@ btnBookNow:"ಈಗಲೇ ಬುಕ್ ಮಾಡಿ →",bookNote:"ಮುಂಗ�
 confirmTitle:"ಬುಕಿಂಗ್ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ!",btnBookAnother:"ಮತ್ತೊಂದು ಪ್ರಯಾಣ ಬುಕ್ ಮಾಡಿ",
 tc1Title:"ತಕ್ಷಣದ ಕ್ಯಾಬ್ ಬೆಂಬಲ",tc1Sub:"ಯಾವಾಗ ಬೇಕಾದರೂ 9585951177 ಗೆ ಕರೆ ಮಾಡಿ",
 tc2Title:"ತಮಿಳುನಾಡು, ಪಾಂಡಿಚೇರಿ ಇತ್ಯಾದಿ",tc2Sub:"ತಿರುಚ್ಚಿ, ಚೆನ್ನೈ, ಮಧುರೈ, ಬೆಂಗಳೂರು & ಇತರೆ",
-tc3Head:"ಪರಿಶೀಲಿಸಿದ",tc3Title:"ಅನುಭವಿ ಚಾಲಕರು",tc3Sub:"ಹೈವೇ ಮತ್ತು ಘಾಟ್ ರಸ್ತೆ ತಜ್ಞ ಚಾಲಕರು",
+tc3Head:"ಪರಿಶೀಲಿಸಿದ",tc3Title:"ಅನುಭವವಿಕ್ಕ ಚಾಲಕರು",tc3Sub:"ಹೈವೇ ಮತ್ತು ಘಾಟ್ ರಸ್ತೆ ತಜ್ಞ ಚಾಲಕರು",
 tc4Head:"ಶೂನ್ಯ",tc4Title:"ರಿಟರ್ನ್ ಚಾರ್ಜ್ ಇಲ್ಲ",tc4Sub:"ಒನ್-ವೇ ದೂರಕ್ಕೆ ಮಾತ್ರ ಪಾವತಿಸಿ",
 tariffTitle:"ಔಟ್‌ಸ್ಟೇಷನ್ ಟ್ಯಾಕ್ಸಿ ದರಪಟ್ಟಿ",tariffSub:"24/7 ಪ್ರಯಾಣಕ್ಕೆ ಕೈಗೆಟುಕುವ Sedan ಮತ್ತು SUV ದರಗಳು. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
 offerPill:"ವಿಶೇಷ ಕೊಡುಗೆ",offerTitle:"ಪ್ರತಿ ಕಿ.ಮೀ ಗೆ ₹1 ರಿಯಾಯಿತಿ",offerSub:"ಎಲ್ಲಾ ಒನ್-ವೇ ಮತ್ತು ರೌಂಡ್ ಟ್ರಿಪ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ",offerShort:"₹1/ಕಿ.ಮೀ ರಿಯಾಯಿತಿ",
@@ -1251,7 +1265,7 @@ fields=[
 ],
 summary=fields.map(([k,v])=>`${k}: ${v}`).join("\n");
 return{
-pickup:p,drop:d,summary,
+pickup:p,drop:d,tripType:trip,vehicle:veh,summary,
 payload:{
 _subject:`New Cab Booking: ${p} to ${d} (${trip})`,
 _template:"table",
@@ -1275,6 +1289,16 @@ e.preventDefault();
 const data=validateAndGetBookingDetails();if(!data)return;
 const btn=$("btnBookNow"),origLabel=btn.textContent;
 btn.disabled=true;btn.textContent="SENDING REQUEST...";
+
+if(typeof gtag_report_conversion==="function"){
+gtag_report_conversion(undefined,{
+contact_channel:"booking_form",
+trip_type:data.tripType,
+pickup_city:data.pickup,
+drop_city:data.drop,
+vehicle_type:data.vehicle
+});
+}
 
 const requests=[
 fetch(EMAIL_ENDPOINT,{
@@ -1349,6 +1373,16 @@ setTripType("One-Way Drop");$("pickup").value=b.dataset.from;$("drop").value=b.d
 if(b.dataset.km){$("calcTrip").value="oneway";$("calcKm").value=b.dataset.km;calculateFare()}
 updateRoutePreview();$("book").scrollIntoView({behavior:"smooth",block:"center"});$("date").focus({preventScroll:true});
 }));
+
+document.querySelectorAll('a[href^="tel:"], a[href*="wa.me/"]').forEach(link=>{
+link.addEventListener("click",()=>{
+if(typeof gtag_report_conversion==="function"){
+gtag_report_conversion(undefined,{
+contact_channel:link.href.indexOf("wa.me/")!==-1?"whatsapp_click":"phone_click"
+});
+}
+});
+});
 
 const floatingOfferBtn=$("floatingOfferBtn"),offerModal=$("offerModal"),offerCloseBtn=$("offerCloseBtn"),offerBookBtn=$("offerBookBtn");
 floatingOfferBtn.addEventListener("click",()=>{
