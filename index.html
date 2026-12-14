@@ -162,8 +162,13 @@ header{position:sticky;top:0;z-index:30;background:rgba(7,16,41,.97);backdrop-fi
 .nav{max-width:1200px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--gold);font-weight:900;line-height:1.08;flex-shrink:0}
 .brand-wing-logo{width:62px;height:44px;flex-shrink:0;display:block;filter:drop-shadow(0 3px 10px rgba(251,191,36,.35))}
+.brand-text{display:inline-flex;flex-direction:column;align-items:stretch}
 .brand-title{display:block;font-size:17px;font-weight:900;letter-spacing:.03em;white-space:nowrap;background:linear-gradient(180deg,#fef9c3 0%,#facc15 48%,#d97706 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 1px 1px rgba(0,0,0,.65))}
-.brand small{display:block;color:#f8fafc;font-size:10.5px;letter-spacing:2.4px;margin-top:3px;font-weight:800}
+.brand-subrow{display:flex;align-items:center;gap:6px;margin-top:3px}
+.brand-rule-left,.brand-rule-right{height:1.5px;flex:1;min-width:12px;border-radius:999px;opacity:.9}
+.brand-rule-left{background:linear-gradient(270deg,#facc15 0%,rgba(217,119,6,0) 100%)}
+.brand-rule-right{background:linear-gradient(90deg,#facc15 0%,rgba(217,119,6,0) 100%)}
+.brand small{display:block;color:#ffffff;font-size:10px;letter-spacing:2.4px;font-weight:800;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.7)}
 .navlinks{display:flex;align-items:center;gap:20px;list-style:none}
 .navlinks a{color:#e2e8f0;text-decoration:none;font-weight:700;font-size:14px;transition:var(--transition)}
 .navlinks a:hover{color:var(--gold)}
@@ -384,6 +389,7 @@ footer{padding-right:16px;padding-bottom:146px}
 .nav{padding:10px 14px}
 .brand-wing-logo{width:54px;height:38px}
 .brand-title{font-size:15.5px}
+.brand small{font-size:9px;letter-spacing:2px}
 .nav-call{padding:8px 13px;font-size:13px}
 .nav-call .call-full{display:none}
 .nav-call .call-short{display:inline}
@@ -439,22 +445,25 @@ section{padding:54px 16px}
       <stop offset="100%" stop-color="#b45309"/>
     </linearGradient>
   </defs>
-  <!-- Left 3-tier golden wings -->
   <path d="M36 25L6 17L12 26L36 31Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
   <path d="M36 34L3 28L10 38L36 42Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
   <path d="M36 44L9 41L16 50L36 51Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
-  <!-- Right 3-tier golden wings -->
   <path d="M92 25L122 17L116 26L92 31Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
   <path d="M92 34L125 28L118 38L92 42Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
   <path d="M92 44L119 41L112 50L92 51Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
-  <!-- Wider 3D Center Shield -->
   <path d="M35 12C52 7 76 7 93 12L90 45C87 61 74 71 64 76C54 71 41 61 38 45L35 12Z" fill="url(#shieldRim)" stroke="#fef9c3" stroke-width="1.1"/>
   <path d="M40 16C54 12 74 12 88 16L85.5 44C83 57.5 72 66 64 70.5C56 66 45 57.5 42.5 44L40 16Z" fill="url(#shieldCore)"/>
-  <!-- Beveled Golden 1 -->
   <path d="M53 27L65 21H71V59H63V30.5L53 35.5V27Z" fill="#78350f"/>
   <path d="M52 25.8L64 19.8H69.5V57.8H61.5V29.3L52 34.2V25.8Z" fill="url(#numGold)" stroke="#fef9c3" stroke-width="0.7"/>
 </svg>
-<span><span class="brand-title">TRIP ONE WAY</span><small>CABS</small></span>
+<span class="brand-text">
+  <span class="brand-title">TRIP ONE WAY</span>
+  <span class="brand-subrow">
+    <span class="brand-rule-left" aria-hidden="true"></span>
+    <small>CABS</small>
+    <span class="brand-rule-right" aria-hidden="true"></span>
+  </span>
+</span>
 </a>
 <ul class="navlinks">
 <li><a href="#tariff">Tariff</a></li>
