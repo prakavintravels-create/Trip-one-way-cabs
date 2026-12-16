@@ -267,7 +267,7 @@ section{padding:76px 22px}
 .section-head h2::after{content:"";display:block;width:68px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin:10px auto 0}
 .section-head p{color:var(--muted);font-size:15.5px;line-height:1.6}
 @keyframes offerPulse{0%,100%{opacity:1;box-shadow:0 0 14px rgba(251,191,36,.55),0 3px 10px rgba(220,38,38,.45)}50%{opacity:.72;box-shadow:0 0 4px rgba(251,191,36,.2),0 2px 6px rgba(220,38,38,.25)}}
-@keyframes floatingOfferBlink{0%,100%{opacity:1;transform:translateY(0) scale(1);box-shadow:0 10px 24px rgba(220,38,38,.45),0 0 0 2px rgba(251,191,36,.75)}50%{opacity:.48;transform:translateY(-2px) scale(.985);box-shadow:0 4px 10px rgba(220,38,38,.2),0 0 0 1px rgba(251,191,36,.35)}}
+@keyframes floatingOfferBlink{0%,100%{opacity:1;transform:translateY(0) scale(1);box-shadow:0 10px 24px rgba(220,38,38,.45),0 0 0 2px rgba(251,191,36,.75)}50%{opacity:.55;transform:translateY(-2px) scale(.99);box-shadow:0 4px 10px rgba(220,38,38,.2),0 0 0 1px rgba(251,191,36,.35)}}
 .offer-banner{background:linear-gradient(135deg,#0c1e4a 0%,var(--navy) 60%,#050b1c 100%);color:var(--white);border:2px solid var(--gold);border-radius:16px;padding:18px 24px;margin-bottom:28px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 12px 28px rgba(7,16,41,.18)}
 .offer-banner-left{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
 .offer-banner-pill{background:var(--red);color:var(--white);border:1px solid #fca5a5;font-size:12px;font-weight:900;letter-spacing:.8px;padding:6px 14px;border-radius:999px;text-transform:uppercase;animation:offerPulse 1.2s infinite ease-in-out}
@@ -399,12 +399,12 @@ footer{padding-right:22px;padding-bottom:190px}
 @media(max-width:768px){
 .office-card{grid-template-columns:1fr;padding:24px}
 .map-container{height:220px}
-footer{padding-right:16px;padding-bottom:158px}
-.floating-offer{left:10px;bottom:78px;padding:7px 11px;font-size:11px;gap:6px}
+footer{padding-right:16px;padding-bottom:168px}
+.floating-offer{left:10px;bottom:82px;padding:7px 11px;font-size:11px;gap:6px}
 .floating-offer-icon{width:19px;height:19px;font-size:10.5px}
 .floatbar{right:8px;left:8px;bottom:8px;z-index:40;flex-direction:row;background:rgba(4,9,24,.96);backdrop-filter:blur(8px);padding:8px;border:1px solid rgba(251,191,36,.42);border-radius:16px;gap:6px;min-width:0}
 .floatbar a{flex:1;padding:9px 5px;font-size:11px;line-height:1.2;box-shadow:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tawk-mobile-lift{bottom:78px!important}
+.tawk-mobile-lift{bottom:124px!important}
 }
 @media(max-width:640px){
 .nav{padding:10px 12px;gap:8px}
@@ -459,32 +459,37 @@ section{padding:54px 16px}
 <!-- Event snippet for Click to call conversion page -->
 <script>
 function gtag_report_conversion(url, extraParams) {
-  var fired = false;
-  var callback = function () {
-    if (fired) return;
-    fired = true;
-    if (typeof(url) != 'undefined' && url) {
-      window.location = url;
+  var isTel = typeof url === 'string' && url.indexOf('tel:') === 0;
+  var navigated = false;
+  var go = function () {
+    if (!navigated && typeof url === 'string' && url && !isTel) {
+      navigated = true;
+      window.location.href = url;
     }
   };
   var clickToCallParams = {
     'send_to': 'AW-18628317721/gbuLCPzp180dEJmk1rJF',
     'value': 1.0,
-    'currency': 'INR',
-    'event_callback': callback
+    'currency': 'INR'
   };
+  if (!isTel && url) {
+    clickToCallParams.event_callback = go;
+  }
   var contactParams = Object.assign({
-    'event_callback': callback,
-    'event_timeout': 2000
+    'event_timeout': 1500
   }, extraParams || {});
+  if (!isTel && url) {
+    contactParams.event_callback = go;
+  }
   if (typeof gtag === 'function') {
     gtag('event', 'conversion', clickToCallParams);
     gtag('event', 'conversion_event_contact', contactParams);
-    setTimeout(callback, 2000);
-  } else {
-    callback();
+    if (!isTel && url) {
+      setTimeout(go, 800);
+      return false;
+    }
   }
-  return false;
+  return true;
 }
 </script>
 </head>
@@ -601,7 +606,7 @@ function gtag_report_conversion(url, extraParams) {
 <div class="field"><label for="drop" data-i18n="lblDrop">Drop city *</label><select id="drop" name="drop" required></select></div>
 </div>
 <div id="routePreview" class="route-preview hidden" aria-live="polite"><span id="routePreviewText"></span></div>
-<div class="field"><label for="landmark" data-i18n="lblLandmark">Pickup area / landmark (optional)</label><input id="landmark" name="landmark" type="text" placeholder="e.g., Trichy Airport, Anna Nagar, Bus Stand"></div>
+<div class="field"><label for="landmark" data-i18n="lblLandmark">Pickup area / landmark (optional)</label><input id="landmark" name="landmark" type="text" data-i18n-placeholder="phLandmark" placeholder="e.g., Trichy Airport, Anna Nagar, Bus Stand"></div>
 <div class="form-row">
 <div class="field"><label for="date" data-i18n="lblDate">Pickup date *</label><input id="date" name="date" type="date" required></div>
 <div class="field"><label for="time" data-i18n="lblTime">Pickup time *</label><input id="time" name="time" type="time" required></div>
@@ -609,9 +614,9 @@ function gtag_report_conversion(url, extraParams) {
 <div class="field hidden" id="returnDateWrap"><label for="returnDate" data-i18n="lblReturnDate">Return date *</label><input id="returnDate" name="returnDate" type="date"></div>
 <div class="form-row">
 <div class="field"><label for="cabType" data-i18n="lblVehicle">Select vehicle *</label><select id="cabType" name="cabType" required><option value="Sedan (Dzire / Etios)">Sedan (Dzire / Etios)</option><option value="SUV (Innova / Ertiga)">SUV (Innova / Ertiga)</option></select></div>
-<div class="field"><label for="customerName" data-i18n="lblName">Your name (optional)</label><input id="customerName" name="customerName" type="text" autocomplete="name" placeholder="Enter your name"></div>
+<div class="field"><label for="customerName" data-i18n="lblName">Your name (optional)</label><input id="customerName" name="customerName" type="text" autocomplete="name" data-i18n-placeholder="phName" placeholder="Enter your name"></div>
 </div>
-<div class="field"><label for="phone" data-i18n="lblPhone">Mobile number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="e.g., 9876543210" pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" required title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9."></div>
+<div class="field"><label for="phone" data-i18n="lblPhone">Mobile number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" data-i18n-placeholder="phPhone" placeholder="e.g., 9876543210" pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" required title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9."></div>
 <button class="btn btn-book-now" type="submit" id="btnBookNow" data-i18n="btnBookNow">BOOK NOW →</button>
 <p class="note" data-i18n="bookNote">No advance payment required. Our 24/7 customer service team will call/WhatsApp you shortly to confirm your cab.</p>
 </form>
@@ -622,9 +627,9 @@ function gtag_report_conversion(url, extraParams) {
 <p id="confirmStatus">Your request has been dispatched to our 24/7 desk. Need instant confirmation? Tap any channel below:</p>
 <div class="confirm-summary" id="confirmSummary"></div>
 <div class="quick-channels">
-<a id="linkQuickWa" class="btn btn-green" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-<a id="linkQuickSms" class="btn btn-blue" href="#">Send SMS</a>
-<a class="btn btn-gold" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'confirm_call'});">Call 9585951177</a>
+<a id="linkQuickWa" class="btn btn-green" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btnWa">WhatsApp</a>
+<a id="linkQuickSms" class="btn btn-blue" href="#" data-i18n="btnSms">Send SMS</a>
+<a class="btn btn-gold" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'confirm_call'});" data-i18n="navCall">Call 9585951177</a>
 </div>
 <button type="button" id="btnNewBooking" class="btn btn-reset" data-i18n="btnBookAnother">Book Another Trip</button>
 </div>
@@ -648,7 +653,7 @@ function gtag_report_conversion(url, extraParams) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
   </span>
   <div>
-    <strong>50+ Cities</strong>
+    <strong data-i18n="tc2Head">50+ Cities</strong>
     <span data-i18n="tc2Title">Tamilnadu, Pondicherry etc</span>
     <small data-i18n="tc2Sub">Trichy, Chennai, Madurai, Bengaluru &amp; more</small>
   </div>
@@ -690,26 +695,26 @@ function gtag_report_conversion(url, extraParams) {
 <div class="tariffs">
 <article class="tariff featured">
 <span class="tag" data-i18n="tagOneWay">ONE-WAY DROP</span><h3>SEDAN One way</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p>
-<div class="price"><span class="orig-price">₹16</span>₹15 <small>/ km</small><span class="offer-badge">OFFER</span></div>
-<ul><li><span data-i18n="tMinBill">Minimum billing</span><strong>130 km</strong></li><li><span data-i18n="tDriverAllow">Driver allowance</span><strong>₹400</strong></li><li><span data-i18n="tSeating">Seating</span><strong>4 + driver</strong></li><li><span data-i18n="tLuggage">Luggage</span><strong>2 large bags</strong></li></ul>
+<div class="price"><span class="orig-price">₹16</span>₹15 <small data-i18n="perKm">/ km</small><span class="offer-badge" data-i18n="offerBadge">OFFER</span></div>
+<ul><li><span data-i18n="tMinBill">Minimum billing</span><strong>130 km</strong></li><li><span data-i18n="tDriverAllow">Driver allowance</span><strong>₹400</strong></li><li><span data-i18n="tSeating">Seating</span><strong data-i18n="seat4">4 + driver</strong></li><li><span data-i18n="tLuggage">Luggage</span><strong data-i18n="lug2">2 large bags</strong></li></ul>
 <button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="Sedan (Dzire / Etios)" data-i18n="selSedan">Select Sedan</button>
 </article>
 <article class="tariff">
 <span class="tag" data-i18n="tagOneWay">ONE-WAY DROP</span><h3>SUV One way</h3><p class="models">Toyota Innova, Maruti Ertiga, Marazzo, Xylo</p>
-<div class="price"><span class="orig-price">₹21</span>₹20 <small>/ km</small><span class="offer-badge">OFFER</span></div>
-<ul><li><span data-i18n="tMinBill">Minimum billing</span><strong>130 km</strong></li><li><span data-i18n="tDriverAllow">Driver allowance</span><strong>₹400</strong></li><li><span data-i18n="tSeating">Seating</span><strong>6 / 7 + driver</strong></li><li><span data-i18n="tLuggage">Luggage</span><strong>4 large bags</strong></li></ul>
+<div class="price"><span class="orig-price">₹21</span>₹20 <small data-i18n="perKm">/ km</small><span class="offer-badge" data-i18n="offerBadge">OFFER</span></div>
+<ul><li><span data-i18n="tMinBill">Minimum billing</span><strong>130 km</strong></li><li><span data-i18n="tDriverAllow">Driver allowance</span><strong>₹400</strong></li><li><span data-i18n="tSeating">Seating</span><strong data-i18n="seat6">6 / 7 + driver</strong></li><li><span data-i18n="tLuggage">Luggage</span><strong data-i18n="lug4">4 large bags</strong></li></ul>
 <button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="SUV (Innova / Ertiga)" data-i18n="selSuv">Select SUV</button>
 </article>
 <article class="tariff">
 <span class="tag round" data-i18n="tagRound">ROUND TRIP</span><h3>SEDAN Round trip</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p>
-<div class="price"><span class="orig-price">₹15</span>₹14 <small>/ km</small><span class="offer-badge">OFFER</span></div>
-<ul><li><span data-i18n="tMinBill">Minimum billing</span><strong>250 km / day</strong></li><li><span data-i18n="tDriverAllow">Driver allowance</span><strong>₹500 / day</strong></li><li><span data-i18n="tSeating">Seating</span><strong>4 + driver</strong></li><li><span data-i18n="tLuggage">Luggage</span><strong>2 large bags</strong></li></ul>
+<div class="price"><span class="orig-price">₹15</span>₹14 <small data-i18n="perKm">/ km</small><span class="offer-badge" data-i18n="offerBadge">OFFER</span></div>
+<ul><li><span data-i18n="tMinBill">Minimum billing</span><strong data-i18n="min250Day">250 km / day</strong></li><li><span data-i18n="tDriverAllow">Driver allowance</span><strong data-i18n="allow500Day">₹500 / day</strong></li><li><span data-i18n="tSeating">Seating</span><strong data-i18n="seat4">4 + driver</strong></li><li><span data-i18n="tLuggage">Luggage</span><strong data-i18n="lug2">2 large bags</strong></li></ul>
 <button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="Sedan (Dzire / Etios)" data-i18n="sel2Sedan">Select 2-Way Sedan</button>
 </article>
 <article class="tariff">
 <span class="tag round" data-i18n="tagRound">ROUND TRIP</span><h3>SUV Round trip</h3><p class="models">Toyota Innova, Maruti Ertiga, Marazzo, Xylo</p>
-<div class="price"><span class="orig-price">₹20</span>₹19 <small>/ km</small><span class="offer-badge">OFFER</span></div>
-<ul><li><span data-i18n="tMinBill">Minimum billing</span><strong>250 km / day</strong></li><li><span data-i18n="tDriverAllow">Driver allowance</span><strong>₹500 / day</strong></li><li><span data-i18n="tSeating">Seating</span><strong>6 / 7 + driver</strong></li><li><span data-i18n="tLuggage">Luggage</span><strong>4 large bags</strong></li></ul>
+<div class="price"><span class="orig-price">₹20</span>₹19 <small data-i18n="perKm">/ km</small><span class="offer-badge" data-i18n="offerBadge">OFFER</span></div>
+<ul><li><span data-i18n="tMinBill">Minimum billing</span><strong data-i18n="min250Day">250 km / day</strong></li><li><span data-i18n="tDriverAllow">Driver allowance</span><strong data-i18n="allow500Day">₹500 / day</strong></li><li><span data-i18n="tSeating">Seating</span><strong data-i18n="seat6">6 / 7 + driver</strong></li><li><span data-i18n="tLuggage">Luggage</span><strong data-i18n="lug4">4 large bags</strong></li></ul>
 <button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="SUV (Innova / Ertiga)" data-i18n="sel2Suv">Select 2-Way SUV</button>
 </article>
 </div>
@@ -720,8 +725,8 @@ function gtag_report_conversion(url, extraParams) {
 <div class="section-head"><h2 data-i18n="calcTitle">Instant Fare Estimator</h2><p data-i18n="calcSub">Estimate your base fare. Toll, permit, parking is extra at actual cost.</p></div>
 <div class="calc-box">
 <div>
-<div class="field"><label for="calcTrip" data-i18n="cTripType">Trip type</label><select id="calcTrip"><option value="oneway">One-way (minimum 130 km)</option><option value="twoway">Round trip (minimum 250 km per day)</option></select></div>
-<div class="field"><label for="calcVehicle" data-i18n="cVehType">Vehicle type</label><select id="calcVehicle"><option value="sedan">Sedan</option><option value="suv">SUV</option></select></div>
+<div class="field"><label for="calcTrip" data-i18n="cTripType">Trip type</label><select id="calcTrip"><option value="oneway" data-i18n="cOptOneWay">One-way (minimum 130 km)</option><option value="twoway" data-i18n="cOptTwoWay">Round trip (minimum 250 km per day)</option></select></div>
+<div class="field"><label for="calcVehicle" data-i18n="cVehType">Vehicle type</label><select id="calcVehicle"><option value="sedan" data-i18n="cVehSedan">Sedan</option><option value="suv" data-i18n="cVehSuv">SUV</option></select></div>
 <div class="field"><label for="calcKm" data-i18n="cDist">Estimated total billable distance (km)</label><input id="calcKm" type="number" min="1" max="10000" step="1" value="150" inputmode="numeric"></div>
 <div class="field hidden" id="calcDaysWrap"><label for="calcDays" data-i18n="cDays">Number of calendar days</label><input id="calcDays" type="number" min="1" max="60" step="1" value="1" inputmode="numeric"></div>
 <p class="note" style="color:#cbd5e1" data-i18n="cNote">For round trips, minimum billing is 250 km per calendar day. Toll, permit, parking is extra at actuals.</p>
@@ -740,12 +745,12 @@ function gtag_report_conversion(url, extraParams) {
 <div class="container">
 <div class="section-head"><h2 data-i18n="routesTitle">Popular One-Way Routes</h2><p data-i18n="routesSub">Select a route to fill in the pickup and drop locations in the booking form. Toll, permit, parking is extra.</p></div>
 <div class="routes">
-<article class="route"><div><h3>Chennai → Madurai</h3><p>Approx. 460 km<span class="fare-line">Sedan ₹7,300 · SUV ₹9,600</span></p></div><button type="button" data-from="Chennai" data-to="Madurai" data-km="460" data-i18n="routeBookBtn">Book</button></article>
-<article class="route"><div><h3>Chennai → Coimbatore</h3><p>Approx. 505 km<span class="fare-line">Sedan ₹7,975 · SUV ₹10,500</span></p></div><button type="button" data-from="Chennai" data-to="Coimbatore" data-km="505" data-i18n="routeBookBtn">Book</button></article>
-<article class="route"><div><h3>Madurai → Rameswaram</h3><p>Approx. 175 km<span class="fare-line">Sedan ₹3,025 · SUV ₹3,900</span></p></div><button type="button" data-from="Madurai" data-to="Rameswaram" data-km="175" data-i18n="routeBookBtn">Book</button></article>
-<article class="route"><div><h3>Madurai → Kodaikanal</h3><p>Approx. 115 km<span class="fare-line">Sedan ₹2,350* · SUV ₹3,000*</span></p></div><button type="button" data-from="Madurai" data-to="Kodaikanal" data-km="115" data-i18n="routeBookBtn">Book</button></article>
-<article class="route"><div><h3>Dindigul → Chennai</h3><p>Approx. 420 km<span class="fare-line">Sedan ₹6,700 · SUV ₹8,800</span></p></div><button type="button" data-from="Dindigul" data-to="Chennai" data-km="420" data-i18n="routeBookBtn">Book</button></article>
-<article class="route"><div><h3>Trichy → Bengaluru</h3><p>Approx. 340 km<span class="fare-line">Sedan ₹5,500 · SUV ₹7,200</span></p></div><button type="button" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru" data-km="340" data-i18n="routeBookBtn">Book</button></article>
+<article class="route"><div><h3>Chennai → Madurai</h3><p><span data-i18n="approx460">Approx. 460 km</span><span class="fare-line" data-i18n="fareRoute1">Sedan ₹7,300 · SUV ₹9,600</span></p></div><button type="button" data-from="Chennai" data-to="Madurai" data-km="460" data-i18n="routeBookBtn">Book</button></article>
+<article class="route"><div><h3>Chennai → Coimbatore</h3><p><span data-i18n="approx505">Approx. 505 km</span><span class="fare-line" data-i18n="fareRoute2">Sedan ₹7,975 · SUV ₹10,500</span></p></div><button type="button" data-from="Chennai" data-to="Coimbatore" data-km="505" data-i18n="routeBookBtn">Book</button></article>
+<article class="route"><div><h3>Madurai → Rameswaram</h3><p><span data-i18n="approx175">Approx. 175 km</span><span class="fare-line" data-i18n="fareRoute3">Sedan ₹3,025 · SUV ₹3,900</span></p></div><button type="button" data-from="Madurai" data-to="Rameswaram" data-km="175" data-i18n="routeBookBtn">Book</button></article>
+<article class="route"><div><h3>Madurai → Kodaikanal</h3><p><span data-i18n="approx115">Approx. 115 km</span><span class="fare-line" data-i18n="fareRoute4">Sedan ₹2,350* · SUV ₹3,000*</span></p></div><button type="button" data-from="Madurai" data-to="Kodaikanal" data-km="115" data-i18n="routeBookBtn">Book</button></article>
+<article class="route"><div><h3>Dindigul → Chennai</h3><p><span data-i18n="approx420">Approx. 420 km</span><span class="fare-line" data-i18n="fareRoute5">Sedan ₹6,700 · SUV ₹8,800</span></p></div><button type="button" data-from="Dindigul" data-to="Chennai" data-km="420" data-i18n="routeBookBtn">Book</button></article>
+<article class="route"><div><h3>Trichy → Bengaluru</h3><p><span data-i18n="approx340">Approx. 340 km</span><span class="fare-line" data-i18n="fareRoute6">Sedan ₹5,500 · SUV ₹7,200</span></p></div><button type="button" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru" data-km="340" data-i18n="routeBookBtn">Book</button></article>
 </div>
 <p class="note" style="text-align:center;margin-top:18px" data-i18n="routesNote">*Route fares are indicative base estimates using the 130 km one-way minimum. Toll, permit, parking is extra. Actual route distance and final quote may vary.</p>
 </div>
@@ -755,16 +760,16 @@ function gtag_report_conversion(url, extraParams) {
 <div class="section-head"><h2 data-i18n="reviewsTitle">What Our Passengers Say</h2><p data-i18n="reviewsSub">Slide through 10 verified-style passenger experiences across Tamil Nadu &amp; nearby routes. Toll, permit, parking is extra.</p></div>
 <div class="reviews-wrap">
 <div class="reviews-track" id="reviewsTrack" role="region" aria-label="Passenger reviews slider" tabindex="0">
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Chennai → Madurai</span></div><p>"Booked an early morning Sedan from Chennai Airport to Madurai. The driver arrived 15 minutes early, the car was clean, and the billing matched the exact estimate."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">KS</span><div class="reviewer"><strong>Karthik Subramanian</strong>One-Way Drop · Sedan</div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Trichy → Bengaluru</span></div><p>"Very responsive WhatsApp support even at midnight. We booked an Innova for a family trip from Trichy to Bengaluru and had a smooth, safe highway journey."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">PD</span><div class="reviewer"><strong>Priya Darshini</strong>One-Way Drop · SUV</div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Coimbatore → Salem</span></div><p>"Transparent pricing without unnecessary return charges. Used their service twice between Coimbatore and Salem—polite drivers and punctual doorstep pickup."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">SN</span><div class="reviewer"><strong>Senthil Nathan</strong>One-Way Drop · Sedan</div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Trichy → Chennai</span></div><p>"Needed an urgent drop from Kailash Nagar, Trichy to Chennai. Got a quick call confirmation and an Etios right on time with AC working smoothly."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">AR</span><div class="reviewer"><strong>Aravind Raj</strong>One-Way Drop · Sedan</div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Madurai → Rameswaram</span></div><p>"Booked an Ertiga for our parents' temple visit to Rameswaram. Calm driving, helpful assistance with luggage, and clear explanation of toll charges."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">MV</span><div class="reviewer"><strong>Meenakshi Sundaram</strong>One-Way Drop · SUV</div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Chennai → Coimbatore</span></div><p>"Used the fare estimator before booking and the final calculation was super clear. No hidden surprises—great option for long one-way highway drops."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">DK</span><div class="reviewer"><strong>Deepak Krishnan</strong>One-Way Drop · Sedan</div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Dindigul → Chennai</span></div><p>"Driver picked us up from Dindigul at 4:30 AM without any delay. Comfortable ride all the way to Chennai and easy booking via WhatsApp."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">RK</span><div class="reviewer"><strong>Ramesh Kannan</strong>One-Way Drop · Sedan</div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Madurai → Kodaikanal</span></div><p>"Took an SUV for a weekend trip from Madurai up to Kodaikanal. Steady ghat driving, clean interior, and 24/7 phone support whenever we needed updates."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">NP</span><div class="reviewer"><strong>Nithya Priya</strong>Outstation Trip · SUV</div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Thanjavur → Puducherry</span></div><p>"Booked a Dzire one-way from Thanjavur to Puducherry. Quick dispatch, fair per-km rate, and friendly driver who knew all the best bypass routes."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">VM</span><div class="reviewer"><strong>Vijay Murali</strong>One-Way Drop · Sedan</div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Coimbatore → Ooty</span></div><p>"Booked a round-trip cab from Coimbatore to Ooty for two days. Daily km and bata terms were clear from the start, making the whole trip stress-free."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">GS</span><div class="reviewer"><strong>Gayathri Sundar</strong>Round Trip · Sedan</div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Chennai → Madurai</span></div><p data-i18n="rev1Text">"Booked an early morning Sedan from Chennai Airport to Madurai. The driver arrived 15 minutes early, the car was clean, and the billing matched the exact estimate."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">KS</span><div class="reviewer"><strong data-i18n="rev1Name">Karthik Subramanian</strong><span data-i18n="rev1Meta">One-Way Drop · Sedan</span></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Trichy → Bengaluru</span></div><p data-i18n="rev2Text">"Very responsive WhatsApp support even at midnight. We booked an Innova for a family trip from Trichy to Bengaluru and had a smooth, safe highway journey."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">PD</span><div class="reviewer"><strong data-i18n="rev2Name">Priya Darshini</strong><span data-i18n="rev2Meta">One-Way Drop · SUV</span></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Coimbatore → Salem</span></div><p data-i18n="rev3Text">"Transparent pricing without unnecessary return charges. Used their service twice between Coimbatore and Salem—polite drivers and punctual doorstep pickup."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">SN</span><div class="reviewer"><strong data-i18n="rev3Name">Senthil Nathan</strong><span data-i18n="rev3Meta">One-Way Drop · Sedan</span></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Trichy → Chennai</span></div><p data-i18n="rev4Text">"Needed an urgent drop from Kailash Nagar, Trichy to Chennai. Got a quick call confirmation and an Etios right on time with AC working smoothly."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">AR</span><div class="reviewer"><strong data-i18n="rev4Name">Aravind Raj</strong><span data-i18n="rev4Meta">One-Way Drop · Sedan</span></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Madurai → Rameswaram</span></div><p data-i18n="rev5Text">"Booked an Ertiga for our parents' temple visit to Rameswaram. Calm driving, helpful assistance with luggage, and clear explanation of toll charges."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">MV</span><div class="reviewer"><strong data-i18n="rev5Name">Meenakshi Sundaram</strong><span data-i18n="rev5Meta">One-Way Drop · SUV</span></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Chennai → Coimbatore</span></div><p data-i18n="rev6Text">"Used the fare estimator before booking and the final calculation was super clear. No hidden surprises—great option for long one-way highway drops."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">DK</span><div class="reviewer"><strong data-i18n="rev6Name">Deepak Krishnan</strong><span data-i18n="rev6Meta">One-Way Drop · Sedan</span></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Dindigul → Chennai</span></div><p data-i18n="rev7Text">"Driver picked us up from Dindigul at 4:30 AM without any delay. Comfortable ride all the way to Chennai and easy booking via WhatsApp."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">RK</span><div class="reviewer"><strong data-i18n="rev7Name">Ramesh Kannan</strong><span data-i18n="rev7Meta">One-Way Drop · Sedan</span></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Madurai → Kodaikanal</span></div><p data-i18n="rev8Text">"Took an SUV for a weekend trip from Madurai up to Kodaikanal. Steady ghat driving, clean interior, and 24/7 phone support whenever we needed updates."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">NP</span><div class="reviewer"><strong data-i18n="rev8Name">Nithya Priya</strong><span data-i18n="rev8Meta">Outstation Trip · SUV</span></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Thanjavur → Puducherry</span></div><p data-i18n="rev9Text">"Booked a Dzire one-way from Thanjavur to Puducherry. Quick dispatch, fair per-km rate, and friendly driver who knew all the best bypass routes."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">VM</span><div class="reviewer"><strong data-i18n="rev9Name">Vijay Murali</strong><span data-i18n="rev9Meta">One-Way Drop · Sedan</span></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Coimbatore → Ooty</span></div><p data-i18n="rev10Text">"Booked a round-trip cab from Coimbatore to Ooty for two days. Daily km and bata terms were clear from the start, making the whole trip stress-free."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">GS</span><div class="reviewer"><strong data-i18n="rev10Name">Gayathri Sundar</strong><span data-i18n="rev10Meta">Round Trip · Sedan</span></div></div></article>
 </div>
 <div class="slider-controls">
 <button type="button" class="slider-btn" id="btnReviewPrev" aria-label="Previous passenger reviews">‹</button>
@@ -845,7 +850,7 @@ referrerpolicy="no-referrer-when-downgrade">
 <a href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer">📍 No.5, Annai Complex, Thanjavur Main Road, opp SBI Bank, Kailash Nagar, Trichy-620019</a>
 </div>
 </div>
-<div class="copyright">© 2026 TRIP ONE WAY CABS. All Rights Reserved.</div>
+<div class="copyright" data-i18n="copyright">© 2026 TRIP ONE WAY CABS. All Rights Reserved.</div>
 </footer>
 
 <button type="button" class="floating-offer" id="floatingOfferBtn" aria-label="Special Offer: Flat ₹1/km Off Active. Applicable on all one-way drops & round trips">
@@ -862,7 +867,7 @@ referrerpolicy="no-referrer-when-downgrade">
 <h3 id="offerModalTitle" data-i18n="offerTitle">Flat ₹1/km Off Active</h3>
 <p data-i18n="offerSub">Applicable on all one-way drops &amp; round trips.</p>
 <div class="offer-modal-actions">
-<a class="btn btn-green" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'offer_modal_call'});">☎ Call 9585951177</a>
+<a class="btn btn-green" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'offer_modal_call'});">☎ 9585951177</a>
 <button type="button" class="btn btn-gold" id="offerBookBtn" data-i18n="btnBookNow">Book Now →</button>
 <button type="button" class="offer-modal-close" id="offerCloseBtn" data-i18n="btnClose">Close</button>
 </div>
@@ -870,15 +875,16 @@ referrerpolicy="no-referrer-when-downgrade">
 </div>
 
 <div class="floatbar">
-<a class="float-wa" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20need%20a%20taxi%20quote." target="_blank" rel="noopener noreferrer" onclick="return gtag_report_conversion(undefined,{contact_channel:'float_whatsapp'});">WhatsApp</a>
-<a class="float-mail" href="mailto:triponewaycabs@gmail.com?subject=Cab%20Booking%20Enquiry%20-%20TRIP%20ONE%20WAY%20CABS" target="_top">Email</a>
-<a class="float-call" href="tel:+919585951177" target="_top" onclick="return gtag_report_conversion(this.href,{contact_channel:'float_call'});">Call 9585951177</a>
+<a class="float-wa" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20need%20a%20taxi%20quote." target="_blank" rel="noopener noreferrer" onclick="return gtag_report_conversion(undefined,{contact_channel:'float_whatsapp'});" data-i18n="btnWa">WhatsApp</a>
+<a class="float-mail" href="mailto:triponewaycabs@gmail.com?subject=Cab%20Booking%20Enquiry%20-%20TRIP%20ONE%20WAY%20CABS" target="_top" data-i18n="btnEmail">Email</a>
+<a class="float-call" href="tel:+919585951177" target="_top" onclick="return gtag_report_conversion(this.href,{contact_channel:'float_call'});" data-i18n="navCall">Call 9585951177</a>
 </div>
 <script>
 (()=>{
 "use strict";
 const EMAIL_ENDPOINT="https://formsubmit.co/ajax/triponewaycabs@gmail.com";
-const WEBHOOK_URL=""; const $=id=>document.getElementById(id);
+const WEBHOOK_URL="";
+const $=id=>document.getElementById(id);
 
 const i18n={
 en:{
@@ -893,41 +899,64 @@ hl1:"24/7 Customer Support",hl2:"Doorstep & Airport Pickups",hl3:"Safe & Secure 
 bookTitle:"Book Your Cab",bookSub:"Enter your trip details and tap Book Now to send your request to our 24/7 dispatch desk.",
 tripOneWay:"One-Way Drop",tripRound:"Round Trip",
 lblPickup:"Pickup city *",lblDrop:"Drop city *",lblLandmark:"Pickup area / landmark (optional)",
+phLandmark:"e.g., Trichy Airport, Anna Nagar, Bus Stand",
 lblDate:"Pickup date *",lblTime:"Pickup time *",lblReturnDate:"Return date *",
-lblVehicle:"Select vehicle *",lblName:"Your name (optional)",lblPhone:"Mobile number *",
+lblVehicle:"Select vehicle *",lblName:"Your name (optional)",phName:"Enter your name",
+lblPhone:"Mobile number *",phPhone:"e.g., 9876543210",
 btnBookNow:"BOOK NOW →",bookNote:"No advance payment required. Our 24/7 customer service team will call/WhatsApp you shortly to confirm your cab.",
-confirmTitle:"Booking Request Sent!",btnBookAnother:"Book Another Trip",
+confirmTitle:"Booking Request Sent!",btnWa:"WhatsApp",btnSms:"Send SMS",btnEmail:"Email",btnBookAnother:"Book Another Trip",
+confirmEmailed:"Your request has been emailed to our 24/7 dispatch desk! For immediate WhatsApp/SMS alert, tap below:",
+confirmReady:"Your booking summary is ready below. Tap WhatsApp, SMS, or Call to connect with our 24/7 dispatch desk:",
 tc1Title:"Instant cab support",tc1Sub:"Call or WhatsApp 9585951177 anytime",
-tc2Title:"Tamilnadu, Pondicherry etc",tc2Sub:"Trichy, Chennai, Madurai, Bengaluru & more",
+tc2Head:"50+ Cities",tc2Title:"Tamilnadu, Pondicherry etc",tc2Sub:"Trichy, Chennai, Madurai, Bengaluru & more",
 tc3Head:"Verified",tc3Title:"Experience drivers",tc3Sub:"Trained highway & hill-route specialists",
 tc4Head:"Zero",tc4Title:"Return charges",tc4Sub:"Pay only for one-way drop distance",
 tariffTitle:"Outstation Taxi Tariff",tariffSub:"Affordable Sedan & SUV fares for 24/7 outstation travel. Toll, permit, parking is extra.",
-offerPill:"SPECIAL OFFER",offerTitle:"Flat ₹1/km Off Active",offerSub:"Applicable on all one-way drops & round trips",offerShort:"Flat ₹1/km Off",
+offerPill:"SPECIAL OFFER",offerTitle:"Flat ₹1/km Off Active",offerSub:"Applicable on all one-way drops & round trips",offerShort:"Flat ₹1/km Off",offerBadge:"OFFER",perKm:"/ km",
 tagOneWay:"ONE-WAY DROP",tagRound:"ROUND TRIP",
 tMinBill:"Minimum billing",tDriverAllow:"Driver allowance",tSeating:"Seating",tLuggage:"Luggage",
+min250Day:"250 km / day",allow500Day:"₹500 / day",seat4:"4 + driver",seat6:"6 / 7 + driver",lug2:"2 large bags",lug4:"4 large bags",
 selSedan:"Select Sedan",selSuv:"Select SUV",sel2Sedan:"Select 2-Way Sedan",sel2Suv:"Select 2-Way SUV",
 calcTitle:"Instant Fare Estimator",calcSub:"Estimate your base fare. Toll, permit, parking is extra at actual cost.",
-cTripType:"Trip type",cVehType:"Vehicle type",cDist:"Estimated total billable distance (km)",cDays:"Number of calendar days",
+cTripType:"Trip type",cOptOneWay:"One-way (minimum 130 km)",cOptTwoWay:"Round trip (minimum 250 km per day)",
+cVehType:"Vehicle type",cVehSedan:"Sedan",cVehSuv:"SUV",
+cDist:"Estimated total billable distance (km)",cDays:"Number of calendar days",
 cNote:"For round trips, minimum billing is 250 km per calendar day. Toll, permit, parking is extra at actuals.",
 cEstBase:"Estimated base fare",cProceed:"Proceed to Book",
+minAppliedFmt:"{min} km minimum applied",
+bdRoundFmt:"{billed} km billed ({min} km minimum · {days} × 250 km/day) × ₹{rate}/km + ₹{allow} driver allowance",
+bdOneWayFmt:"{billed} km billed ({note}) × ₹{rate}/km + ₹{allow} driver allowance",
+bdAboveMin:"above 130 km min.",bd130Min:"130 km minimum",
+prevOneWayFmt:"Est. {km} km · Base fare ~₹{est} + toll/permit",
+prevRoundFmt:"Est. ~{rKm} km round trip · Base fare from ₹{est}",
 routesTitle:"Popular One-Way Routes",routesSub:"Select a route to fill in the pickup and drop locations in the booking form. Toll, permit, parking is extra.",
-routeBookBtn:"Book",routesNote:"*Route fares are indicative base estimates using the 130 km one-way minimum. Toll, permit, parking is extra. Actual route distance and final quote may vary.",
+routeBookBtn:"Book",
+approx460:"Approx. 460 km",approx505:"Approx. 505 km",approx175:"Approx. 175 km",approx115:"Approx. 115 km",approx420:"Approx. 420 km",approx340:"Approx. 340 km",
+fareRoute1:"Sedan ₹7,300 · SUV ₹9,600",fareRoute2:"Sedan ₹7,975 · SUV ₹10,500",fareRoute3:"Sedan ₹3,025 · SUV ₹3,900",
+fareRoute4:"Sedan ₹2,350* · SUV ₹3,000*",fareRoute5:"Sedan ₹6,700 · SUV ₹8,800",fareRoute6:"Sedan ₹5,500 · SUV ₹7,200",
+routesNote:"*Route fares are indicative base estimates using the 130 km one-way minimum. Toll, permit, parking is extra. Actual route distance and final quote may vary.",
 reviewsTitle:"What Our Passengers Say",reviewsSub:"Slide through 10 verified-style passenger experiences across Tamil Nadu & nearby routes. Toll, permit, parking is extra.",
+rev1Text:"\"Booked an early morning Sedan from Chennai Airport to Madurai. The driver arrived 15 minutes early, the car was clean, and the billing matched the exact estimate.\"",rev1Name:"Karthik Subramanian",rev1Meta:"One-Way Drop · Sedan",
+rev2Text:"\"Very responsive WhatsApp support even at midnight. We booked an Innova for a family trip from Trichy to Bengaluru and had a smooth, safe highway journey.\"",rev2Name:"Priya Darshini",rev2Meta:"One-Way Drop · SUV",
+rev3Text:"\"Transparent pricing without unnecessary return charges. Used their service twice between Coimbatore and Salem—polite drivers and punctual doorstep pickup.\"",rev3Name:"Senthil Nathan",rev3Meta:"One-Way Drop · Sedan",
+rev4Text:"\"Needed an urgent drop from Kailash Nagar, Trichy to Chennai. Got a quick call confirmation and an Etios right on time with AC working smoothly.\"",rev4Name:"Aravind Raj",rev4Meta:"One-Way Drop · Sedan",
+rev5Text:"\"Booked an Ertiga for our parents' temple visit to Rameswaram. Calm driving, helpful assistance with luggage, and clear explanation of toll charges.\"",rev5Name:"Meenakshi Sundaram",rev5Meta:"One-Way Drop · SUV",
+rev6Text:"\"Used the fare estimator before booking and the final calculation was super clear. No hidden surprises—great option for long one-way highway drops.\"",rev6Name:"Deepak Krishnan",rev6Meta:"One-Way Drop · Sedan",
+rev7Text:"\"Driver picked us up from Dindigul at 4:30 AM without any delay. Comfortable ride all the way to Chennai and easy booking via WhatsApp.\"",rev7Name:"Ramesh Kannan",rev7Meta:"One-Way Drop · Sedan",
+rev8Text:"\"Took an SUV for a weekend trip from Madurai up to Kodaikanal. Steady ghat driving, clean interior, and 24/7 phone support whenever we needed updates.\"",rev8Name:"Nithya Priya",rev8Meta:"Outstation Trip · SUV",
+rev9Text:"\"Booked a Dzire one-way from Thanjavur to Puducherry. Quick dispatch, fair per-km rate, and friendly driver who knew all the best bypass routes.\"",rev9Name:"Vijay Murali",rev9Meta:"One-Way Drop · Sedan",
+rev10Text:"\"Booked a round-trip cab from Coimbatore to Ooty for two days. Daily km and bata terms were clear from the start, making the whole trip stress-free.\"",rev10Name:"Gayathri Sundar",rev10Meta:"Round Trip · Sedan",
 faqTitle:"Frequently Asked Questions",faqSub:"Quick answers about one-way billing, cab confirmation, and travel details. Toll, permit, parking is extra.",
-faq1Q:"How is the one-way drop taxi fare calculated?",
-faq1A:"For one-way drops, you pay only for the pickup-to-drop distance (subject to a 130 km minimum billing) multiplied by the per-km rate, plus a single driver allowance. Toll, permit, parking is extra at actuals.",
-faq2Q:"Do you offer 24/7 airport and railway station pickups?",
-faq2A:"Yes. We provide punctual 24/7 pickups and drops at Trichy International Airport (TRZ), Trichy Junction, Chennai Airport, Madurai Airport, and all major bus stands and railway stations across Tamil Nadu.",
-faq3Q:"When will I receive my driver and vehicle details?",
-faq3A:"Once you submit your request via our booking form, WhatsApp, or Email, our 24/7 dispatch team confirms vehicle availability immediately. Driver name, phone number, and car registration details are shared via SMS/WhatsApp at least 2 to 3 hours before pickup.",
-faq4Q:"Are hill-station charges applicable for Ooty, Kodaikanal, or Munnar?",
-faq4A:"Yes, trips involving steep ghat sections such as Ooty, Kodaikanal, or Munnar may include a standard hill-station allowance and applicable state entry permit charges, which our team will clarify clearly before confirming your booking.",
-faq5Q:"Can I modify or cancel my booking after requesting a cab?",
-faq5A:"Yes. Since there is no advance payment required to submit a booking request, you can call or WhatsApp our 24/7 helpline at 9585951177 anytime to reschedule or cancel your trip.",
+faq1Q:"How is the one-way drop taxi fare calculated?",faq1A:"For one-way drops, you pay only for the pickup-to-drop distance (subject to a 130 km minimum billing) multiplied by the per-km rate, plus a single driver allowance. Toll, permit, parking is extra at actuals.",
+faq2Q:"Do you offer 24/7 airport and railway station pickups?",faq2A:"Yes. We provide punctual 24/7 pickups and drops at Trichy International Airport (TRZ), Trichy Junction, Chennai Airport, Madurai Airport, and all major bus stands and railway stations across Tamil Nadu.",
+faq3Q:"When will I receive my driver and vehicle details?",faq3A:"Once you submit your request via our booking form, WhatsApp, or Email, our 24/7 dispatch team confirms vehicle availability immediately. Driver name, phone number, and car registration details are shared via SMS/WhatsApp at least 2 to 3 hours before pickup.",
+faq4Q:"Are hill-station charges applicable for Ooty, Kodaikanal, or Munnar?",faq4A:"Yes, trips involving steep ghat sections such as Ooty, Kodaikanal, or Munnar may include a standard hill-station allowance and applicable state entry permit charges, which our team will clarify clearly before confirming your booking.",
+faq5Q:"Can I modify or cancel my booking after requesting a cab?",faq5A:"Yes. Since there is no advance payment required to submit a booking request, you can call or WhatsApp our 24/7 helpline at 9585951177 anytime to reschedule or cancel your trip.",
 officeTitle:"Our Office",officeMapBtn:"📍 Open in Google Maps",
 footerAbout:"Your outstation and drop taxi booking service across Tamil Nadu and selected nearby destinations. Contact our 24/7 customer service team to check vehicle availability and confirm your fare. Toll, permit, parking is extra.",
 footerLinks:"Quick Links",footerSupport:"24/7 Customer Service",btnClose:"Close",
-selPickupOpt:"Select Pickup City",selDropOpt:"Select Drop City"
+selPickupOpt:"Select Pickup City",selDropOpt:"Select Drop City",
+copyright:"© 2026 TRIP ONE WAY CABS. All Rights Reserved."
 },
 ta:{
 navTariff:"கட்டணம்",navCalc:"கட்டண கணிப்பான்",navRoutes:"பிரபல வழித்தடங்கள்",navReviews:"கருத்துகள்",navFaq:"கேள்விகள்",navOffice:"அலுவலகம்",
@@ -941,26 +970,53 @@ hl1:"24/7 வாடிக்கையாளர் ஆதரவு",hl2:"வீ�
 bookTitle:"கார் பதிவு செய்க",bookSub:"பயண விவரங்களை உள்ளிட்டு 24/7 கட்டுப்பாட்டு அறைக்கு அனுப்ப Book Now அழுத்தவும்.",
 tripOneWay:"ஒரு வழி (One-Way)",tripRound:"இரு வழி (Round Trip)",
 lblPickup:"புறப்படும் நகரம் *",lblDrop:"சேரும் நகரம் *",lblLandmark:"பிக்கப் இடம் / அடையாளம் (விருப்பம்)",
+phLandmark:"எ.கா., திருச்சி விமான நிலையம், அண்ணா நகர்",
 lblDate:"பயணத் தேதி *",lblTime:"பயண நேரம் *",lblReturnDate:"திரும்பும் தேதி *",
-lblVehicle:"வாகனம் தேர்வு செய்க *",lblName:"உங்கள் பெயர் (விருப்பம்)",lblPhone:"மொபைல் எண் *",
+lblVehicle:"வாகனம் தேர்வு செய்க *",lblName:"உங்கள் பெயர் (விருப்பம்)",phName:"உங்கள் பெயரை உள்ளிடவும்",
+lblPhone:"மொபைல் எண் *",phPhone:"எ.கா., 9876543210",
 btnBookNow:"இப்போதே பதிவு செய்க →",bookNote:"முன்பணம் தேவையில்லை. எங்கள் 24/7 குழு உங்களை அழைத்து/WhatsApp மூலம் உறுதிப்படுத்தும்.",
-confirmTitle:"பதிவு கோரிக்கை அனுப்பப்பட்டது!",btnBookAnother:"மற்றொரு பயணம் பதிவு செய்க",
+confirmTitle:"பதிவு கோரிக்கை அனுப்பப்பட்டது!",btnWa:"WhatsApp",btnSms:"SMS அனுப்பு",btnEmail:"மின்னஞ்சல்",btnBookAnother:"மற்றொரு பயணம் பதிவு செய்க",
+confirmEmailed:"உங்கள் கோரிக்கை எங்கள் 24/7 குழுவுக்கு மின்னஞ்சல் செய்யப்பட்டது! உடனடி உதவிக்கு கீழே தட்டவும்:",
+confirmReady:"உங்கள் பதிவு விவரம் தயார். உடனடி உறுதிப்படுத்தலுக்கு WhatsApp, SMS அல்லது அழைப்பைத் தட்டவும்:",
 tc1Title:"உடனடி கேப் உதவி",tc1Sub:"எப்போது வேண்டுமானாலும் 9585951177 அழைக்கவும்",
-tc2Title:"தமிழ்நாடு, பாண்டிச்சேரி & பல",tc2Sub:"திருச்சி, சென்னை, மதுரை, பெங்களூரு & பல",
+tc2Head:"50+ நகரங்கள்",tc2Title:"தமிழ்நாடு, பாண்டிச்சேரி & பல",tc2Sub:"திருச்சி, சென்னை, மதுரை, பெங்களூரு & பல",
 tc3Head:"சரிபார்க்கப்பட்ட",tc3Title:"அனுபவமிக்க ஓட்டுநர்கள்",tc3Sub:"நெடுஞ்சாலை & மலைப்பாதை நிபுணர்கள்",
 tc4Head:"பூஜ்ஜியம்",tc4Title:"திரும்பும் கட்டணம் இல்லை",tc4Sub:"ஒரு வழி தூரத்திற்கு மட்டும் கட்டணம்",
 tariffTitle:"வெளியூர் டாக்ஸி கட்டண விவரம்",tariffSub:"24/7 வெளியூர் பயணத்திற்கு குறைந்த Sedan & SUV கட்டணங்கள். சுங்கச்சாவடி, அனுமதி, பார்க்கிங் தனி.",
-offerPill:"சிறப்பு சலுகை",offerTitle:"கிலோமீட்டருக்கு ₹1 தள்ளுபடி",offerSub:"அனைத்து ஒரு வழி & இரு வழி பயணங்களுக்கும் பொருந்தும்",offerShort:"₹1/கி.மீ தள்ளுபடி",
+offerPill:"சிறப்பு சலுகை",offerTitle:"கிலோமீட்டருக்கு ₹1 தள்ளுபடி",offerSub:"அனைத்து ஒரு வழி & இரு வழி பயணங்களுக்கும் பொருந்தும்",offerShort:"₹1/கி.மீ தள்ளுபடி",offerBadge:"சலுகை",perKm:"/ கி.மீ",
 tagOneWay:"ஒரு வழி பயணம்",tagRound:"இரு வழி பயணம்",
 tMinBill:"குறைந்தபட்ச தூரம்",tDriverAllow:"ஓட்டுநர் படி",tSeating:"இருக்கைகள்",tLuggage:"பயணப் பைகள்",
+min250Day:"250 கி.மீ / நாள்",allow500Day:"₹500 / நாள்",seat4:"4 + ஓட்டுநர்",seat6:"6 / 7 + ஓட்டுநர்",lug2:"2 பெரிய பைகள்",lug4:"4 பெரிய பைகள்",
 selSedan:"Sedan தேர்வு செய்க",selSuv:"SUV தேர்வு செய்க",sel2Sedan:"இரு வழி Sedan தேர்வு",sel2Suv:"இரு வழி SUV தேர்வு",
 calcTitle:"உடனடி கட்டண கணிப்பான்",calcSub:"உங்கள் அடிப்படை கட்டணத்தை கணக்கிடுங்கள். சுங்கச்சாவடி, அனுமதி, பார்க்கிங் தனி.",
-cTripType:"பயண வகை",cVehType:"வாகன வகை",cDist:"மதிப்பிடப்பட்ட தூரம் (கி.மீ)",cDays:"நாட்களின் எண்ணிக்கை",
+cTripType:"பயண வகை",cOptOneWay:"ஒரு வழி (குறைந்தபட்சம் 130 கி.மீ)",cOptTwoWay:"இரு வழி (நாளுக்கு குறைந்தபட்சம் 250 கி.மீ)",
+cVehType:"வாகன வகை",cVehSedan:"Sedan",cVehSuv:"SUV",
+cDist:"மதிப்பிடப்பட்ட தூரம் (கி.மீ)",cDays:"நாட்களின் எண்ணிக்கை",
 cNote:"இரு வழி பயணத்திற்கு ஒரு நாளுக்கு குறைந்தபட்சம் 250 கி.மீ. சுங்கச்சாவடி, அனுமதி, பார்க்கிங் தனி.",
 cEstBase:"மதிப்பிடப்பட்ட அடிப்படை கட்டணம்",cProceed:"பதிவு செய்ய தொடரவும்",
+minAppliedFmt:"{min} கி.மீ குறைந்தபட்சம் கணக்கிடப்பட்டது",
+bdRoundFmt:"{billed} கி.மீ ({min} கி.மீ குறைந்தபட்சம் · {days} × 250 கி.மீ/நாள்) × ₹{rate}/கி.மீ + ₹{allow} ஓட்டுநர் படி",
+bdOneWayFmt:"{billed} கி.மீ ({note}) × ₹{rate}/கி.மீ + ₹{allow} ஓட்டுநர் படி",
+bdAboveMin:"130 கி.மீ மேல்",bd130Min:"130 கி.மீ குறைந்தபட்சம்",
+prevOneWayFmt:"ஏறக்குறைய {km} கி.மீ · அடிப்படை கட்டணம் ~₹{est} + டோல்/பெர்மிட்",
+prevRoundFmt:"ஏறக்குறைய ~{rKm} கி.மீ இரு வழி · கட்டணம் ₹{est} முதல்",
 routesTitle:"பிரபல ஒரு வழி வழித்தடங்கள்",routesSub:"புறப்படும் மற்றும் சேரும் நகரங்களை நிரப்ப வழித்தடத்தைத் தேர்ந்தெடுக்கவும். டோல், பெர்மிட், பார்க்கிங் தனி.",
-routeBookBtn:"பதிவு",routesNote:"*130 கி.மீ குறைந்தபட்ச தூர அடிப்படையில் மதிப்பிடப்பட்ட கட்டணம். டோல், பெர்மிட், பார்க்கிங் தனி.",
+routeBookBtn:"பதிவு",
+approx460:"ஏறக்குறைய 460 கி.மீ",approx505:"ஏறக்குறைய 505 கி.மீ",approx175:"ஏறக்குறைய 175 கி.மீ",approx115:"ஏறக்குறைய 115 கி.மீ",approx420:"ஏறக்குறைய 420 கி.மீ",approx340:"ஏறக்குறைய 340 கி.மீ",
+fareRoute1:"Sedan ₹7,300 · SUV ₹9,600",fareRoute2:"Sedan ₹7,975 · SUV ₹10,500",fareRoute3:"Sedan ₹3,025 · SUV ₹3,900",
+fareRoute4:"Sedan ₹2,350* · SUV ₹3,000*",fareRoute5:"Sedan ₹6,700 · SUV ₹8,800",fareRoute6:"Sedan ₹5,500 · SUV ₹7,200",
+routesNote:"*130 கி.மீ குறைந்தபட்ச தூர அடிப்படையில் மதிப்பிடப்பட்ட கட்டணம். டோல், பெர்மிட், பார்க்கிங் தனி.",
 reviewsTitle:"எங்கள் பயணிகளின் கருத்துகள்",reviewsSub:"தமிழ்நாடு மற்றும் அருகிலுள்ள வழித்தடங்களில் பயணித்த வாடிக்கையாளர்களின் அனுபவங்கள்.",
+rev1Text:"\"சென்னை விமான நிலையத்திலிருந்து மதுரைக்கு அதிகாலை Sedan பதிவு செய்தேன். ஓட்டுநர் 15 நிமிடம் முன்பே வந்தார், கார் சுத்தமாக இருந்தது, கட்டணமும் சரியாக இருந்தது.\"",rev1Name:"கார்த்திக் சுப்பிரமணியன்",rev1Meta:"ஒரு வழி · Sedan",
+rev2Text:"\"நள்ளிரவிலும் WhatsApp பதில் மிக வேகமாக கிடைத்தது. திருச்சியிலிருந்து பெங்களூரு குடும்பப் பயணத்திற்கு Innova எடுத்தோம், பயணம் மிகவும் பாதுகாப்பாக இருந்தது.\"",rev2Name:"பிரியா தர்ஷினி",rev2Meta:"ஒரு வழி · SUV",
+rev3Text:"\"திரும்பும் கட்டணம் இல்லாமல் வெளிப்படையான விலை. கோவை–சேலம் இடையே இருமுறை பயணித்தேன்; பணிவான ஓட்டுநர் மற்றும் சரியான நேர பிக்கப்.\"",rev3Name:"செந்தில் நாதன்",rev3Meta:"ஒரு வழி · Sedan",
+rev4Text:"\"திருச்சி கைலாஷ் நகரிலிருந்து சென்னைக்கு அவசர பயணம் தேவைப்பட்டது. உடனடி அழைப்பு உறுதிப்படுத்தலுடன் Etios சரியான நேரத்தில் வந்தது.\"",rev4Name:"அரவிந்த் ராஜ்",rev4Meta:"ஒரு வழி · Sedan",
+rev5Text:"\"ராமேஸ்வரம் கோயில் பயணத்திற்கு Ertiga பதிவு செய்தோம். நிதானமான ஓட்டுநர், சாமான்களுக்கு உதவி மற்றும் டோல் விவரங்களை தெளிவாக கூறினார்.\"",rev5Name:"மீனாட்சி சுந்தரம்",rev5Meta:"ஒரு வழி · SUV",
+rev6Text:"\"பதிவு செய்வதற்கு முன்பே கட்டண கணிப்பானில் பார்த்தேன்; இறுதி கணக்கும் மிகத் தெளிவாக இருந்தது. நீண்ட தூர ஒரு வழி பயணத்திற்கு சிறந்தது.\"",rev6Name:"தீபக் கிருஷ்ணன்",rev6Meta:"ஒரு வழி · Sedan",
+rev7Text:"\"திண்டுக்கல்லில் அதிகாலை 4:30 மணிக்கு தாமதமின்றி வந்தார். சென்னை வரை வசதியான பயணம், WhatsApp மூலம் எளிதாக பதிவு செய்தேன்.\"",rev7Name:"ரமேஷ் கண்ணன்",rev7Meta:"ஒரு வழி · Sedan",
+rev8Text:"\"மதுரையிலிருந்து கொடைக்கானல் வார இறுதி பயணத்திற்கு SUV எடுத்தோம். மலைப்பாதையில் பாதுகாப்பான பயணம் மற்றும் 24/7 தொலைபேசி உதவி.\"",rev8Name:"நித்யா பிரியா",rev8Meta:"வெளியூர் பயணம் · SUV",
+rev9Text:"\"தஞ்சாவூரிலிருந்து பாண்டிச்சேரிக்கு ஒரு வழி Dzire பதிவு செய்தேன். விரைவான ஏற்பாடு மற்றும் சிறந்த மாற்றுப் பாதைகளை அறிந்த ஓட்டுநர்.\"",rev9Name:"விஜய் முரளி",rev9Meta:"ஒரு வழி · Sedan",
+rev10Text:"\"கோவையிலிருந்து ஊட்டிக்கு இரண்டு நாள் இரு வழி கார் பதிவு செய்தோம். தினசரி கி.மீ மற்றும் படி விவரங்கள் தெளிவாக இருந்ததால் நிம்மதியாக இருந்தது.\"",rev10Name:"காயத்ரி சுந்தர்",rev10Meta:"இரு வழி · Sedan",
 faqTitle:"அடிக்கடி கேட்கப்படும் கேள்விகள்",faqSub:"ஒரு வழி கட்டணம் மற்றும் கார் உறுதிப்படுத்தல் குறித்த உடனடி பதில்கள்.",
 faq1Q:"ஒரு வழி டிராப் டாக்ஸி கட்டணம் எவ்வாறு கணக்கிடப்படுகிறது?",faq1A:"ஒரு வழி பயணத்திற்கு பிக்கப் முதல் டிராப் வரையிலான தூரத்திற்கு (குறைந்தபட்சம் 130 கி.மீ) மட்டும் கட்டணமும், ஒரு ஓட்டுநர் படியும் வசூலிக்கப்படும். டோல், பெர்மிட், பார்க்கிங் தனி.",
 faq2Q:"24/7 விமான நிலையம் மற்றும் ரயில் நிலைய பிக்கப் உள்ளதா?",faq2A:"ஆம். திருச்சி, சென்னை, மதுரை விமான நிலையங்கள் மற்றும் அனைத்து ரயில் நிலையங்கள், பேருந்து நிலையங்களுக்கும் 24/7 சேவை வழங்குகிறோம்.",
@@ -970,7 +1026,8 @@ faq5Q:"பதிவு செய்த பிறகு பயணத்தை ம
 officeTitle:"எங்கள் அலுவலகம்",officeMapBtn:"📍 கூகுள் மேப்பில் திறக்க",
 footerAbout:"தமிழ்நாடு மற்றும் அருகிலுள்ள நகரங்களுக்கு நம்பகமான வெளியூர் டாக்ஸி சேவை. கட்டண விவரங்களுக்கு 24/7 தொடர்பு கொள்ளவும். டோல், பெர்மிட், பார்க்கிங் தனி.",
 footerLinks:"விரைவு இணைப்புகள்",footerSupport:"24/7 வாடிக்கையாளர் சேவை",btnClose:"மூடு",
-selPickupOpt:"புறப்படும் நகரம் தேர்வு செய்க",selDropOpt:"சேரும் நகரம் தேர்வு செய்க"
+selPickupOpt:"புறப்படும் நகரம் தேர்வு செய்க",selDropOpt:"சேரும் நகரம் தேர்வு செய்க",
+copyright:"© 2026 TRIP ONE WAY CABS. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
 },
 hi:{
 navTariff:"टैरिफ",navCalc:"किराया कैलकुलेटर",navRoutes:"प्रमुख रूट",navReviews:"समीक्षाएं",navFaq:"सवाल-जवाब",navOffice:"कार्यालय",
@@ -984,26 +1041,53 @@ hl1:"24/7 ग्राहक सहायता",hl2:"डोरस्टेप �
 bookTitle:"अपनी कैब बुक करें",bookSub:"यात्रा विवरण भरें और 24/7 डिस्पैच डेस्क को भेजने के लिए Book Now दबाएं।",
 tripOneWay:"वन-वे ड्रॉप",tripRound:"राउंड ट्रिप",
 lblPickup:"पिकअप शहर *",lblDrop:"ड्रॉप शहर *",lblLandmark:"पिकअप क्षेत्र / लैंडमार्क (वैकल्पिक)",
+phLandmark:"जैसे, त्रिची एयरपोर्ट, अन्ना नगर, बस स्टैंड",
 lblDate:"पिकअप तिथि *",lblTime:"पिकअप समय *",lblReturnDate:"वापसी तिथि *",
-lblVehicle:"वाहन चुनें *",lblName:"आपका नाम (वैकल्पिक)",lblPhone:"मोबाइल नंबर *",
+lblVehicle:"वाहन चुनें *",lblName:"आपका नाम (वैकल्पिक)",phName:"अपना नाम लिखें",
+lblPhone:"मोबाइल नंबर *",phPhone:"जैसे, 9876543210",
 btnBookNow:"अभी बुक करें →",bookNote:"कोई अग्रिम भुगतान नहीं। हमारी 24/7 टीम शीघ्र ही कॉल/WhatsApp से पुष्टि करेगी।",
-confirmTitle:"बुकिंग अनुरोध भेजा गया!",btnBookAnother:"नई यात्रा बुक करें",
+confirmTitle:"बुकिंग अनुरोध भेजा गया!",btnWa:"WhatsApp",btnSms:"SMS भेजें",btnEmail:"ईमेल",btnBookAnother:"नई यात्रा बुक करें",
+confirmEmailed:"आपका अनुरोध हमारी 24/7 डेस्क को ईमेल कर दिया गया है! तुरंत अलर्ट के लिए नीचे टैप करें:",
+confirmReady:"आपका बुकिंग सारांश तैयार है। 24/7 डेस्क से जुड़ने के लिए WhatsApp, SMS या कॉल चुनें:",
 tc1Title:"तुरंत कैब सहायता",tc1Sub:"कभी भी 9585951177 पर कॉल या WhatsApp करें",
-tc2Title:"तमिलनाडु, पुडुचेरी आदि",tc2Sub:"त्रिची, चेन्नई, मदुरै, बेंगलुरु और अधिक",
+tc2Head:"50+ शहर",tc2Title:"तमिलनाडु, पुडुचेरी आदि",tc2Sub:"त्रिची, चेन्नई, मदुरै, बेंगलुरु और अधिक",
 tc3Head:"सत्यापित",tc3Title:"अनुभवी ड्राइवर",tc3Sub:"हाईवे और हिल-रूट विशेषज्ञ ड्राइवर",
 tc4Head:"शून्य",tc4Title:"रिटर्न चार्ज नहीं",tc4Sub:"केवल वन-वे दूरी का किराया दें",
 tariffTitle:"आउटस्टेशन टैक्सी टैरिफ",tariffSub:"24/7 आउटस्टेशन यात्रा के लिए किफायती Sedan और SUV किराया। टोल, परमिट, पार्किंग अतिरिक्त।",
-offerPill:"विशेष ऑफर",offerTitle:"फ्लैट ₹1/किमी की छूट",offerSub:"सभी वन-वे ड्रॉप और राउंड ट्रिप पर लागू",offerShort:"₹1/किमी छूट",
+offerPill:"विशेष ऑफर",offerTitle:"फ्लैट ₹1/किमी की छूट",offerSub:"सभी वन-वे ड्रॉप और राउंड ट्रिप पर लागू",offerShort:"₹1/किमी छूट",offerBadge:"ऑफर",perKm:"/ किमी",
 tagOneWay:"वन-वे ड्रॉप",tagRound:"राउंड ट्रिप",
 tMinBill:"न्यूनतम बिलिंग",tDriverAllow:"ड्राइवर भत्ता",tSeating:"बैठने की क्षमता",tLuggage:"सामान",
+min250Day:"250 किमी / दिन",allow500Day:"₹500 / दिन",seat4:"4 + ड्राइवर",seat6:"6 / 7 + ड्राइवर",lug2:"2 बड़े बैग",lug4:"4 बड़े बैग",
 selSedan:"Sedan चुनें",selSuv:"SUV चुनें",sel2Sedan:"2-वे Sedan चुनें",sel2Suv:"2-वे SUV चुनें",
 calcTitle:"तत्काल किराया कैलकुलेटर",calcSub:"अपना बेस किराया जांचें। टोल, परमिट, पार्किंग वास्तविक दर पर अतिरिक्त।",
-cTripType:"यात्रा का प्रकार",cVehType:"वाहन का प्रकार",cDist:"अनुमानित कुल दूरी (किमी)",cDays:"दिनों की संख्या",
+cTripType:"यात्रा का प्रकार",cOptOneWay:"वन-वे (न्यूनतम 130 किमी)",cOptTwoWay:"राउंड ट्रिप (न्यूनतम 250 किमी प्रति दिन)",
+cVehType:"वाहन का प्रकार",cVehSedan:"Sedan",cVehSuv:"SUV",
+cDist:"अनुमानित कुल दूरी (किमी)",cDays:"दिनों की संख्या",
 cNote:"राउंड ट्रिप के लिए न्यूनतम 250 किमी प्रति दिन। टोल, परमिट, पार्किंग अतिरिक्त।",
 cEstBase:"अनुमानित बेस किराया",cProceed:"बुकिंग के लिए आगे बढ़ें",
+minAppliedFmt:"{min} किमी न्यूनतम लागू",
+bdRoundFmt:"{billed} किमी बिल ({min} किमी न्यूनतम · {days} × 250 किमी/दिन) × ₹{rate}/किमी + ₹{allow} ड्राइवर भत्ता",
+bdOneWayFmt:"{billed} किमी बिल ({note}) × ₹{rate}/किमी + ₹{allow} ड्राइवर भत्ता",
+bdAboveMin:"130 किमी से अधिक",bd130Min:"130 किमी न्यूनतम",
+prevOneWayFmt:"अनुमानित {km} किमी · बेस किराया ~₹{est} + टोल/परमिट",
+prevRoundFmt:"अनुमानित ~{rKm} किमी राउंड ट्रिप · किराया ₹{est} से शुरू",
 routesTitle:"लोकप्रिय वन-वे रूट",routesSub:"फॉर्म में पिकअप और ड्रॉप भरने के लिए रूट चुनें। टोल, परमिट, पार्किंग अतिरिक्त।",
-routeBookBtn:"बुक",routesNote:"*130 किमी न्यूनतम दूरी के आधार पर अनुमानित किराया। टोल, परमिट, पार्किंग अतिरिक्त।",
+routeBookBtn:"बुक",
+approx460:"लगभग 460 किमी",approx505:"लगभग 505 किमी",approx175:"लगभग 175 किमी",approx115:"लगभग 115 किमी",approx420:"लगभग 420 किमी",approx340:"लगभग 340 किमी",
+fareRoute1:"Sedan ₹7,300 · SUV ₹9,600",fareRoute2:"Sedan ₹7,975 · SUV ₹10,500",fareRoute3:"Sedan ₹3,025 · SUV ₹3,900",
+fareRoute4:"Sedan ₹2,350* · SUV ₹3,000*",fareRoute5:"Sedan ₹6,700 · SUV ₹8,800",fareRoute6:"Sedan ₹5,500 · SUV ₹7,200",
+routesNote:"*130 किमी न्यूनतम दूरी के आधार पर अनुमानित किराया। टोल, परमिट, पार्किंग अतिरिक्त।",
 reviewsTitle:"हमारे यात्रियों की राय",reviewsSub:"तमिलनाडु और आसपास के रूट पर यात्रियों के अनुभव पढ़ें।",
+rev1Text:"\"चेन्नई एयरपोर्ट से मदुरै के लिए सुबह जल्दी Sedan बुक की। ड्राइवर 15 मिनट पहले आ गए, गाड़ी साफ थी और बिल सही था।\"",rev1Name:"कार्तिक सुब्रमणियन",rev1Meta:"वन-वे · Sedan",
+rev2Text:"\"आधी रात को भी WhatsApp पर तुरंत जवाब मिला। त्रिची से बेंगलुरु परिवार की यात्रा के लिए Innova ली और सफर सुरक्षित रहा।\"",rev2Name:"प्रिया दर्शनी",rev2Meta:"वन-वे · SUV",
+rev3Text:"\"बिना किसी अनावश्यक रिटर्न चार्ज के स्पष्ट किराया। कोयंबटूर और सलेम के बीच दो बार यात्रा की; विनम्र ड्राइवर और समय पर पिकअप।\"",rev3Name:"सेंथिल नाथन",rev3Meta:"वन-वे · Sedan",
+rev4Text:"\"त्रिची कैलाश नगर से चेन्नई की अर्जेंट ड्रॉप चाहिए थी। तुरंत कॉल कन्फर्मेशन मिला और Etios समय पर आ गई।\"",rev4Name:"अरविंद राज",rev4Meta:"वन-वे · Sedan",
+rev5Text:"\"रामेश्वरम दर्शन के लिए Ertiga बुक की। शांत ड्राइविंग, सामान में मदद और टोल शुल्क की स्पष्ट जानकारी मिली।\"",rev5Name:"मीनाक्षी सुंदरम",rev5Meta:"वन-वे · SUV",
+rev6Text:"\"बुकिंग से पहले कैलकुलेटर देखा था और अंतिम हिसाब बिल्कुल साफ था। लंबे वन-वे सफर के लिए बढ़िया विकल्प।\"",rev6Name:"दीपक कृष्णन",rev6Meta:"वन-वे · Sedan",
+rev7Text:"\"डिंडीगुल से सुबह 4:30 बजे बिना देरी पिकअप मिला। चेन्नई तक आरामदायक सफर और WhatsApp से आसान बुकिंग।\"",rev7Name:"रमेश कन्नन",rev7Meta:"वन-वे · Sedan",
+rev8Text:"\"मदुरै से कोडाइकनाल वीकेंड ट्रिप के लिए SUV ली। घाट रोड पर स्थिर ड्राइविंग और 24/7 फोन सहायता।\"",rev8Name:"नित्या प्रिया",rev8Meta:"आउटस्टेशन · SUV",
+rev9Text:"\"तंजावुर से पुडुचेरी के लिए वन-वे Dzire बुक की। तेज डिस्पैच और बाईपास रूट की अच्छी जानकारी रखने वाले ड्राइवर।\"",rev9Name:"विजय मुरली",rev9Meta:"वन-वे · Sedan",
+rev10Text:"\"कोयंबटूर से ऊटी के लिए दो दिन की राउंड ट्रिप कैब ली। रोज़ाना किमी और भत्ते की शर्तें पहले से स्पष्ट थीं।\"",rev10Name:"गायत्री सुंदर",rev10Meta:"राउंड ट्रिप · Sedan",
 faqTitle:"अक्सर पूछे जाने वाले प्रश्न",faqSub:"वन-वे बिलिंग और कैब पुष्टि से जुड़े त्वरित उत्तर।",
 faq1Q:"वन-वे ड्रॉप टैक्सी का किराया कैसे तय होता है?",faq1A:"वन-वे ड्रॉप में केवल पिकअप से ड्रॉप की दूरी (न्यूनतम 130 किमी) और एक ड्राइवर भत्ता लिया जाता है। टोल, परमिट और पार्किंग अतिरिक्त हैं।",
 faq2Q:"क्या 24/7 एयरपोर्ट और रेलवे स्टेशन पिकअप उपलब्ध है?",faq2A:"हाँ, त्रिची, चेन्नई, मदुरै एयरपोर्ट और सभी प्रमुख रेलवे स्टेशनों के लिए 24/7 पिकअप व ड्रॉप उपलब्ध है।",
@@ -1013,7 +1097,8 @@ faq5Q:"क्या बुकिंग के बाद समय बदला �
 officeTitle:"हमारा कार्यालय",officeMapBtn:"📍 Google Maps में खोलें",
 footerAbout:"तमिलनाडु और आसपास के शहरों में 24/7 आउटस्टेशन ड्रॉप टैक्सी सेवा। किराए की पुष्टि के लिए संपर्क करें। टोल, परमिट, पार्किंग अतिरिक्त।",
 footerLinks:"त्वरित लिंक",footerSupport:"24/7 ग्राहक सेवा",btnClose:"बंद करें",
-selPickupOpt:"पिकअप शहर चुनें",selDropOpt:"ड्रॉप शहर चुनें"
+selPickupOpt:"पिकअप शहर चुनें",selDropOpt:"ड्रॉप शहर चुनें",
+copyright:"© 2026 TRIP ONE WAY CABS. सर्वाधिकार सुरक्षित।"
 },
 kn:{
 navTariff:"ದರಪಟ್ಟಿ",navCalc:"ದರ ಕ್ಯಾಲ್ಕುಲೇಟರ್",navRoutes:"ಪ್ರಮುಖ ಮಾರ್ಗಗಳು",navReviews:"ವಿಮರ್ಶೆಗಳು",navFaq:"ಪ್ರಶ್ನೋತ್ತರ",navOffice:"ಕಚೇರಿ",
@@ -1027,26 +1112,53 @@ hl1:"24/7 ಗ್ರಾಹಕ ಬೆಂಬಲ",hl2:"ಮನೆಬಾಗಿಲು �
 bookTitle:"ನಿಮ್ಮ ಕ್ಯಾಬ್ ಬುಕ್ ಮಾಡಿ",bookSub:"ಪ್ರಯಾಣದ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ Book Now ಒತ್ತಿರಿ.",
 tripOneWay:"ಒನ್-ವೇ ಡ್ರಾಪ್",tripRound:"ರೌಂಡ್ ಟ್ರಿಪ್",
 lblPickup:"ಪಿಕಪ್ ನಗರ *",lblDrop:"ಡ್ರಾಪ್ ನಗರ *",lblLandmark:"ಪಿಕಪ್ ಸ್ಥಳ / ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ (ಐಚ್ಛಿಕ)",
+phLandmark:"ಉದಾ., ತಿರುಚ್ಚಿ ವಿಮಾನ ನಿಲ್ದಾಣ, ಅಣ್ಣಾ ನಗರ",
 lblDate:"ಪಿಕಪ್ ದಿನಾಂಕ *",lblTime:"ಪಿಕಪ್ ಸಮಯ *",lblReturnDate:"ಹಿಂದಿರುಗುವ ದಿನಾಂಕ *",
-lblVehicle:"ವಾಹನ ಆಯ್ಕೆಮಾಡಿ *",lblName:"ನಿಮ್ಮ ಹೆಸರು (ಐಚ್ಛಿಕ)",lblPhone:"ಮೊಬೈಲ್ ಸಂಖ್ಯೆ *",
+lblVehicle:"ವಾಹನ ಆಯ್ಕೆಮಾಡಿ *",lblName:"ನಿಮ್ಮ ಹೆಸರು (ಐಚ್ಛಿಕ)",phName:"ನಿಮ್ಮ ಹೆಸರು ನಮೂದಿಸಿ",
+lblPhone:"ಮೊಬೈಲ್ ಸಂಖ್ಯೆ *",phPhone:"ಉದಾ., 9876543210",
 btnBookNow:"ಈಗಲೇ ಬುಕ್ ಮಾಡಿ →",bookNote:"ಮುಂಗಡ ಪಾವತಿ ಅಗತ್ಯವಿಲ್ಲ. ನಮ್ಮ 24/7 ತಂಡ ಶೀಘ್ರದಲ್ಲೇ ಕರೆ/WhatsApp ಮೂಲಕ ದೃಢೀಕರಿಸುತ್ತದೆ.",
-confirmTitle:"ಬುಕಿಂಗ್ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ!",btnBookAnother:"ಮತ್ತೊಂದು ಪ್ರಯಾಣ ಬುಕ್ ಮಾಡಿ",
+confirmTitle:"ಬುಕಿಂಗ್ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ!",btnWa:"WhatsApp",btnSms:"SMS ಕಳುಹಿಸಿ",btnEmail:"ಇಮೇಲ್",btnBookAnother:"ಮತ್ತೊಂದು ಪ್ರಯಾಣ ಬುಕ್ ಮಾಡಿ",
+confirmEmailed:"ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ನಮ್ಮ 24/7 ಡೆಸ್ಕ್‌ಗೆ ಇಮೇಲ್ ಮಾಡಲಾಗಿದೆ! ತ್ವರಿತ ಮಾಹಿತಿಗೆ ಕೆಳಗೆ ಒತ್ತಿ:",
+confirmReady:"ನಿಮ್ಮ ಬುಕಿಂಗ್ ವಿವರ ಸಿದ್ಧವಾಗಿದೆ. WhatsApp, SMS ಅಥವಾ ಕರೆ ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ:",
 tc1Title:"ತಕ್ಷಣದ ಕ್ಯಾಬ್ ಬೆಂಬಲ",tc1Sub:"ಯಾವಾಗ ಬೇಕಾದರೂ 9585951177 ಗೆ ಕರೆ ಮಾಡಿ",
-tc2Title:"ತಮಿಳುನಾಡು, ಪಾಂಡಿಚೇರಿ ಇತ್ಯಾದಿ",tc2Sub:"ತಿರುಚ್ಚಿ, ಚೆನ್ನೈ, ಮಧುರೈ, ಬೆಂಗಳೂರು & ಇತರೆ",
+tc2Head:"50+ ನಗರಗಳು",tc2Title:"ತಮಿಳುನಾಡು, ಪಾಂಡಿಚೇರಿ ಇತ್ಯಾದಿ",tc2Sub:"ತಿರುಚ್ಚಿ, ಚೆನ್ನೈ, ಮಧುರೈ, ಬೆಂಗಳೂರು & ಇತರೆ",
 tc3Head:"ಪರಿಶೀಲಿಸಿದ",tc3Title:"ಅನುಭವವಿಕ್ಕ ಚಾಲಕರು",tc3Sub:"ಹೈವೇ ಮತ್ತು ಘಾಟ್ ರಸ್ತೆ ತಜ್ಞ ಚಾಲಕರು",
 tc4Head:"ಶೂನ್ಯ",tc4Title:"ರಿಟರ್ನ್ ಚಾರ್ಜ್ ಇಲ್ಲ",tc4Sub:"ಒನ್-ವೇ ದೂರಕ್ಕೆ ಮಾತ್ರ ಪಾವತಿಸಿ",
 tariffTitle:"ಔಟ್‌ಸ್ಟೇಷನ್ ಟ್ಯಾಕ್ಸಿ ದರಪಟ್ಟಿ",tariffSub:"24/7 ಪ್ರಯಾಣಕ್ಕೆ ಕೈಗೆಟುಕುವ Sedan ಮತ್ತು SUV ದರಗಳು. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
-offerPill:"ವಿಶೇಷ ಕೊಡುಗೆ",offerTitle:"ಪ್ರತಿ ಕಿ.ಮೀ ಗೆ ₹1 ರಿಯಾಯಿತಿ",offerSub:"ಎಲ್ಲಾ ಒನ್-ವೇ ಮತ್ತು ರೌಂಡ್ ಟ್ರಿಪ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ",offerShort:"₹1/ಕಿ.ಮೀ ರಿಯಾಯಿತಿ",
+offerPill:"ವಿಶೇಷ ಕೊಡುಗೆ",offerTitle:"ಪ್ರತಿ ಕಿ.ಮೀ ಗೆ ₹1 ರಿಯಾಯಿತಿ",offerSub:"ಎಲ್ಲಾ ಒನ್-ವೇ ಮತ್ತು ರೌಂಡ್ ಟ್ರಿಪ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ",offerShort:"₹1/ಕಿ.ಮೀ ರಿಯಾಯಿತಿ",offerBadge:"ಕೊಡುಗೆ",perKm:"/ ಕಿ.ಮೀ",
 tagOneWay:"ಒನ್-ವೇ ಡ್ರಾಪ್",tagRound:"ರೌಂಡ್ ಟ್ರಿಪ್",
 tMinBill:"ಕನಿಷ್ಠ ಬಿಲ್ಲಿಂಗ್",tDriverAllow:"ಚಾಲಕರ ಭತ್ಯೆ",tSeating:"ಆಸನ ಸಾಮರ್ಥ್ಯ",tLuggage:"ಲಗೇಜ್",
+min250Day:"250 ಕಿ.ಮೀ / ದಿನ",allow500Day:"₹500 / ದಿನ",seat4:"4 + ಚಾಲಕ",seat6:"6 / 7 + ಚಾಲಕ",lug2:"2 ದೊಡ್ಡ ಬ್ಯಾಗ್",lug4:"4 ದೊಡ್ಡ ಬ್ಯಾಗ್",
 selSedan:"Sedan ಆಯ್ಕೆಮಾಡಿ",selSuv:"SUV ಆಯ್ಕೆಮಾಡಿ",sel2Sedan:"2-ವೇ Sedan ಆಯ್ಕೆ",sel2Suv:"2-ವೇ SUV ಆಯ್ಕೆ",
 calcTitle:"ತಕ್ಷಣದ ದರ ಕ್ಯಾಲ್ಕುಲೇಟರ್",calcSub:"ನಿಮ್ಮ ಮೂಲ ದರವನ್ನು ಅಂದಾಜು ಮಾಡಿ. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
-cTripType:"ಪ್ರಯಾಣದ ವಿಧ",cVehType:"ವಾಹನದ ವಿಧ",cDist:"ಅಂದಾಜು ದೂರ (ಕಿ.ಮೀ)",cDays:"ದಿನಗಳ ಸಂಖ್ಯೆ",
+cTripType:"ಪ್ರಯಾಣದ ವಿಧ",cOptOneWay:"ಒನ್-ವೇ (ಕನಿಷ್ಠ 130 ಕಿ.ಮೀ)",cOptTwoWay:"ರೌಂಡ್ ಟ್ರಿಪ್ (ದಿನಕ್ಕೆ ಕನಿಷ್ಠ 250 ಕಿ.ಮೀ)",
+cVehType:"ವಾಹನದ ವಿಧ",cVehSedan:"Sedan",cVehSuv:"SUV",
+cDist:"ಅಂದಾಜು ದೂರ (ಕಿ.ಮೀ)",cDays:"ದಿನಗಳ ಸಂಖ್ಯೆ",
 cNote:"ರೌಂಡ್ ಟ್ರಿಪ್‌ಗೆ ದಿನಕ್ಕೆ ಕನಿಷ್ಠ 250 ಕಿ.ಮೀ. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
 cEstBase:"ಅಂದಾಜು ಮೂಲ ದರ",cProceed:"ಬುಕಿಂಗ್ ಮುಂದುವರಿಸಿ",
+minAppliedFmt:"{min} ಕಿ.ಮೀ ಕನಿಷ್ಠ ಅನ್ವಯಿಸಲಾಗಿದೆ",
+bdRoundFmt:"{billed} ಕಿ.ಮೀ ಬಿಲ್ ({min} ಕಿ.ಮೀ ಕನಿಷ್ಠ · {days} × 250 ಕಿ.ಮೀ/ದಿನ) × ₹{rate}/ಕಿ.ಮೀ + ₹{allow} ಚಾಲಕ ಭತ್ಯೆ",
+bdOneWayFmt:"{billed} ಕಿ.ಮೀ ಬಿಲ್ ({note}) × ₹{rate}/ಕಿ.ಮೀ + ₹{allow} ಚಾಲಕ ಭತ್ಯೆ",
+bdAboveMin:"130 ಕಿ.ಮೀ ಗಿಂತ ಹೆಚ್ಚು",bd130Min:"130 ಕಿ.ಮೀ ಕನಿಷ್ಠ",
+prevOneWayFmt:"ಅಂದಾಜು {km} ಕಿ.ಮೀ · ಮೂಲ ದರ ~₹{est} + ಟೋಲ್/ಪರ್ಮಿಟ್",
+prevRoundFmt:"ಅಂದಾಜು ~{rKm} ಕಿ.ಮೀ ರೌಂಡ್ ಟ್ರಿಪ್ · ದರ ₹{est} ನಿಂದ",
 routesTitle:"ಪ್ರಮುಖ ಒನ್-ವೇ ಮಾರ್ಗಗಳು",routesSub:"ಬುಕಿಂಗ್ ಫಾರ್ಮ್‌ನಲ್ಲಿ ನಗರಗಳನ್ನು ತುಂಬಲು ಮಾರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-routeBookBtn:"ಬುಕ್",routesNote:"*130 ಕಿ.ಮೀ ಕನಿಷ್ಠ ದೂರದ ಆಧಾರದ ಮೇಲೆ ಅಂದಾಜು ದರ. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
+routeBookBtn:"ಬುಕ್",
+approx460:"ಅಂದಾಜು 460 ಕಿ.ಮೀ",approx505:"ಅಂದಾಜು 505 ಕಿ.ಮೀ",approx175:"ಅಂದಾಜು 175 ಕಿ.ಮೀ",approx115:"ಅಂದಾಜು 115 ಕಿ.ಮೀ",approx420:"ಅಂದಾಜು 420 ಕಿ.ಮೀ",approx340:"ಅಂದಾಜು 340 ಕಿ.ಮೀ",
+fareRoute1:"Sedan ₹7,300 · SUV ₹9,600",fareRoute2:"Sedan ₹7,975 · SUV ₹10,500",fareRoute3:"Sedan ₹3,025 · SUV ₹3,900",
+fareRoute4:"Sedan ₹2,350* · SUV ₹3,000*",fareRoute5:"Sedan ₹6,700 · SUV ₹8,800",fareRoute6:"Sedan ₹5,500 · SUV ₹7,200",
+routesNote:"*130 ಕಿ.ಮೀ ಕನಿಷ್ಠ ದೂರದ ಆಧಾರದ ಮೇಲೆ ಅಂದಾಜು ದರ. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
 reviewsTitle:"ನಮ್ಮ ಪ್ರಯಾಣಿಕರ ಅಭಿಪ್ರಾಯ",reviewsSub:"ತಮಿಳುನಾಡು ಮತ್ತು ಬೆಂಗಳೂರು ಮಾರ್ಗಗಳ ಪ್ರಯಾಣಿಕರ ಅನುಭವಗಳು.",
+rev1Text:"\"ಚೆನ್ನೈ ವಿಮಾನ ನಿಲ್ದಾಣದಿಂದ ಮಧುರೈಗೆ ಮುಂಜಾನೆ Sedan ಬುಕ್ ಮಾಡಿದೆ. ಚಾಲಕರು 15 ನಿಮಿಷ ಮುಂಚಿತವಾಗಿ ಬಂದರು, ಕಾರು ಸ್ವಚ್ಛವಾಗಿತ್ತು.\"",rev1Name:"ಕಾರ್ತಿಕ್ ಸುಬ್ರಮಣಿಯನ್",rev1Meta:"ಒನ್-ವೇ · Sedan",
+rev2Text:"\"ಮಧ್ಯರಾತ್ರಿಯಲ್ಲೂ WhatsApp ನಲ್ಲಿ ತಕ್ಷಣ ಪ್ರತಿಕ್ರಿಯೆ ಸಿಕ್ಕಿತು. ತಿರುಚ್ಚಿಯಿಂದ ಬೆಂಗಳೂರಿಗೆ ಕುಟುಂಬ ಪ್ರವಾಸಕ್ಕೆ Innova ತೆಗೆದುಕೊಂಡೆವು.\"",rev2Name:"ಪ್ರಿಯಾ ದರ್ಶಿನಿ",rev2Meta:"ಒನ್-ವೇ · SUV",
+rev3Text:"\"ಅನಗತ್ಯ ರಿಟರ್ನ್ ಶುಲ್ಕವಿಲ್ಲದ ಸ್ಪಷ್ಟ ದರ. ಕೊಯಮತ್ತೂರು ಮತ್ತು ಸೇಲಂ ನಡುವೆ ಎರಡು ಬಾರಿ ಪ್ರಯಾಣಿಸಿದ್ದೇವೆ.\"",rev3Name:"ಸೆಂಥಿಲ್ ನಾಥನ್",rev3Meta:"ಒನ್-ವೇ · Sedan",
+rev4Text:"\"ತಿರುಚ್ಚಿ ಕೈಲಾಶ್ ನಗರದಿಂದ ಚೆನ್ನೈಗೆ ತುರ್ತು ಡ್ರಾಪ್ ಬೇಕಿತ್ತು. ತಕ್ಷಣ ಕರೆ ದೃಢೀಕರಣ ಸಿಕ್ಕಿತು, Etios ಸರಿಯಾದ ಸಮಯಕ್ಕೆ ಬಂತು.\"",rev4Name:"ಅರವಿಂದ್ ರಾಜ್",rev4Meta:"ಒನ್-ವೇ · Sedan",
+rev5Text:"\"ರಾಮೇಶ್ವರಂ ದೇವಸ್ಥಾನ ಪ್ರವಾಸಕ್ಕೆ Ertiga ಬುಕ್ ಮಾಡಿದೆವು. ಶಾಂತ ಚಾಲನೆ ಮತ್ತು ಟೋಲ್ ವಿವರಗಳ ಸ್ಪಷ್ಟ ಮಾಹಿತಿ.\"",rev5Name:"ಮೀನಾಕ್ಷಿ ಸುಂದರಂ",rev5Meta:"ಒನ್-ವೇ · SUV",
+rev6Text:"\"ಬುಕಿಂಗ್ ಮೊದಲು ಕ್ಯಾಲ್ಕುಲೇಟರ್ ಬಳಸಿದೆ; ಅಂತಿಮ ಲೆಕ್ಕಾಚಾರ ತುಂಬಾ ಸ್ಪಷ್ಟವಾಗಿತ್ತು.\"",rev6Name:"ದೀಪಕ್ ಕೃಷ್ಣನ್",rev6Meta:"ಒನ್-ವೇ · Sedan",
+rev7Text:"\"ದಿಂಡಿಗಲ್‌ನಿಂದ ಬೆಳಿಗ್ಗೆ 4:30ಕ್ಕೆ ಯಾವುದೇ ವಿಳಂಬವಿಲ್ಲದೆ ಪಿಕಪ್ ಸಿಕ್ಕಿತು. ಚೆನ್ನೈವರೆಗೆ ಆರಾಮದಾಯಕ ಪ್ರಯಾಣ.\"",rev7Name:"ರಮೇಶ್ ಕಣ್ಣನ್",rev7Meta:"ಒನ್-ವೇ · Sedan",
+rev8Text:"\"ಮಧುರೈನಿಂದ ಕೊಡೈಕೆನಾಲ್ ವಾರಾಂತ್ಯ ಪ್ರವಾಸಕ್ಕೆ SUV ತೆಗೆದುಕೊಂಡೆವು. ಘಾಟ್ ರಸ್ತೆಯಲ್ಲಿ ಸುರಕ್ಷಿತ ಚಾಲನೆ.\"",rev8Name:"ನಿತ್ಯಾ ಪ್ರಿಯಾ",rev8Meta:"ಔಟ್‌ಸ್ಟೇಷನ್ · SUV",
+rev9Text:"\"ತಂಜಾವೂರಿನಿಂದ ಪಾಂಡಿಚೇರಿಗೆ ಒನ್-ವೇ Dzire ಬುಕ್ ಮಾಡಿದೆ. ವೇಗದ ವ್ಯವಸ್ಥೆ ಮತ್ತು ಉತ್ತಮ ಮಾರ್ಗದ ಮಾಹಿತಿ.\"",rev9Name:"ವಿಜಯ್ ಮುರಳಿ",rev9Meta:"ಒನ್-ವೇ · Sedan",
+rev10Text:"\"ಕೊಯಮತ್ತೂರಿನಿಂದ ಊಟಿಗೆ ಎರಡು ದಿನದ ರೌಂಡ್ ಟ್ರಿಪ್ ಕ್ಯಾಬ್ ಬುಕ್ ಮಾಡಿದೆವು. ದೈನಂದಿನ ಕಿ.ಮೀ ನಿಯಮ ಸ್ಪಷ್ಟವಾಗಿತ್ತು.\"",rev10Name:"ಗಾಯತ್ರಿ ಸುಂದರ್",rev10Meta:"ರೌಂಡ್ ಟ್ರಿಪ್ · Sedan",
 faqTitle:"ಪದೇ ಪದೇ ಕೇಳಲಾಗುವ ಪ್ರಶ್ನೆಗಳು",faqSub:"ಒನ್-ವೇ ಬಿಲ್ಲಿಂಗ್ ಮತ್ತು ಕ್ಯಾಬ್ ದೃಢೀಕರಣದ ಬಗ್ಗೆ ಮಾಹಿತಿ.",
 faq1Q:"ಒನ್-ವೇ ಡ್ರಾಪ್ ಟ್ಯಾಕ್ಸಿ ದರವನ್ನು ಹೇಗೆ ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ?",faq1A:"ಪಿಕಪ್‌ನಿಂದ ಡ್ರಾಪ್ ದೂರಕ್ಕೆ (ಕನಿಷ್ಠ 130 ಕಿ.ಮೀ) ಮಾತ್ರ ದರ ಮತ್ತು ಒಂದು ಚಾಲಕರ ಭತ್ಯೆ ಇರುತ್ತದೆ. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
 faq2Q:"24/7 ಏರ್‌ಪೋರ್ಟ್ ಮತ್ತು ರೈಲ್ವೆ ನಿಲ್ದಾಣ ಪಿಕಪ್ ಲಭ್ಯವಿದೆಯೇ?",faq2A:"ಹೌದು, ತಿರುಚ್ಚಿ, ಚೆನ್ನೈ, ಮಧುರೈ ವಿಮಾನ ನಿಲ್ದಾಣಗಳು ಮತ್ತು ಎಲ್ಲಾ ಪ್ರಮುಖ ನಿಲ್ದಾಣಗಳಿಗೆ 24/7 ಸೇವೆ ಲಭ್ಯವಿದೆ.",
@@ -1056,7 +1168,8 @@ faq5Q:"ಬುಕಿಂಗ್ ನಂತರ ಸಮಯ ಬದಲಾಯಿಸಬಹ�
 officeTitle:"ನಮ್ಮ ಕಚೇರಿ",officeMapBtn:"📍 ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",
 footerAbout:"ತಮಿಳುನಾಡು ಮತ್ತು ಹತ್ತಿರದ ನಗರಗಳಿಗೆ 24/7 ಔಟ್‌ಸ್ಟೇಷನ್ ಡ್ರಾಪ್ ಟ್ಯಾಕ್ಸಿ ಸೇವೆ. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
 footerLinks:"ತ್ವರಿತ ಲಿಂಕ್‌ಗಳು",footerSupport:"24/7 ಗ್ರಾಹಕ ಸೇವೆ",btnClose:"ಮುಚ್ಚಿ",
-selPickupOpt:"ಪಿಕಪ್ ನಗರ ಆಯ್ಕೆಮಾಡಿ",selDropOpt:"ಡ್ರಾಪ್ ನಗರ ಆಯ್ಕೆಮಾಡಿ"
+selPickupOpt:"ಪಿಕಪ್ ನಗರ ಆಯ್ಕೆಮಾಡಿ",selDropOpt:"ಡ್ರಾಪ್ ನಗರ ಆಯ್ಕೆಮಾಡಿ",
+copyright:"© 2026 TRIP ONE WAY CABS. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
 },
 ml:{
 navTariff:"നിരക്കുകൾ",navCalc:"നിരക്ക് കാൽക്കുലേറ്റർ",navRoutes:"പ്രധാന റൂട്ടുകൾ",navReviews:"അഭിപ്രായങ്ങൾ",navFaq:"ചോദ്യങ്ങൾ",navOffice:"ഓഫീസ്",
@@ -1070,26 +1183,53 @@ hl1:"24/7 കസ്റ്റമർ സപ്പോർട്ട്",hl2:"ഡോ�
 bookTitle:"ക്യാബ് ബുക്ക് ചെയ്യുക",bookSub:"യാത്രാ വിവരങ്ങൾ നൽകി Book Now അമർത്തുക.",
 tripOneWay:"വൺ-വേ ഡ്രോപ്പ്",tripRound:"റൗണ്ട് ട്രിപ്പ്",
 lblPickup:"പിക്കപ്പ് നഗരം *",lblDrop:"ഡ്രോപ്പ് നഗരം *",lblLandmark:"പിക്കപ്പ് സ്ഥലം / ലാൻഡ്‌മാർക്ക് (ഓപ്ഷണൽ)",
+phLandmark:"ഉദാ., ട്രിച്ചി എയർപോർട്ട്, അണ്ണാ നഗർ",
 lblDate:"പിക്കപ്പ് തീയതി *",lblTime:"പിക്കപ്പ് സമയം *",lblReturnDate:"മടക്ക തീയതി *",
-lblVehicle:"വാഹനം തിരഞ്ഞെടുക്കുക *",lblName:"നിങ്ങളുടെ പേര് (ഓപ്ഷണൽ)",lblPhone:"മൊബൈൽ നമ്പർ *",
+lblVehicle:"വാഹനം തിരഞ്ഞെടുക്കുക *",lblName:"നിങ്ങളുടെ പേര് (ഓപ്ഷണൽ)",phName:"നിങ്ങളുടെ പേര് നൽകുക",
+lblPhone:"മൊബൈൽ നമ്പർ *",phPhone:"ഉദാ., 9876543210",
 btnBookNow:"ഇപ്പോൾ ബുക്ക് ചെയ്യുക →",bookNote:"മുൻകൂർ പണമടയ്ക്കേണ്ടതില്ല. ഞങ്ങളുടെ 24/7 ടീം ഉടൻ വിളിച്ചോ WhatsApp വഴിയോ സ്ഥിരീകരിക്കും.",
-confirmTitle:"ബുക്കിംഗ് അഭ്യർത്ഥന അയച്ചു!",btnBookAnother:"മറ്റൊരു യാത്ര ബുക്ക് ചെയ്യുക",
+confirmTitle:"ബുക്കിംഗ് അഭ്യർത്ഥന അയച്ചു!",btnWa:"WhatsApp",btnSms:"SMS അയക്കുക",btnEmail:"ഇമെയിൽ",btnBookAnother:"മറ്റൊരു യാത്ര ബുക്ക് ചെയ്യുക",
+confirmEmailed:"നിങ്ങളുടെ അഭ്യർത്ഥന ഞങ്ങളുടെ 24/7 ഡെസ്കിലേക്ക് ഇമെയിൽ ചെയ്തിട്ടുണ്ട്! ഉടനടി ബന്ധപ്പെടാൻ താഴെ ടാപ്പ് ചെയ്യുക:",
+confirmReady:"ബുക്കിംഗ് വിവരങ്ങൾ തയ്യാറാണ്. WhatsApp, SMS അല്ലെങ്കിൽ കോൾ വഴി ബന്ധപ്പെടുക:",
 tc1Title:"ഉടനടി ക്യാബ് സപ്പോർട്ട്",tc1Sub:"എപ്പോൾ വേണമെങ്കിലും 9585951177 വിളിക്കാം",
-tc2Title:"തമിഴ്‌നാട്, പോണ്ടിച്ചേരി മുതലായവ",tc2Sub:"ട്രിച്ചി, ചെന്നൈ, മധുര, ബെംഗളൂരു & കൂടുതൽ",
+tc2Head:"50+ നഗരങ്ങൾ",tc2Title:"തമിഴ്‌നാട്, പോണ്ടിച്ചേരി മുതലായവ",tc2Sub:"ട്രിച്ചി, ചെന്നൈ, മധുര, ബെംഗളൂരു & കൂടുതൽ",
 tc3Head:"പരിശോധിച്ച",tc3Title:"പരിചയസമ്പന്നരായ ഡ്രൈവർമാർ",tc3Sub:"ഹൈവേ & ഹിൽ-റൂട്ട് വിദഗ്ധർ",
 tc4Head:"പൂജ്യം",tc4Title:"റിട്ടേൺ ചാർജ് ഇല്ല",tc4Sub:"വൺ-വേ ദൂരത്തിന് മാത്രം പണം നൽകുക",
 tariffTitle:"ഔട്ട്‌സ്റ്റേഷൻ ടാക്സി നിരക്കുകൾ",tariffSub:"24/7 യാത്രയ്ക്ക് കുറഞ്ഞ Sedan & SUV നിരക്കുകൾ. ടോൾ, പെർമിറ്റ്, പാർക്കിംഗ് അധികം.",
-offerPill:"പ്രത്യേക ഓഫർ",offerTitle:"കിലോമീറ്ററിന് ₹1 കിഴിവ്",offerSub:"എല്ലാ വൺ-വേ & റൗണ്ട് ട്രിപ്പുകൾക്കും ബാധകം",offerShort:"₹1/കി.മീ കിഴിവ്",
+offerPill:"പ്രത്യേക ഓഫർ",offerTitle:"കിലോമീറ്ററിന് ₹1 കിഴിവ്",offerSub:"എല്ലാ വൺ-വേ & റൗണ്ട് ട്രിപ്പുകൾക്കും ബാധകം",offerShort:"₹1/കി.മീ കിഴിവ്",offerBadge:"ഓഫർ",perKm:"/ കി.മീ",
 tagOneWay:"വൺ-വേ ഡ്രോപ്പ്",tagRound:"റൗണ്ട് ട്രിപ്പ്",
 tMinBill:"കുറഞ്ഞ ബില്ലിംഗ്",tDriverAllow:"ഡ്രൈവർ അലവൻസ്",tSeating:"സീറ്റിംഗ്",tLuggage:"ലഗേജ്",
+min250Day:"250 കി.മീ / ദിവസം",allow500Day:"₹500 / ദിവസം",seat4:"4 + ഡ്രൈവർ",seat6:"6 / 7 + ഡ്രൈവർ",lug2:"2 വലിയ ബാഗുകൾ",lug4:"4 വലിയ ബാഗുകൾ",
 selSedan:"Sedan തിരഞ്ഞെടുക്കുക",selSuv:"SUV തിരഞ്ഞെടുക്കുക",sel2Sedan:"2-വേ Sedan തിരഞ്ഞെടുക്കുക",sel2Suv:"2-വേ SUV തിരഞ്ഞെടുക്കുക",
 calcTitle:"തൽക്ഷണ നിരക്ക് കാൽക്കുലേറ്റർ",calcSub:"അടിസ്ഥാന നിരക്ക് കണക്കാക്കുക. ടോൾ, പെർമിറ്റ്, പാർക്കിംഗ് അധികം.",
-cTripType:"യാത്രയുടെ തരം",cVehType:"വാഹനത്തിന്റെ തരം",cDist:"ഏകദേശ ദൂരം (കി.മീ)",cDays:"ദിവസങ്ങളുടെ എണ്ണം",
+cTripType:"യാത്രയുടെ തരം",cOptOneWay:"വൺ-വേ (കുറഞ്ഞത് 130 കി.മീ)",cOptTwoWay:"റൗണ്ട് ട്രിപ്പ് (ദിവസം കുറഞ്ഞത് 250 കി.മീ)",
+cVehType:"വാഹനത്തിന്റെ തരം",cVehSedan:"Sedan",cVehSuv:"SUV",
+cDist:"ഏകദേശ ദൂരം (കി.മീ)",cDays:"ദിവസങ്ങളുടെ എണ്ണം",
 cNote:"റൗണ്ട് ട്രിപ്പിന് ദിവസം കുറഞ്ഞത് 250 കി.മീ. ടോൾ, പെർമിറ്റ്, പാർക്കിംഗ് അധികം.",
 cEstBase:"ഏകദേശ അടിസ്ഥാന നിരക്ക്",cProceed:"ബുക്കിംഗിലേക്ക് തുടരുക",
+minAppliedFmt:"{min} കി.മീ കുറഞ്ഞ പരിധി ബാധകം",
+bdRoundFmt:"{billed} കി.മീ ബിൽ ({min} കി.മീ കുറഞ്ഞത് · {days} × 250 കി.മീ/ദിവസം) × ₹{rate}/കി.മീ + ₹{allow} ഡ്രൈവർ അലവൻസ്",
+bdOneWayFmt:"{billed} കി.മീ ബിൽ ({note}) × ₹{rate}/കി.മീ + ₹{allow} ഡ്രൈവർ അലവൻസ്",
+bdAboveMin:"130 കി.മീ-ന് മുകളിൽ",bd130Min:"130 കി.മീ കുറഞ്ഞത്",
+prevOneWayFmt:"ഏകദേശം {km} കി.മീ · അടിസ്ഥാന നിരക്ക് ~₹{est} + ടോൾ/പെർമിറ്റ്",
+prevRoundFmt:"ഏകദേശം ~{rKm} കി.മീ റൗണ്ട് ട്രിപ്പ് · നിരക്ക് ₹{est} മുതൽ",
 routesTitle:"പ്രധാന വൺ-വേ റൂട്ടുകൾ",routesSub:"പിക്കപ്പ്, ഡ്രോപ്പ് നഗരങ്ങൾ പൂരിപ്പിക്കാൻ റൂട്ട് തിരഞ്ഞെടുക്കുക.",
-routeBookBtn:"ബുക്ക്",routesNote:"*130 കി.മീ കുറഞ്ഞ ദൂരം അടിസ്ഥാനമാക്കിയുള്ള ഏകദേശ നിരക്ക്. ടോൾ, പെർമിറ്റ്, പാർക്കിംഗ് അധികം.",
+routeBookBtn:"ബുക്ക്",
+approx460:"ഏകദേശം 460 കി.മീ",approx505:"ഏകദേശം 505 കി.മീ",approx175:"ഏകദേശം 175 കി.മീ",approx115:"ഏകദേശം 115 കി.മീ",approx420:"ഏകദേശം 420 കി.മീ",approx340:"ഏകദേശം 340 കി.മീ",
+fareRoute1:"Sedan ₹7,300 · SUV ₹9,600",fareRoute2:"Sedan ₹7,975 · SUV ₹10,500",fareRoute3:"Sedan ₹3,025 · SUV ₹3,900",
+fareRoute4:"Sedan ₹2,350* · SUV ₹3,000*",fareRoute5:"Sedan ₹6,700 · SUV ₹8,800",fareRoute6:"Sedan ₹5,500 · SUV ₹7,200",
+routesNote:"*130 കി.മീ കുറഞ്ഞ ദൂരം അടിസ്ഥാനമാക്കിയുള്ള ഏകദേശ നിരക്ക്. ടോൾ, പെർമിറ്റ്, പാർക്കിംഗ് അധികം.",
 reviewsTitle:"യാത്രക്കാരുടെ അഭിപ്രായങ്ങൾ",reviewsSub:"തമിഴ്‌നാട്ടിലേക്കും സമീപ റൂട്ടുകളിലേക്കും യാത്ര ചെയ്തവരുടെ അനുഭവങ്ങൾ.",
+rev1Text:"\"ചെന്നൈ വിമാനത്താവളത്തിൽ നിന്ന് മധുരയിലേക്ക് അതിരാവിലെ Sedan ബുക്ക് ചെയ്തു. ഡ്രൈവർ 15 മിനിറ്റ് മുമ്പേ എത്തി, കാർ വൃത്തിയുള്ളതായിരുന്നു.\"",rev1Name:"കാർത്തിക് സുബ്രഹ്മണ്യൻ",rev1Meta:"വൺ-വേ · Sedan",
+rev2Text:"\"അർദ്ധരാത്രിയിലും WhatsApp-ൽ വേഗത്തിലുള്ള മറുപടി ലഭിച്ചു. ട്രിച്ചിയിൽ നിന്ന് ബെംഗളൂരുവിലേക്ക് കുടുംബ യാത്രയ്ക്ക് Innova എടുത്തു.\"",rev2Name:"പ്രിയ ദർശിനി",rev2Meta:"വൺ-വേ · SUV",
+rev3Text:"\"മടക്ക നിരക്കില്ലാത്ത വ്യക്തമായ നിരക്ക്. കോയമ്പത്തൂരിനും സേലത്തിനും ഇടയിൽ രണ്ടുതവണ യാത്ര ചെയ്തു.\"",rev3Name:"സെന്തിൽ നാഥൻ",rev3Meta:"വൺ-വേ · Sedan",
+rev4Text:"\"ട്രിച്ചി കൈലാഷ് നഗറിൽ നിന്ന് ചെന്നൈയിലേക്ക് അടിയന്തര യാത്ര ആവശ്യമായിരുന്നു. Etios കൃത്യസമയത്ത് എത്തി.\"",rev4Name:"അരവിന്ദ് രാജ്",rev4Meta:"വൺ-വേ · Sedan",
+rev5Text:"\"രാമേശ്വരം ക്ഷേത്ര യാത്രയ്ക്ക് Ertiga ബുക്ക് ചെയ്തു. സമാധാനപരമായ ഡ്രൈവിംഗും ടോൾ വിവരങ്ങളുടെ വ്യക്തമായ വിശദീകരണവും.\"",rev5Name:"മീനാക്ഷി സുന്ദരം",rev5Meta:"വൺ-വേ · SUV",
+rev6Text:"\"ബുക്ക് ചെയ്യുന്നതിന് മുമ്പ് കാൽക്കുലേറ്റർ ഉപയോഗിച്ചു; അവസാന കണക്ക് വളരെ വ്യക്തമായിരുന്നു.\"",rev6Name:"ദീപക് കൃഷ്ണൻ",rev6Meta:"വൺ-വേ · Sedan",
+rev7Text:"\"ഡിണ്ടിഗലിൽ നിന്ന് പുലർച്ചെ 4:30-ന് കാലതാമസമില്ലാതെ പിക്കപ്പ് ലഭിച്ചു. ചെന്നൈ വരെ സുഖകരമായ യാത്ര.\"",rev7Name:"രമേഷ് കണ്ണൻ",rev7Meta:"വൺ-വേ · Sedan",
+rev8Text:"\"മധുരയിൽ നിന്ന് കൊടൈക്കനാൽ വാരാന്ത്യ യാത്രയ്ക്ക് SUV എടുത്തു. ഘാട്ട് പാതയിൽ സുരക്ഷിത യാത്ര.\"",rev8Name:"നിത്യ പ്രിയ",rev8Meta:"ഔട്ട്‌സ്റ്റേഷൻ · SUV",
+rev9Text:"\"തഞ്ചാവൂരിൽ നിന്ന് പോണ്ടിച്ചേരിയിലേക്ക് വൺ-വേ Dzire ബുക്ക് ചെയ്തു. വേഗത്തിലുള്ള ക്രമീകരണവും നല്ല റൂട്ട് പരിചയവും.\"",rev9Name:"വിജയ് മുരളി",rev9Meta:"വൺ-വേ · Sedan",
+rev10Text:"\"കോയമ്പത്തൂരിൽ നിന്ന് ഊട്ടിയിലേക്ക് രണ്ട് ദിവസത്തെ റൗണ്ട് ട്രിപ്പ് ക്യാബ് ബുക്ക് ചെയ്തു. ദൈനംദിന കി.മീ നിബന്ധനകൾ വ്യക്തമായിരുന്നു.\"",rev10Name:"ഗായത്രി സുന്ദർ",rev10Meta:"റൗണ്ട് ട്രിപ്പ് · Sedan",
 faqTitle:"പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ",faqSub:"വൺ-വേ ബില്ലിംഗും ക്യാബ് സ്ഥിരീകരണവും സംബന്ധിച്ച ഉത്തരങ്ങൾ.",
 faq1Q:"വൺ-വേ ഡ്രോപ്പ് ടാക്സി നിരക്ക് എങ്ങനെയാണ് കണക്കാക്കുന്നത്?",faq1A:"പിക്കപ്പ് മുതൽ ഡ്രോപ്പ് വരെയുള്ള ദൂരത്തിന് (കുറഞ്ഞത് 130 കി.മീ) മാത്രമുള്ള നിരക്കും ഒരു ഡ്രൈവർ അലവൻസും മാത്രമാണ് ഈടാക്കുന്നത്.",
 faq2Q:"24/7 എയർപോർട്ട്, റെയിൽവേ സ്റ്റേഷൻ പിക്കപ്പ് ലഭ്യമാണോ?",faq2A:"അതെ, ട്രിച്ചി, ചെന്നൈ, മധുര വിമാനത്താവളങ്ങളിലേക്കും എല്ലാ പ്രധാന സ്റ്റേഷനുകളിലേക്കും 24/7 സേവനം ലഭ്യമാണ്.",
@@ -1099,7 +1239,8 @@ faq5Q:"ബുക്കിംഗിന് ശേഷം യാത്ര മാറ�
 officeTitle:"ഞങ്ങളുടെ ഓഫീസ്",officeMapBtn:"📍 ഗൂഗിൾ മാപ്സിൽ തുറക്കുക",
 footerAbout:"തമിഴ്‌നാട്ടിലേക്കും സമീപ നഗരങ്ങളിലേക്കും 24/7 ഔട്ട്‌സ്റ്റേഷൻ ഡ്രോപ്പ് ടാക്സി സേവനം. ടോൾ, പെർമിറ്റ്, പാർക്കിംഗ് അധികം.",
 footerLinks:"പ്രധാന ലിങ്കുകൾ",footerSupport:"24/7 കസ്റ്റമർ സർവീസ്",btnClose:"അടയ്ക്കുക",
-selPickupOpt:"പിക്കപ്പ് നഗരം തിരഞ്ഞെടുക്കുക",selDropOpt:"ഡ്രോപ്പ് നഗരം തിരഞ്ഞെടുക്കുക"
+selPickupOpt:"പിക്കപ്പ് നഗരം തിരഞ്ഞെടുക്കുക",selDropOpt:"ഡ്രോപ്പ് നഗരം തിരഞ്ഞെടുക്കുക",
+copyright:"© 2026 TRIP ONE WAY CABS. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം."
 },
 te:{
 navTariff:"టారిఫ్",navCalc:"ఛార్జీ కాలిక్యులేటర్",navRoutes:"ప్రముఖ రూట్లు",navReviews:"సమీక్షలు",navFaq:"ప్రశ్నలు",navOffice:"కార్యాలయం",
@@ -1113,52 +1254,97 @@ hl1:"24/7 కస్టమర్ సపోర్ట్",hl2:"డోర్‌స�
 bookTitle:"మీ క్యాబ్ బుక్ చేయండి",bookSub:"ప్రయాణ వివరాలు నమోదు చేసి Book Now నొక్కండి.",
 tripOneWay:"వన్-వే డ్రాప్",tripRound:"రౌండ్ ట్రిప్",
 lblPickup:"పికప్ నగరం *",lblDrop:"డ్రాప్ నగరం *",lblLandmark:"పికప్ ప్రాంతం / ల్యాండ్‌మార్క్ (ఐచ్ఛికం)",
+phLandmark:"ఉదా., తిరుచ్చి ఎయిర్‌పోర్ట్, అన్నా నగర్",
 lblDate:"పికప్ తేదీ *",lblTime:"పికప్ సమయం *",lblReturnDate:"తిరుగు ప్రయాణ తేదీ *",
-lblVehicle:"వాహనం ఎంచుకోండి *",lblName:"మీ పేరు (ఐచ్ఛికం)",lblPhone:"మొబైల్ నంబర్ *",
+lblVehicle:"వాహనం ఎంచుకోండి *",lblName:"మీ పేరు (ఐచ్ఛికం)",phName:"మీ పేరు నమోదు చేయండి",
+lblPhone:"మొబైల్ నంబర్ *",phPhone:"ఉదా., 9876543210",
 btnBookNow:"ఇప్పుడే బుక్ చేయండి →",bookNote:"ముందస్తు చెల్లింపు అవసరం లేదు. మా 24/7 బృందం త్వరలోనే కాల్/WhatsApp ద్వారా నిర్ధారిస్తుంది.",
-confirmTitle:"బుకింగ్ అభ్యర్థన పంపబడింది!",btnBookAnother:"మరొక ప్రయాణం బుక్ చేయండి",
+confirmTitle:"బుకింగ్ అభ్యర్థన పంపబడింది!",btnWa:"WhatsApp",btnSms:"SMS పంపండి",btnEmail:"ఇమెయిల్",btnBookAnother:"మరొక ప్రయాణం బుక్ చేయండి",
+confirmEmailed:"మీ అభ్యర్థన మా 24/7 డెస్క్‌కు ఇమెయిల్ చేయబడింది! తక్షణ సహాయం కోసం క్రింద నొక్కండి:",
+confirmReady:"మీ బుకింగ్ వివరాలు సిద్ధంగా ఉన్నాయి. WhatsApp, SMS లేదా కాల్ ద్వారా సంప్రదించండి:",
 tc1Title:"తక్షణ క్యాబ్ సపోర్ట్",tc1Sub:"ఎప్పుడైనా 9585951177 కి కాల్ లేదా WhatsApp చేయండి",
-tc2Title:"తమిళనాడు, పాండిచ్చేరి మొదలైనవి",tc2Sub:"తిరుచ్చి, చెన్నై, మధురై, బెంగళూరు & మరిన్ని",
+tc2Head:"50+ నగరాలు",tc2Title:"తమిళనాడు, పాండిచ్చేరి మొదలైనవి",tc2Sub:"తిరుచ్చి, చెన్నై, మధురై, బెంగళూరు & మరిన్ని",
 tc3Head:"ధృవీకరించబడిన",tc3Title:"అనుభవజ్ఞులైన డ్రైవర్లు",tc3Sub:"హైవే & ఘాట్ రోడ్ నిపుణులైన డ్రైవర్లు",
 tc4Head:"సున్నా",tc4Title:"రిటర్న్ ఛార్జీలు లేవు",tc4Sub:"వన్-వే దూరానికి మాత్రమే చెల్లించండి",
 tariffTitle:"అవుట్‌స్టేషన్ ట్యాక్సీ టారిఫ్",tariffSub:"24/7 ప్రయాణానికి సరసమైన Sedan & SUV ధరలు. టోల్, పర్మిట్, పార్కింగ్ అదనం.",
-offerPill:"ప్రత్యేక ఆఫర్",offerTitle:"కి.మీ కి ₹1 తగ్గింపు",offerSub:"అన్ని వన్-వే డ్రాప్ & రౌండ్ ట్రిప్‌లకు వర్తిస్తుంది",offerShort:"₹1/కి.మీ తగ్గింపు",
+offerPill:"ప్రత్యేక ఆఫర్",offerTitle:"కి.మీ కి ₹1 తగ్గింపు",offerSub:"అన్ని వన్-వే డ్రాప్ & రౌండ్ ట్రిప్‌లకు వర్తిస్తుంది",offerShort:"₹1/కి.మీ తగ్గింపు",offerBadge:"ఆఫర్",perKm:"/ కి.మీ",
 tagOneWay:"వన్-వే డ్రాప్",tagRound:"రౌండ్ ట్రిప్",
 tMinBill:"కనీస బిల్లింగ్",tDriverAllow:"డ్రైవర్ అలవెన్స్",tSeating:"సీటింగ్",tLuggage:"లగేజీ",
+min250Day:"250 కి.మీ / రోజు",allow500Day:"₹500 / రోజు",seat4:"4 + డ్రైవర్",seat6:"6 / 7 + డ్రైవర్",lug2:"2 పెద్ద బ్యాగులు",lug4:"4 పెద్ద బ్యాగులు",
 selSedan:"Sedan ఎంచుకోండి",selSuv:"SUV ఎంచుకోండి",sel2Sedan:"2-వే Sedan ఎంచుకోండి",sel2Suv:"2-వే SUV ఎంచుకోండి",
 calcTitle:"తక్షణ ఛార్జీ కాలిక్యులేటర్",calcSub:"మీ బేస్ ఛార్జీని అంచనా వేయండి. టోల్, పర్మిట్, పార్కింగ్ అదనం.",
-cTripType:"ప్రయాణ రకం",cVehType:"వాహన రకం",cDist:"అంచనా దూరం (కి.మీ)",cDays:"రోజుల సంఖ్య",
+cTripType:"ప్రయాణ రకం",cOptOneWay:"వన్-వే (కనీసం 130 కి.మీ)",cOptTwoWay:"రౌండ్ ట్రిప్ (రోజుకు కనీసం 250 కి.మీ)",
+cVehType:"వాహన రకం",cVehSedan:"Sedan",cVehSuv:"SUV",
+cDist:"అంచనా దూరం (కి.మీ)",cDays:"రోజుల సంఖ్య",
 cNote:"రౌండ్ ట్రిప్‌కు రోజుకు కనీసం 250 కి.మీ. టోల్, పర్మిట్, పార్కింగ్ అదనం.",
 cEstBase:"అంచనా బేస్ ఛార్జీ",cProceed:"బుకింగ్‌కు కొనసాగండి",
+minAppliedFmt:"{min} కి.మీ కనీస పరిమితి వర్తింపు",
+bdRoundFmt:"{billed} కి.మీ బిల్ ({min} కి.మీ కనీసం · {days} × 250 కి.మీ/రోజు) × ₹{rate}/కి.మీ + ₹{allow} డ్రైవర్ అలవెన్స్",
+bdOneWayFmt:"{billed} కి.మీ బిల్ ({note}) × ₹{rate}/కి.మీ + ₹{allow} డ్రైవర్ అలవెన్స్",
+bdAboveMin:"130 కి.మీ పైన",bd130Min:"130 కి.మీ కనీసం",
+prevOneWayFmt:"సుమారు {km} కి.మీ · బేస్ ఛార్జీ ~₹{est} + టోల్/పర్మిట్",
+prevRoundFmt:"సుమారు ~{rKm} కి.మీ రౌండ్ ట్రిప్ · ఛార్జీ ₹{est} నుండి",
 routesTitle:"ప్రముఖ వన్-వే రూట్లు",routesSub:"ఫారమ్‌లో నగరాలను నింపడానికి రూట్ ఎంచుకోండి.",
-routeBookBtn:"బుక్",routesNote:"*130 కి.మీ కనీస దూరం ఆధారంగా అంచనా ధర. టోల్, పర్మిట్, పార్కింగ్ అదనం.",
+routeBookBtn:"బుక్",
+approx460:"సుమారు 460 కి.మీ",approx505:"సుమారు 505 కి.మీ",approx175:"సుమారు 175 కి.మీ",approx115:"సుమారు 115 కి.మీ",approx420:"సుమారు 420 కి.మీ",approx340:"సుమారు 340 కి.మీ",
+fareRoute1:"Sedan ₹7,300 · SUV ₹9,600",fareRoute2:"Sedan ₹7,975 · SUV ₹10,500",fareRoute3:"Sedan ₹3,025 · SUV ₹3,900",
+fareRoute4:"Sedan ₹2,350* · SUV ₹3,000*",fareRoute5:"Sedan ₹6,700 · SUV ₹8,800",fareRoute6:"Sedan ₹5,500 · SUV ₹7,200",
+routesNote:"*130 కి.మీ కనీస దూరం ఆధారంగా అంచనా ధర. టోల్, పర్మిట్, పార్కింగ్ అదనం.",
 reviewsTitle:"మా ప్రయాణికుల అభిప్రాయాలు",reviewsSub:"తమిళనాడు మరియు సమీప రూట్లలో ప్రయాణించిన వారి అనుభవాలు.",
+rev1Text:"\"చెన్నై విమానాశ్రయం నుండి మదురైకి ఉదయం Sedan బుక్ చేశాను. డ్రైవర్ 15 నిమిషాల ముందే వచ్చారు, కారు శుభ్రంగా ఉంది.\"",rev1Name:"కార్తీక్ సుబ్రమణియన్",rev1Meta:"వన్-వే · Sedan",
+rev2Text:"\"అర్ధరాత్రి కూడా WhatsApp లో వేగవంతమైన స్పందన వచ్చింది. తిరుచ్చి నుండి బెంగళూరు కుటుంబ ప్రయాణానికి Innova తీసుకున్నాము.\"",rev2Name:"ప్రియా దర్శిని",rev2Meta:"వన్-వే · SUV",
+rev3Text:"\"అదనపు రిటర్న్ ఛార్జీలు లేని స్పష్టమైన ధర. కోయంబత్తూరు మరియు సేలం మధ్య రెండుసార్లు ప్రయాణించాము.\"",rev3Name:"సెంథిల్ నాథన్",rev3Meta:"వన్-వే · Sedan",
+rev4Text:"\"తిరుచ్చి కైలాష్ నగర్ నుండి చెన్నైకి అత్యవసర డ్రాప్ అవసరమైంది. Etios సమయానికి వచ్చింది.\"",rev4Name:"అరవింద్ రాజ్",rev4Meta:"వన్-వే · Sedan",
+rev5Text:"\"రామేశ్వరం ఆలయ సందర్శనకు Ertiga బుక్ చేశాము. ప్రశాంతమైన డ్రైవింగ్ మరియు టోల్ వివరాల స్పష్టత.\"",rev5Name:"మీనాక్షి సుందరం",rev5Meta:"వన్-వే · SUV",
+rev6Text:"\"బుకింగ్ ముందు కాలిక్యులేటర్ చూశాను; తుది లెక్క చాలా స్పష్టంగా ఉంది.\"",rev6Name:"దీపక్ కృష్ణన్",rev6Meta:"వన్-వే · Sedan",
+rev7Text:"\"దిండిగల్ నుండి ఉదయం 4:30 కి ఆలస్యం లేకుండా పికప్ లభించింది. చెన్నై వరకు సౌకర్యవంతమైన ప్రయాణం.\"",rev7Name:"రమేష్ కన్నన్",rev7Meta:"వన్-వే · Sedan",
+rev8Text:"\"మదురై నుండి కొడైకెనాల్ వీకెండ్ ట్రిప్ కోసం SUV తీసుకున్నాము. ఘాట్ రోడ్‌లో సురక్షిత ప్రయాణం.\"",rev8Name:"నిత్య ప్రియ",rev8Meta:"అవుట్‌స్టేషన్ · SUV",
+rev9Text:"\"తంజావూరు నుండి పాండిచ్చేరికి వన్-వే Dzire బుక్ చేశాను. త్వరిత ఏర్పాట్లు మరియు మంచి రూట్ అవగాహన.\"",rev9Name:"విజయ్ మురళి",rev9Meta:"వన్-వే · Sedan",
+rev10Text:"\"కోయంబత్తూరు నుండి ఊటీకి రెండు రోజుల రౌండ్ ట్రిప్ క్యాబ్ బుక్ చేశాము. రోజువారీ కి.మీ నియమాలు స్పష్టంగా ఉన్నాయి.\"",rev10Name:"గాయత్రి సుందర్",rev10Meta:"రౌండ్ ట్రిప్ · Sedan",
 faqTitle:"తరచుగా అడిగే ప్రశ్నలు",faqSub:"వన్-వే బిల్లింగ్ మరియు క్యాబ్ నిర్ధారణ గురించి సమాధానాలు.",
 faq1Q:"వన్-వే డ్రాప్ ట్యాక్సీ ఛార్జీ ఎలా లెక్కించబడుతుంది?",faq1A:"పికప్ నుండి డ్రాప్ దూరానికి (కనీసం 130 కి.మీ) మాత్రమే ఛార్జీ మరియు ఒక డ్రైవర్ అలవెన్స్ ఉంటుంది. టోల్, పర్మిట్, పార్కింగ్ అదనం.",
-faq2Q:"24/7 ఎయిర్‌పోర్ట్ మరియు రైల్వే స్టేషన్ పికప్ అందుబాటులో ఉందా?",faq2A:"అవును, తిరుచ్చి, చెన్నై, మధురై విమానాశ్రయాలు మరియు అన్ని ప్రధాన స్టేషన్లకు 24/7 సేవ అందుబాటులో ఉంది.",
+faq2Q:"24/7 ఎయిర్‌పోర్ట్ మరియు రైల్వే స్టేషన్ పికప్ అందుబాటులో ఉందా?",faq2A:"అవును, తిరుచ్చి, చెన్నై, మదురై విమానాశ్రయాలు మరియు అన్ని ప్రధాన స్టేషన్లకు 24/7 సేవ అందుబాటులో ఉంది.",
 faq3Q:"డ్రైవర్ మరియు కారు వివరాలు ఎప్పుడు అందుతాయి?",faq3A:"బుకింగ్ తర్వాత మా 24/7 బృందం నిర్ధారిస్తుంది మరియు పికప్‌కు 2-3 గంటల ముందు SMS/WhatsApp ద్వారా వివరాలు పంపుతుంది.",
-faq4Q:"ఊటీ, కొడైకెనాల్, మున్నార్‌కు హిల్-స్టేషన్ ఛార్జీ ఉంటుందా?",faq4A:"అవును, కొండ ప్రాంత ప్రయాణాలకు ప్రామాణిక హిల్ అలవెన్స్ మరియు రాష్ట్ర ప్రవేశ పర్మిట్ ఛార్జీలు వర్తించవచ్చు.",
+faq4Q:"ఊటీ, కొడైకెనాల్, మున్నార్‌కు హిల్-స్టೇಷನ್ ఛార్జీ ఉంటుందా?",faq4A:"అవును, కొండ ప్రాంత ప్రయాణాలకు ప్రామాణిక హిల్ అలవెన్స్ మరియు రాష్ట్ర ప్రవేశ పర్మిట్ ఛార్జీలు వర్తించవచ్చు.",
 faq5Q:"బుకింగ్ తర్వాత సమయాన్ని మార్చవచ్చా లేదా రద్దు చేయవచ్చా?",faq5A:"అవును, ముందస్తు చెల్లింపు లేనందున 9585951177 కి కాల్ లేదా WhatsApp చేసి ఎప్పుడైనా మార్చుకోవచ్చు.",
 officeTitle:"మా కార్యాలయం",officeMapBtn:"📍 గూగుల్ మ్యాప్స్‌లో తెరవండి",
-footerAbout:"తమిళనాడు మరియు సమీప నగరాలకు 24/7 అవుట్‌స్టేషన్ డ్రాప్ ట్యాక్సీ సేవ. టోల్, పర్మిట్, పార్కింగ్ అదనం.",
+footerAbout:"తమిళనాడు మరియు సమీప నగరాలకు 24/7 అవుట్‌స్టేషన్ డ్రాప్ ట్యాక్ಸಿ సేవ. టోల్, పర్మిట్, పార్కింగ్ అదనం.",
 footerLinks:"త్వరిత లింకులు",footerSupport:"24/7 కస్టమర్ సర్వీస్",btnClose:"మూసివేయండి",
-selPickupOpt:"పికప్ నగరం ఎంచుకోండి",selDropOpt:"డ్రాప్ నగరం ఎంచుకోండి"
+selPickupOpt:"పికప్ నగరం ఎంచుకోండి",selDropOpt:"డ్రాప్ నగరం ఎంచుకోండి",
+copyright:"© 2026 TRIP ONE WAY CABS. అన్ని హక్కులు ప్రత్యేకించబడినవి."
 }
 };
 
+let currentLang="en";
+let lastEmailSent=false;
+
+function fmt(tpl,vars){
+return String(tpl||"").replace(/\{(\w+)\}/g,(_,k)=>vars[k]!==undefined?vars[k]:"");
+}
+
 function applyLanguage(lang){
 const dict=i18n[lang]||i18n.en;
-document.documentElement.lang=lang;
+currentLang=dict===i18n.en?"en":lang;
+document.documentElement.lang=currentLang;
 document.querySelectorAll("[data-i18n]").forEach(el=>{
 const key=el.getAttribute("data-i18n");
 if(dict[key])el.textContent=dict[key];
+});
+document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+const key=el.getAttribute("data-i18n-placeholder");
+if(dict[key])el.setAttribute("placeholder",dict[key]);
 });
 if($("heroHeading")&&dict.heroHeading)$("heroHeading").innerHTML=dict.heroHeading;
 const pDef=$("pickup")&&$("pickup").options[0];
 if(pDef&&dict.selPickupOpt)pDef.textContent=dict.selPickupOpt;
 const dDef=$("drop")&&$("drop").options[0];
 if(dDef&&dict.selDropOpt)dDef.textContent=dict.selDropOpt;
-try{localStorage.setItem("towc_lang",lang);}catch(_){}
+if($("confirmStatus")&&!$("bookingConfirm").classList.contains("hidden")){
+$("confirmStatus").textContent=lastEmailSent?dict.confirmEmailed:dict.confirmReady;
+}
+updateRoutePreview();
+calculateFare();
+try{localStorage.setItem("towc_lang",currentLang);}catch(_){}
 }
 
 const langSelect=$("langSelect");
@@ -1179,7 +1365,6 @@ el.appendChild(frag);
 };
 populateSelect($("pickup"),"Select Pickup City");
 populateSelect($("drop"),"Select Drop City");
-applyLanguage(savedLang);
 
 const bookingForm=$("bookingForm"),
 getLocalDate=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10),
@@ -1195,16 +1380,17 @@ knownRoutes={};
 pairs.forEach(([a,b,km])=>{knownRoutes[`${a}|${b}`]=km;knownRoutes[`${b}|${a}`]=km});
 
 function updateRoutePreview(){
+const dict=i18n[currentLang]||i18n.en;
 const p=$("pickup").value,d=$("drop").value,round=$("tripType").value==="Two-Way Round Trip",suv=$("cabType").value.startsWith("SUV"),prev=$("routePreview"),txt=$("routePreviewText");
 if(!p||!d||p===d){prev.classList.add("hidden");return}
 const km=knownRoutes[`${p}|${d}`];
 if(!km){prev.classList.add("hidden");return}
 if(!round){
 const est=Math.max(km,130)*(suv?20:15)+400;
-txt.textContent=`Est. ${km} km · Base fare ~₹${est.toLocaleString("en-IN")} + toll/permit`;
+txt.textContent=fmt(dict.prevOneWayFmt,{km:km,est:est.toLocaleString("en-IN")});
 }else{
 const rKm=km*2,est=Math.max(rKm,250)*(suv?19:14)+500;
-txt.textContent=`Est. ~${rKm} km round trip · Base fare from ₹${est.toLocaleString("en-IN")}`;
+txt.textContent=fmt(dict.prevRoundFmt,{rKm:rKm,est:est.toLocaleString("en-IN")});
 }
 prev.classList.remove("hidden");
 }
@@ -1320,6 +1506,7 @@ vehicle_type:data.vehicle
 const requests=[
 fetch(EMAIL_ENDPOINT,{
 method:"POST",
+keepalive:true,
 headers:{"Content-Type":"application/json","Accept":"application/json"},
 body:JSON.stringify(data.payload)
 })
@@ -1328,6 +1515,7 @@ if(WEBHOOK_URL){
 requests.push(fetch(WEBHOOK_URL,{
 method:"POST",
 mode:"no-cors",
+keepalive:true,
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify(data.payload)
 }));
@@ -1338,13 +1526,13 @@ try{
 const [res]=await Promise.allSettled(requests);
 if(res.status==="fulfilled"&&res.value.ok)emailSent=true;
 }catch(_){}
+lastEmailSent=emailSent;
 
 btn.disabled=false;btn.textContent=origLabel;
 
+const dict=i18n[currentLang]||i18n.en;
 $("confirmSummary").textContent=data.summary;
-$("confirmStatus").textContent=emailSent
-?"Your request has been emailed to our 24/7 dispatch desk! For immediate WhatsApp/SMS alert, tap below:"
-:"Your booking summary is ready below. Tap WhatsApp, SMS, or Call to connect with our 24/7 dispatch desk:";
+$("confirmStatus").textContent=emailSent?dict.confirmEmailed:dict.confirmReady;
 $("linkQuickWa").href="https://wa.me/919585951177?"+new URLSearchParams({text:data.fullText}).toString();
 $("linkQuickWa").onclick=function(){return gtag_report_conversion(undefined,{contact_channel:"confirm_whatsapp"});};
 $("linkQuickSms").href=`sms:+919585951177?body=${encodeURIComponent(data.fullText)}`;
@@ -1359,15 +1547,31 @@ $("bookingFormWrap").classList.remove("hidden");
 });
 
 function calculateFare(){
+const dict=i18n[currentLang]||i18n.en;
 const trip=$("calcTrip").value,veh=$("calcVehicle").value,km=Math.max(0,Math.min(10000,Number($("calcKm").value)||0)),
 days=Math.max(1,Math.min(60,Math.floor(Number($("calcDays").value)||1))),round=trip==="twoway";
 $("calcDaysWrap").classList.toggle("hidden",!round);
 const min=round?250*days:130,billed=Math.max(km,min),rate=veh==="suv"?(round?19:20):(round?14:15),
 allow=round?500*days:400,total=billed*rate+allow,badge=$("minAppliedBadge");
-if(km>0&&km<min){badge.textContent=`${min} km minimum applied`;badge.classList.remove("hidden")}else badge.classList.add("hidden");
-const minNote=round?`${min} km minimum (${days} × 250 km/day)`:(km>min?"above 130 km min.":"130 km minimum");
+if(km>0&&km<min){badge.textContent=fmt(dict.minAppliedFmt,{min:min});badge.classList.remove("hidden")}else badge.classList.add("hidden");
 $("estTotal").textContent="₹"+Math.round(total).toLocaleString("en-IN");
-$("estBreakdown").textContent=`${billed.toLocaleString("en-IN")} km billed (${minNote}) × ₹${rate}/km + ₹${allow.toLocaleString("en-IN")} driver allowance`;
+if(round){
+$("estBreakdown").textContent=fmt(dict.bdRoundFmt,{
+billed:billed.toLocaleString("en-IN"),
+min:min,
+days:days,
+rate:rate,
+allow:allow.toLocaleString("en-IN")
+});
+}else{
+const note=km>min?dict.bdAboveMin:dict.bd130Min;
+$("estBreakdown").textContent=fmt(dict.bdOneWayFmt,{
+billed:billed.toLocaleString("en-IN"),
+note:note,
+rate:rate,
+allow:allow.toLocaleString("en-IN")
+});
+}
 }
 ["calcTrip","calcVehicle","calcKm","calcDays"].forEach(id=>$(id).addEventListener("input",calculateFare));
 ["calcTrip","calcVehicle"].forEach(id=>$(id).addEventListener("change",calculateFare));
@@ -1437,7 +1641,7 @@ if(dist<minDist){minDist=dist;closest=i}
 dots.forEach((d,i)=>d.classList.toggle("active",i===closest));
 },{passive:true});
 
-calculateFare();
+applyLanguage(savedLang);
 })();
 </script>
 
@@ -1449,7 +1653,7 @@ Tawk_API.customStyle={
     mobile:{
       position:'br',
       xOffset:10,
-      yOffset:78
+      yOffset:124
     }
   }
 };
@@ -1461,7 +1665,7 @@ function syncTawkMobileOffset(){
       var isFullChat=parseInt(cs.height,10)>200;
       if(isMob && !isFullChat){
         el.classList.add('tawk-mobile-lift');
-        el.style.setProperty('bottom','78px','important');
+        el.style.setProperty('bottom','124px','important');
         el.style.setProperty('right','10px','important');
       }else{
         el.classList.remove('tawk-mobile-lift');
