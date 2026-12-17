@@ -925,8 +925,8 @@ referrerpolicy="no-referrer-when-downgrade">
 <script>
 (()=>{
 "use strict";
-const EMAIL_ENDPOINT="https://formsubmit.co/ajax/triponewaycabs@gmail.com";
-const WEBHOOK_URL="https://script.google.com/macros/s/AKfycby4qOFZRgHaQ6KxJr7CA20ukUfYv5IB88PKYgUZa98Kd_ILc5KJkI2tYoa2a4OEQ-4L/exec";
+const EMAIL_ENDPOINT=""; // Disabled FormSubmit so Google Apps Script handles email + Telegram cleanly
+const WEBHOOK_URL="https://script.google.com/macros/s/AKfycbxW_B8kjtZKQMyZ-uRXACfyT5tDB0YGNqNfbLBVCeM38tc7hpXlBec9c1m8v5L_LF5ovw/exec";
 const TELEGRAM_BOT_TOKEN="";
 const TELEGRAM_CHAT_ID="8971065331";
 const $=id=>document.getElementById(id);
@@ -1210,20 +1210,34 @@ fullText:"New Booking Request - TRIP ONE WAY CABS\n\n"+summary+"\n\nPlease confi
 
 function dispatchBookingBackground(data){
 const controller=typeof AbortController!=="undefined"?new AbortController():null;
-const timeoutId=controller?setTimeout(()=>controller.abort(),2500):null;
+const timeoutId=controller?setTimeout(()=>controller.abort(),5000):null;
 const requests=[];
+
 if(WEBHOOK_URL){
-requests.push(fetch(WEBHOOK_URL,{
+const scriptPayload=Object.assign({},data.payload,{
+name:data.payload.Customer_Name,
+phone:data.payload.Customer_Mobile,
+from:data.payload.Pickup_City,
+to:data.payload.Drop_City
+});
+
+requests.push(
+fetch(WEBHOOK_URL,{
 method:"POST",
 mode:"no-cors",
 keepalive:true,
 signal:controller?controller.signal:undefined,
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify(data.payload)
-}));
+headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify(scriptPayload)
+}).then(()=>{
+$("confirmStatus").textContent=confirmEmailedMsg;
+}).catch(()=>{})
+);
 }
+
 if(EMAIL_ENDPOINT){
-requests.push(fetch(EMAIL_ENDPOINT,{
+requests.push(
+fetch(EMAIL_ENDPOINT,{
 method:"POST",
 keepalive:true,
 signal:controller?controller.signal:undefined,
@@ -1232,11 +1246,14 @@ body:JSON.stringify(data.payload)
 }).then(r=>{
 if(r&&r.ok)$("confirmStatus").textContent=confirmEmailedMsg;
 return r;
-}).catch(()=>{}));
+}).catch(()=>{})
+);
 }
+
 if(TELEGRAM_BOT_TOKEN&&TELEGRAM_CHAT_ID){
 requests.push(sendTelegramNotification(data.fullText));
 }
+
 Promise.allSettled(requests).finally(()=>{
 if(timeoutId)clearTimeout(timeoutId);
 });
@@ -1442,4 +1459,3 @@ calculateFare();
 </script>
 </body>
 </html>
-
