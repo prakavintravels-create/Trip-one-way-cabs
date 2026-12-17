@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ rgba(7,16,41,.1<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -235,7 +235,28 @@ input:focus,select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0
 .confirm-badge{width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--white);font-size:22px;font-weight:900;display:grid;place-items:center;margin:0 auto 10px}
 .confirm-box h3{color:#14532d;font-size:19px;font-weight:800;margin-bottom:4px}
 .confirm-box p{font-size:13.5px;color:#166534;margin-bottom:14px}
-.confirm-summary{background:var(--white);border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;text-align:left;font-size:13px;color:var(--ink);white-space:pre-line;margin-bottom:14px}
+.corp-bill{background:#fff;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;text-align:left;margin:14px 0 16px;box-shadow:0 6px 18px rgba(7,16,41,.08)}
+.corp-bill-head{background:linear-gradient(135deg,#071029,#0e1d44);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px solid #fbbf24}
+.corp-bill-brand{display:flex;align-items:center;gap:10px}
+.corp-bill-brand svg{width:44px;height:30px;flex-shrink:0}
+.corp-bill-brand strong{display:block;font-size:13.5px;letter-spacing:.4px;color:#facc15}
+.corp-bill-brand small{font-size:11px;color:#cbd5e1}
+.corp-bill-tag{text-align:right;font-size:11px;line-height:1.35;color:#e2e8f0}
+.corp-bill-tag b{display:inline-block;background:#fbbf24;color:#071029;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:900;letter-spacing:.4px;margin-bottom:3px}
+.corp-bill-ribbon{display:grid;grid-template-columns:1fr 1fr;font-size:11px;font-weight:900;letter-spacing:.5px;text-align:center}
+.corp-bill-ribbon span:first-child{background:#071029;color:#fff;padding:7px 8px}
+.corp-bill-ribbon span:last-child{background:#fbbf24;color:#071029;padding:7px 8px}
+.corp-bill-body{padding:12px 14px}
+.corp-bill-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:12px;padding-bottom:10px;border-bottom:1px dashed #cbd5e1;margin-bottom:10px}
+.corp-bill-grid span{display:block;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.corp-bill-grid strong{color:#0b132b;font-size:12.5px}
+.corp-bill-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.corp-bill-table th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:#64748b;padding:0 0 6px;border-bottom:1px solid #e2e8f0}
+.corp-bill-table th:last-child,.corp-bill-table td:last-child{text-align:right}
+.corp-bill-table td{padding:6px 0;border-bottom:1px dashed #e2e8f0;color:#0b132b}
+.corp-bill-table tr.corp-total td{border-bottom:0;border-top:2px solid #071029;padding:8px 10px;font-weight:900;font-size:14px;color:#fff;background:#071029}
+.corp-bill-table tr.corp-total td:last-child{color:#facc15}
+.corp-bill-foot{background:#f8fafc;border-top:1px solid #e2e8f0;padding:8px 14px;font-size:11px;color:#475569;line-height:1.45;text-align:center}
 .quick-channels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
 .quick-channels .btn{padding:10px 8px;font-size:12.5px}
 .btn-reset{background:transparent;border:1px solid #cbd5e1;color:var(--muted);width:100%;padding:9px;font-size:12.5px}
@@ -398,7 +419,6 @@ footer{padding-right:16px;padding-bottom:168px}
 .floating-offer-icon{width:19px;height:19px;font-size:10.5px}
 .floatbar{right:8px;left:8px;bottom:8px;z-index:40;flex-direction:row;background:rgba(4,9,24,.96);backdrop-filter:blur(8px);padding:8px;border:1px solid rgba(251,191,36,.42);border-radius:16px;gap:6px;min-width:0}
 .floatbar a{flex:1;padding:9px 5px;font-size:11px;line-height:1.2;box-shadow:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tawk-mobile-lift{bottom:124px!important}
 }
 @media(max-width:640px){
 .nav{padding:10px 12px;gap:8px}
@@ -626,7 +646,7 @@ function gtag_report_conversion(url, extraParams) {
 <div class="confirm-badge">✓</div>
 <h3>Booking Request Sent!</h3>
 <p id="confirmStatus">Your request has been dispatched to our 24/7 desk. Need instant confirmation? Tap any channel below:</p>
-<div class="confirm-summary" id="confirmSummary"></div>
+<div class="corp-bill" id="confirmSummary" aria-label="Corporate Fare Estimate Bill"></div>
 <div class="quick-channels">
 <a id="linkQuickWa" class="btn btn-green" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 <a id="linkQuickSms" class="btn btn-blue" href="#">Send SMS</a>
@@ -1218,7 +1238,84 @@ vehicle_type:data.vehicle
 
 dispatchBookingBackground(data);
 
-$("confirmSummary").textContent=data.summary;
+const est=getBookingEstimate(data.pickup,data.drop,data.tripType,data.vehicle,$("date").value,$("returnDate").value);
+const estId="TOW-"+Date.now().toString().slice(-6);
+const kmCost=est?(est.billedKm*est.rate):0;
+const allowCost=est?est.allow:0;
+const totalEst=est?est.fare:0;
+const nm=$("customerName").value.trim()||"Valued Customer";
+const lm=$("landmark").value.trim();
+const dt=$("date").value;
+const tm12=get12HourDisplay();
+const ph=$("phone").value.trim();
+
+$("confirmSummary").innerHTML=`
+  <div class="corp-bill-head">
+    <div class="corp-bill-brand">
+      <svg viewBox="0 0 128 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M36 25L6 17L12 26L36 31Z" fill="#facc15"/>
+        <path d="M36 34L3 28L10 38L36 42Z" fill="#fbbf24"/>
+        <path d="M36 44L9 41L16 50L36 51Z" fill="#d97706"/>
+        <path d="M92 25L122 17L116 26L92 31Z" fill="#facc15"/>
+        <path d="M92 34L125 28L118 38L92 42Z" fill="#fbbf24"/>
+        <path d="M92 44L119 41L112 50L92 51Z" fill="#d97706"/>
+        <path d="M35 12C52 7 76 7 93 12L90 45C87 61 74 71 64 76C54 71 41 61 38 45L35 12Z" fill="#fbbf24" stroke="#fef9c3" stroke-width="1.2"/>
+        <path d="M40 16C54 12 74 12 88 16L85.5 44C83 57.5 72 66 64 70.5C56 66 45 57.5 42.5 44L40 16Z" fill="#1e3a8a"/>
+        <path d="M52 25.8L64 19.8H69.5V57.8H61.5V29.3L52 34.2V25.8Z" fill="#facc15"/>
+      </svg>
+      <div>
+        <strong>TRIP ONE WAY CABS</strong>
+        <small>24/7 Outstation Taxi · +91 9585951177</small>
+      </div>
+    </div>
+    <div class="corp-bill-tag">
+      <b>FARE ESTIMATE</b><br>
+      Ref: ${estId}
+    </div>
+  </div>
+  <div class="corp-bill-ribbon">
+    <span>OFFICIAL FARE ESTIMATE</span>
+    <span>BOOKING REQUEST CONFIRMED</span>
+  </div>
+  <div class="corp-bill-body">
+    <div class="corp-bill-grid">
+      <div><span>Passenger</span><strong>${nm}</strong></div>
+      <div><span>Mobile</span><strong>${ph}</strong></div>
+      <div><span>Route (${data.tripType})</span><strong>${data.pickup} → ${data.drop}</strong></div>
+      <div><span>Vehicle</span><strong>${data.vehicle}</strong></div>
+      <div><span>Pickup Date &amp; Time</span><strong>${dt} · ${tm12}</strong></div>
+      <div><span>Est. Distance</span><strong>${est?`~${est.estKm} km (Billed: ${est.billedKm} km)`:"TBD"}</strong></div>
+      ${lm?`<div style="grid-column:1/-1"><span>Pickup Landmark</span><strong>${lm}</strong></div>`:""}
+    </div>
+    <table class="corp-bill-table">
+      <thead>
+        <tr><th>Particulars / Description</th><th>Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Base Distance (${est?`${est.billedKm} km × ₹${est.rate}/km`:"-"})</td>
+          <td>₹${kmCost.toLocaleString("en-IN")}</td>
+        </tr>
+        <tr>
+          <td>Driver Allowance (${est&&est.round?`${est.days} day(s)`:"1 trip"})</td>
+          <td>₹${allowCost.toLocaleString("en-IN")}</td>
+        </tr>
+        <tr>
+          <td>Toll, Permit &amp; Parking</td>
+          <td>At Actuals</td>
+        </tr>
+        <tr class="corp-total">
+          <td>Estimated Base Total</td>
+          <td>₹${totalEst.toLocaleString("en-IN")}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="corp-bill-foot">
+    *Indicative estimate based on minimum billing rules. Final invoice calculated on actual odometer reading plus toll, permit &amp; parking charges at actuals.
+  </div>
+`;
+
 $("confirmStatus").textContent=confirmReadyMsg;
 $("linkQuickWa").href="https://wa.me/919585951177?"+new URLSearchParams({text:data.fullText}).toString();
 $("linkQuickWa").onclick=function(){return gtag_report_conversion(undefined,{contact_channel:"confirm_whatsapp"});};
@@ -1319,58 +1416,5 @@ dots.forEach((d,i)=>d.classList.toggle("active",i===closest));
 calculateFare();
 })();
 </script>
-
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-Tawk_API.customStyle={
-  visibility:{
-    mobile:{
-      position:'br',
-      xOffset:10,
-      yOffset:124
-    }
-  }
-};
-function syncTawkMobileOffset(){
-  var isMob=window.innerWidth<=768;
-  document.querySelectorAll('iframe[src*="tawk.to"], div[id^="tawk"]').forEach(function(el){
-    var cs=window.getComputedStyle(el);
-    if(cs.position==='fixed'){
-      var isFullChat=parseInt(cs.height,10)>200;
-      if(isMob && !isFullChat){
-        el.classList.add('tawk-mobile-lift');
-        el.style.setProperty('bottom','124px','important');
-        el.style.setProperty('right','10px','important');
-      }else{
-        el.classList.remove('tawk-mobile-lift');
-        if(!isMob){
-          el.style.removeProperty('bottom');
-          el.style.removeProperty('right');
-        }
-      }
-    }
-  });
-}
-Tawk_API.onLoad=function(){
-  if(Tawk_API.showWidget)Tawk_API.showWidget();
-  syncTawkMobileOffset();
-  setTimeout(syncTawkMobileOffset,500);
-  setTimeout(syncTawkMobileOffset,1500);
-};
-if(window.MutationObserver){
-  new MutationObserver(syncTawkMobileOffset).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
-}
-window.addEventListener('resize',syncTawkMobileOffset,{passive:true});
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b1b35eb6afe18440324545e/default';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
 </body>
 </html>
