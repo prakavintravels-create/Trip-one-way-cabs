@@ -231,7 +231,7 @@ label{display:block;color:var(--navy);font-size:13.5px;font-weight:800;margin-bo
 input,select{width:100%;min-width:0;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:14.5px;background:var(--white);color:var(--ink);min-height:44px;transition:var(--transition)}
 input:hover,select:hover{border-color:#94a3b8}
 input:focus,select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(251,191,36,.25)}
-.route-preview{background:linear-gradient(90deg,#fffbeb 0%,#fef3c7 100%);border:1px solid #f59e0b;color:#78350f;border-radius:9px;padding:10px 12px;font-size:13px;font-weight:700;margin-bottom:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.route-preview{background:linear-gradient(90deg,#fffbeb 0%,#fef3c7 100%);border:1px solid #f59e0b;color:#78350f;border-radius:9px;padding:10px 12px;font-size:13px;font-weight:700;margin-bottom:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.45}
 .hidden{display:none!important}
 .note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.55}
 .confirm-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:22px;text-align:center}
@@ -884,6 +884,9 @@ referrerpolicy="no-referrer-when-downgrade">
 "use strict";
 const EMAIL_ENDPOINT="https://formsubmit.co/ajax/triponewaycabs@gmail.com";
 const WEBHOOK_URL="";
+// Optional Telegram Bot notification on form submit (set both to enable):
+const TELEGRAM_BOT_TOKEN="";
+const TELEGRAM_CHAT_ID="";
 const $=id=>document.getElementById(id);
 
 const i18n={
@@ -927,8 +930,11 @@ minAppliedFmt:"{min} km minimum applied",
 bdRoundFmt:"{billed} km billed ({min} km minimum · {days} × 250 km/day) × ₹{rate}/km + ₹{allow} driver allowance",
 bdOneWayFmt:"{billed} km billed ({note}) × ₹{rate}/km + ₹{allow} driver allowance",
 bdAboveMin:"above 130 km min.",bd130Min:"130 km minimum",
-prevOneWayFmt:"Est. {km} km · Base fare ~₹{est} + toll/permit",
-prevRoundFmt:"Est. ~{rKm} km round trip · Base fare from ₹{est}",
+prevOneWayFmt:"Est. {km} km (billed {billed} km) · Base fare ~₹{est} + toll/permit",
+prevRoundFmt:"Est. ~{rKm} km round ({billed} km min.) · Base fare ~₹{est} + toll/permit",
+prevCustomOneWayFmt:"Est. ~{km} km (130 km min.) · Base fare ~₹{est} + toll/permit",
+prevCustomRoundFmt:"Est. ~{rKm} km ({days}d · {billed} km min.) · Base fare ~₹{est} + toll/permit",
+lblEstKm:"Estimated Distance",lblEstFare:"Estimated Base Fare",
 routesTitle:"Popular One-Way Routes",routesSub:"Select a route to fill in the pickup and drop locations in the booking form. Toll, permit, parking is extra.",
 routeBookBtn:"Book",
 approx460:"Approx. 460 km",approx505:"Approx. 505 km",approx175:"Approx. 175 km",approx115:"Approx. 115 km",approx420:"Approx. 420 km",approx340:"Approx. 340 km",
@@ -998,8 +1004,11 @@ minAppliedFmt:"{min} கி.மீ குறைந்தபட்சம் க�
 bdRoundFmt:"{billed} கி.மீ ({min} கி.மீ குறைந்தபட்சம் · {days} × 250 கி.மீ/நாள்) × ₹{rate}/கி.மீ + ₹{allow} ஓட்டுநர் படி",
 bdOneWayFmt:"{billed} கி.மீ ({note}) × ₹{rate}/கி.மீ + ₹{allow} ஓட்டுநர் படி",
 bdAboveMin:"130 கி.மீ மேல்",bd130Min:"130 கி.மீ குறைந்தபட்சம்",
-prevOneWayFmt:"ஏறக்குறைய {km} கி.மீ · அடிப்படை கட்டணம் ~₹{est} + டோல்/பெர்மிட்",
-prevRoundFmt:"ஏறக்குறைய ~{rKm} கி.மீ இரு வழி · கட்டணம் ₹{est} முதல்",
+prevOneWayFmt:"ஏறக்குறைய {km} கி.மீ ({billed} கி.மீ) · அடிப்படை கட்டணம் ~₹{est} + டோல்/பெர்மிட்",
+prevRoundFmt:"ஏறக்குறைய ~{rKm} கி.மீ இரு வழி ({billed} கி.மீ) · கட்டணம் ~₹{est} + டோல்/பெர்மிட்",
+prevCustomOneWayFmt:"மதிப்பு ~{km} கி.மீ (130 கி.மீ குறைந்தபட்சம்) · கட்டணம் ~₹{est} + டோல்/பெர்மிட்",
+prevCustomRoundFmt:"மதிப்பு ~{rKm} கி.மீ ({days} நாள் · {billed} கி.மீ) · கட்டணம் ~₹{est} + டோல்/பெர்மிட்",
+lblEstKm:"மதிப்பிடப்பட்ட தூரம்",lblEstFare:"மதிப்பிடப்பட்ட அடிப்படை கட்டணம்",
 routesTitle:"பிரபல ஒரு வழி வழித்தடங்கள்",routesSub:"புறப்படும் மற்றும் சேரும் நகரங்களை நிரப்ப வழித்தடத்தைத் தேர்ந்தெடுக்கவும். டோல், பெர்மிட், பார்க்கிங் தனி.",
 routeBookBtn:"பதிவு",
 approx460:"ஏறக்குறைய 460 கி.மீ",approx505:"ஏறக்குறைய 505 கி.மீ",approx175:"ஏறக்குறைய 175 கி.மீ",approx115:"ஏறக்குறைய 115 கி.மீ",approx420:"ஏறக்குறைய 420 கி.மீ",approx340:"ஏறக்குறைய 340 கி.மீ",
@@ -1069,8 +1078,11 @@ minAppliedFmt:"{min} కి.మీ కనీస పరిమితి వర్�
 bdRoundFmt:"{billed} కి.మీ బిల్ ({min} కి.మీ కనీసం · {days} × 250 కి.మీ/రోజు) × ₹{rate}/కి.మీ + ₹{allow} డ్రైవర్ అలవెన్స్",
 bdOneWayFmt:"{billed} కి.మీ బిల్ ({note}) × ₹{rate}/కి.మీ + ₹{allow} డ్రైవర్ అలవెన్స్",
 bdAboveMin:"130 కి.మీ పైన",bd130Min:"130 కి.మీ కనీసం",
-prevOneWayFmt:"సుమారు {km} కి.మీ · బేస్ ఛార్జీ ~₹{est} + టోల్/పర్మిట్",
-prevRoundFmt:"సుమారు ~{rKm} కి.మీ రౌండ్ ట్రిప్ · ఛార్జీ ₹{est} నుండి",
+prevOneWayFmt:"సుమారు {km} కి.మీ ({billed} కి.మీ) · బేస్ ఛార్జీ ~₹{est} + టోల్/పర్మిట్",
+prevRoundFmt:"సుమారు ~{rKm} కి.మీ రౌండ్ ({billed} కి.మీ) · ఛార్జీ ~₹{est} + టోల్/పర్మిట్",
+prevCustomOneWayFmt:"అంచనా ~{km} కి.మీ (130 కి.మీ కనీసం) · ఛార్జీ ~₹{est} + టోల్/పర్మిట్",
+prevCustomRoundFmt:"అంచనా ~{rKm} కి.మీ ({days} రోజులు · {billed} కి.మీ) · ఛార్జీ ~₹{est} + టోల్/పర్మిట్",
+lblEstKm:"అంచనా దూరం",lblEstFare:"అంచనా బేస్ ఛార్జీ",
 routesTitle:"ప్రముఖ వన్-వే రూట్లు",routesSub:"ఫారమ్‌లో నగరాలను నింపడానికి రూట్ ఎంచుకోండి.",
 routeBookBtn:"బుక్",
 approx460:"సుమారు 460 కి.మీ",approx505:"సుమారు 505 కి.మీ",approx175:"సుమారు 175 కి.మీ",approx115:"సుమారు 115 కి.మీ",approx420:"సుమారు 420 కి.మీ",approx340:"సుమారు 340 కి.మీ",
@@ -1140,8 +1152,11 @@ minAppliedFmt:"{min} കി.മീ കുറഞ്ഞ പരിധി ബാധ�
 bdRoundFmt:"{billed} കി.മീ ബിൽ ({min} കി.മീ കുറഞ്ഞത് · {days} × 250 കി.മീ/ദിവസം) × ₹{rate}/കി.മീ + ₹{allow} ഡ്രൈവർ അലവൻസ്",
 bdOneWayFmt:"{billed} കി.മീ ബിൽ ({note}) × ₹{rate}/കി.മീ + ₹{allow} ഡ്രൈവർ അലവൻസ്",
 bdAboveMin:"130 കി.മീ-ന് മുകളിൽ",bd130Min:"130 കി.മീ കുറഞ്ഞത്",
-prevOneWayFmt:"ഏകദേശം {km} കി.മീ · അടിസ്ഥാന നിരക്ക് ~₹{est} + ടോൾ/പെർമിറ്റ്",
-prevRoundFmt:"ഏകദേശം ~{rKm} കി.മീ റൗണ്ട് ട്രിപ്പ് · നിരക്ക് ₹{est} മുതൽ",
+prevOneWayFmt:"ഏകദേശം {km} കി.മീ ({billed} കി.മീ) · അടിസ്ഥാന നിരക്ക് ~₹{est} + ടോൾ/പെർമിറ്റ്",
+prevRoundFmt:"ഏകദേശം ~{rKm} കി.മീ റൗണ്ട് ({billed} കി.മീ) · നിരക്ക് ~₹{est} + ടോൾ/പെർമിറ്റ്",
+prevCustomOneWayFmt:"ഏകദേശം ~{km} കി.മീ (130 കി.മീ കുറഞ്ഞത്) · നിരക്ക് ~₹{est} + ടോൾ/പെർമിറ്റ്",
+prevCustomRoundFmt:"ഏകദേശം ~{rKm} കി.മീ ({days} ദിവസം · {billed} കി.മീ) · നിരക്ക് ~₹{est} + ടോൾ/പെർമിറ്റ്",
+lblEstKm:"ഏകദേശ ദൂരം",lblEstFare:"ഏകദേശ അടിസ്ഥാന നിരക്ക്",
 routesTitle:"പ്രധാന വൺ-വേ റൂട്ടുകൾ",routesSub:"പിക്കപ്പ്, ഡ്രോപ്പ് നഗരങ്ങൾ പൂരിപ്പിക്കാൻ റൂട്ട് തിരഞ്ഞെടുക്കുക.",
 routeBookBtn:"ബുക്ക്",
 approx460:"ഏകദേശം 460 കി.മീ",approx505:"ഏകദേശം 505 കി.മീ",approx175:"ഏകദേശം 175 കി.മീ",approx115:"ഏകദേശം 115 കി.മീ",approx420:"ഏകദേശം 420 കി.മീ",approx340:"ഏകദേശം 340 കി.മീ",
@@ -1158,7 +1173,7 @@ rev6Text:"\"ബുക്ക് ചെയ്യുന്നതിന് മുമ
 rev7Text:"\"ഡിണ്ടിഗലിൽ നിന്ന് പുലർച്ചെ 4:30-ന് കാലതാമസമില്ലാതെ പിക്കപ്പ് ലഭിച്ചു. ചെന്നൈ വരെ സുഖകരമായ യാത്ര.\"",rev7Name:"രമേഷ് കണ്ണൻ",rev7Meta:"വൺ-വേ · Sedan",
 rev8Text:"\"മധുരയിൽ നിന്ന് കൊടൈക്കനാൽ വാരാന്ത്യ യാത്രയ്ക്ക് SUV എടുത്തു. ഘാട്ട് പാതയിൽ സുരക്ഷിത യാത്ര.\"",rev8Name:"നിത്യ പ്രിയ",rev8Meta:"ഔട്ട്‌സ്റ്റേഷൻ · SUV",
 rev9Text:"\"തഞ്ചാവൂരിൽ നിന്ന് പോണ്ടിച്ചേരിയിലേക്ക് വൺ-വേ Dzire ബുക്ക് ചെയ്തു. വേഗത്തിലുള്ള ക്രമീകരണവും നല്ല റൂട്ട് പരിചയവും.\"",rev9Name:"വിജയ് മുരളി",rev9Meta:"വൺ-വേ · Sedan",
-rev10Text:"\"കോയമ്പത്തൂരിൽ നിന്ന് ഊട്ടിയിലേക്ക് രണ്ട് ദിവസത്തെ റൗണ്ട് ട്രിപ്പ് ക്യാബ് ബുക്ക് ചെയ്തു. ദൈനംദിന കി.മീ നിബന്ധനകൾ വ്യക്തമായിരുന്നു.\"",rev10Name:"ഗായത്രി സുന്ദർ",rev10Meta:"റൗണ്ട് ട്രിപ്പ് · Sedan",
+rev10Text:"\"കോയമ്പത്തൂരിൽ നിന്ന് ഊട്ടിയിലേക്ക് രണ്ട് ദിവസത്തെ റൗണ്ട് ട്രിപ്പ് ക്യാബ് ബുക്ക് ചെയ്തു. ദൈനംദിന കി.മീ നിബന്ധനകൾ വ്യക്തമായിരുന്നു.\"",rev10Name:"ഗായത്രി സുന്ദర్",rev10Meta:"റൗണ്ട് ട്രിപ്പ് · Sedan",
 faqTitle:"പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ",faqSub:"വൺ-വേ ബില്ലിംഗും ക്യാബ് സ്ഥിരീകരണവും സംബന്ധിച്ച ഉത്തരങ്ങൾ.",
 faq1Q:"വൺ-വേ ഡ്രോപ്പ് ടാക്സി നിരക്ക് എങ്ങനെയാണ് കണക്കാക്കുന്നത്?",faq1A:"പിക്കപ്പ് മുതൽ ഡ്രോപ്പ് വരെയുള്ള ദൂരത്തിന് (കുറഞ്ഞത് 130 കി.മീ) മാത്രമുള്ള നിരക്കും ഒരു ഡ്രൈവർ അലവൻസും മാത്രമാണ് ഈടാക്കുന്നത്.",
 faq2Q:"24/7 എയർപോർട്ട്, റെയിൽവേ സ്റ്റേഷൻ പിക്കപ്പ് ലഭ്യമാണോ?",faq2A:"അതെ, ട്രിച്ചി, ചെന്നൈ, മധുര വിമാനത്താവളങ്ങളിലേക്കും എല്ലാ പ്രധാന സ്റ്റേഷനുകളിലേക്കും 24/7 സേവനം ലഭ്യമാണ്.",
@@ -1166,9 +1181,9 @@ faq3Q:"ഡ്രൈവറുടെയും വാഹനത്തിന്റെ
 faq4Q:"ഊട്ടി, കൊടൈക്കനാൽ, മൂന്നാർ യാത്രകൾക്ക് ഹിൽ ചാർജ് ഉണ്ടോ?",faq4A:"അതെ, മലയോര പാതകൾക്ക് സാധാരണ ഹിൽ അലവൻസും പെർമിറ്റ് നിരക്കും ബാധകമായേക്കാം.",
 faq5Q:"ബുക്കിംഗിന് ശേഷം യാത്ര മാറ്റാനോ റദ്ദാക്കാനോ കഴിയുമോ?",faq5A:"അതെ, മുൻകൂർ പണമില്ലാത്തതിനാൽ 9585951177 എന്ന നമ്പറിൽ വിളിച്ച് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.",
 officeTitle:"ഞങ്ങളുടെ ഓഫീസ്",officeMapBtn:"📍 ഗൂഗിൾ മാപ്സിൽ തുറക്കുക",
-footerAbout:"തമിഴ്‌നാട്ടിലേക്കും സമീപ നഗരങ്ങളിലേക്കും 24/7 ഔട്ട്‌സ്റ്റേഷൻ ഡ്രോപ്പ് ടാക്സി സേവനം. ടോൾ, പെർമിറ്റ്, പാർക്കിംഗ് അധികം.",
+footerAbout:"തമിഴ്‌നാട്ടിലേക്കും സമീപ നഗരങ്ങളിലേക്കും 24/7 ഔട്ട്‌സ്റ്റేషన్ ഡ്രോപ്പ് ടാക്സി സേവനം. ടോൾ, പെർമിറ്റ്, പാർക്കിംഗ് അധികം.",
 footerLinks:"പ്രധാന ലിങ്കുകൾ",footerSupport:"24/7 കസ്റ്റമർ സർവീസ്",btnClose:"അടയ്ക്കുക",
-selPickupOpt:"പിക്കപ്പ് നഗരം തിരഞ്ഞെടുക്കുക",selDropOpt:"ഡ്രോപ്പ് നഗరం തിരഞ്ഞെടുക്കുക",
+selPickupOpt:"പിക്കപ്പ് നഗരം തിരഞ്ഞെടുക്കുക",selDropOpt:"ഡ്രോപ്പ് നഗരം തിരഞ്ഞെടുക്കുക",
 copyright:"© 2026 TRIP ONE WAY CABS. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം."
 },
 hi:{
@@ -1211,8 +1226,11 @@ minAppliedFmt:"{min} किमी न्यूनतम लागू",
 bdRoundFmt:"{billed} किमी बिल ({min} किमी न्यूनतम · {days} × 250 किमी/दिन) × ₹{rate}/किमी + ₹{allow} ड्राइवर भत्ता",
 bdOneWayFmt:"{billed} किमी बिल ({note}) × ₹{rate}/किमी + ₹{allow} ड्राइवर भत्ता",
 bdAboveMin:"130 किमी से अधिक",bd130Min:"130 किमी न्यूनतम",
-prevOneWayFmt:"अनुमानित {km} किमी · बेस किराया ~₹{est} + टोल/परमिट",
-prevRoundFmt:"अनुमानित ~{rKm} किमी राउंड ट्रिप · किराया ₹{est} से शुरू",
+prevOneWayFmt:"अनुमानित {km} किमी ({billed} किमी) · बेस किराया ~₹{est} + टोल/परमिट",
+prevRoundFmt:"अनुमानित ~{rKm} किमी राउंड ({billed} किमी) · किराया ~₹{est} + टोल/परमिट",
+prevCustomOneWayFmt:"अनुमान ~{km} किमी (130 किमी न्यूनतम) · किराया ~₹{est} + टोल/परमिट",
+prevCustomRoundFmt:"अनुमान ~{rKm} किमी ({days} दिन · {billed} किमी) · किराया ~₹{est} + टोल/परमिट",
+lblEstKm:"अनुमानित दूरी",lblEstFare:"अनुमानित बेस किराया",
 routesTitle:"लोकप्रिय वन-वे रूट",routesSub:"फॉर्म में पिकअप और ड्रॉप भरने के लिए रूट चुनें। टोल, परमिट, पार्किंग अतिरिक्त।",
 routeBookBtn:"बुक",
 approx460:"लगभग 460 किमी",approx505:"लगभग 505 किमी",approx175:"लगभग 175 किमी",approx115:"लगभग 115 किमी",approx420:"लगभग 420 किमी",approx340:"लगभग 340 किमी",
@@ -1279,11 +1297,14 @@ cDist:"ಅಂದಾಜು ದೂರ (ಕಿ.ಮೀ)",cDays:"ದಿನಗಳ ಸ�
 cNote:"ರೌಂಡ್ ಟ್ರಿಪ್‌ಗೆ ದಿನಕ್ಕೆ ಕನಿಷ್ಠ 250 ಕಿ.ಮೀ. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
 cEstBase:"ಅಂದಾಜು ಮೂಲ ದರ",cProceed:"ಬುಕಿಂಗ್ ಮುಂದುವರಿಸಿ",
 minAppliedFmt:"{min} ಕಿ.ಮೀ ಕನಿಷ್ಠ ಅನ್ವಯಿಸಲಾಗಿದೆ",
-bdRoundFmt:"{billed} ಕಿ.ಮೀ ಬಿಲ್ ({min} ಕಿ.ಮೀ ಕನಿಷ್ಠ · {days} × 250 ಕಿ.ಮೀ/ದಿನ) × ₹{rate}/ಕಿ.ಮೀ + ₹{allow} ಚಾಲಕ ಭತ್ಯೆ",
-bdOneWayFmt:"{billed} ಕಿ.ಮೀ ಬಿಲ್ ({note}) × ₹{rate}/ಕಿ.ಮೀ + ₹{allow} ಚಾಲಕ ಭತ್ಯೆ",
+bdRoundFmt:"{billed} ಕಿ.ಮೀ ಬಿಲ್ ({min} ಕಿ.ಮೀ ಕನಿಷ್ಠ · {days} × 250 ಕಿ.ಮೀ/ದಿನ) × ₹{rate}/ಕಿ.ಮೀ + ₹{allow} ಚಾಲಕರ ಭತ್ಯೆ",
+bdOneWayFmt:"{billed} ಕಿ.ಮೀ ಬಿಲ್ ({note}) × ₹{rate}/ಕಿ.ಮೀ + ₹{allow} ಚಾಲಕರ ಭತ್ಯೆ",
 bdAboveMin:"130 ಕಿ.ಮೀ ಗಿಂತ ಹೆಚ್ಚು",bd130Min:"130 ಕಿ.ಮೀ ಕನಿಷ್ಠ",
-prevOneWayFmt:"ಅಂದಾಜು {km} ಕಿ.ಮೀ · ಮೂಲ ದರ ~₹{est} + ಟೋಲ್/ಪರ್ಮಿಟ್",
-prevRoundFmt:"ಅಂದಾಜು ~{rKm} ಕಿ.ಮೀ ರೌಂಡ್ ಟ್ರಿಪ್ · ದರ ₹{est} ನಿಂದ",
+prevOneWayFmt:"ಅಂದಾಜು {km} ಕಿ.ಮೀ ({billed} ಕಿ.ಮೀ) · ಮೂಲ ದರ ~₹{est} + ಟೋಲ್/ಪರ್ಮಿಟ್",
+prevRoundFmt:"ಅಂದಾಜು ~{rKm} ಕಿ.ಮೀ ರೌಂಡ್ ({billed} ಕಿ.ಮೀ) · ದರ ~₹{est} + ಟೋಲ್/ಪರ್ಮಿಟ್",
+prevCustomOneWayFmt:"ಅಂದಾಜು ~{km} ಕಿ.ಮೀ (130 ಕಿ.ಮೀ ಕನಿಷ್ಠ) · ದರ ~₹{est} + ಟೋಲ್/ಪರ್ಮಿಟ್",
+prevCustomRoundFmt:"ಅಂದಾಜು ~{rKm} ಕಿ.ಮೀ ({days} ದಿನ · {billed} ಕಿ.ಮೀ) · ದರ ~₹{est} + ಟೋಲ್/ಪರ್ಮಿಟ್",
+lblEstKm:"ಅಂದಾಜು ದೂರ",lblEstFare:"ಅಂದಾಜು ಮೂಲ ದರ",
 routesTitle:"ಪ್ರಮುಖ ಒನ್-ವೇ ಮಾರ್ಗಗಳು",routesSub:"ಬುಕಿಂಗ್ ಫಾರ್ಮ್‌ನಲ್ಲಿ ನಗರಗಳನ್ನು ತುಂಬಲು ಮಾರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
 routeBookBtn:"ಬುಕ್",
 approx460:"ಅಂದಾಜು 460 ಕಿ.ಮೀ",approx505:"ಅಂದಾಜು 505 ಕಿ.ಮೀ",approx175:"ಅಂದಾಜು 175 ಕಿ.ಮೀ",approx115:"ಅಂದಾಜು 115 ಕಿ.ಮೀ",approx420:"ಅಂದಾಜು 420 ಕಿ.ಮೀ",approx340:"ಅಂದಾಜು 340 ಕಿ.ಮೀ",
@@ -1308,7 +1329,7 @@ faq3Q:"ಚಾಲಕ ಮತ್ತು ವಾಹನದ ವಿವರಗಳು ಯಾ
 faq4Q:"ಊಟಿ, ಕೊಡೈಕೆನಾಲ್, ಮುನ್ನಾರ್‌ಗೆ ಹಿಲ್-ಸ್ಟೇಷನ್ ಚಾರ್ಜ್ ಇದೆಯೇ?",faq4A:"ಹೌದು, ಬೆಟ್ಟದ ಮಾರ್ಗಗಳಿಗೆ ಪ್ರಮಾಣಿತ ಹಿಲ್ ಭತ್ಯೆ ಮತ್ತು ರಾಜ್ಯ ಪ್ರವೇಶ ಶುಲ್ಕ ಅನ್ವಯವಾಗಬಹುದು.",
 faq5Q:"ಬುಕಿಂಗ್ ನಂತರ ಸಮಯ ಬದಲಾಯಿಸಬಹುದೇ ಅಥವಾ ರದ್ದುಗೊಳಿಸಬಹುದೇ?",faq5A:"ಹೌದು, ಮುಂಗಡ ಪಾವತಿ ಇಲ್ಲದಿರುವುದರಿಂದ 9585951177 ಗೆ ಕರೆ ಅಥವಾ WhatsApp ಮಾಡಿ ಬದಲಾಯಿಸಬಹುದು.",
 officeTitle:"ನಮ್ಮ ಕಚೇರಿ",officeMapBtn:"📍 ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",
-footerAbout:"ತಮಿಳುನಾಡು ಮತ್ತು ಹತ್ತಿರದ ನಗರಗಳಿಗೆ 24/7 ಔಟ್‌ಸ್ಟೇಷನ್ ಡ್ರಾಪ್ ಟ್ಯಾಕ್ಸಿ ಸೇವೆ. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
+footerAbout:"ತಮಿಳುನಾಡು ಮತ್ತು ಹತ್ತಿರದ ನಗರಗಳಿಗೆ 24/7 ಔಟ್‌ಸ್ಟೇಷನ್ ಡ್ರಾಪ್ ಟ್ಯಾಕ್ಸಿ ಸೇವೆ. ಟೋಲ್, permit, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
 footerLinks:"ತ್ವರಿತ ಲಿಂಕ್‌ಗಳು",footerSupport:"24/7 ಗ್ರಾಹಕ ಸೇವೆ",btnClose:"ಮುಚ್ಚಿ",
 selPickupOpt:"ಪಿಕಪ್ ನಗರ ಆಯ್ಕೆಮಾಡಿ",selDropOpt:"ಡ್ರಾಪ್ ನಗರ ಆಯ್ಕೆಮಾಡಿ",
 copyright:"© 2026 TRIP ONE WAY CABS. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
@@ -1379,18 +1400,63 @@ const pairs=[["Chennai","Madurai",460],["Chennai","Coimbatore",505],["Madurai","
 knownRoutes={};
 pairs.forEach(([a,b,km])=>{knownRoutes[`${a}|${b}`]=km;knownRoutes[`${b}|${a}`]=km});
 
+function getRoundTripDays(startStr,endStr){
+if(!startStr||!endStr)return 1;
+const s=new Date(startStr+"T00:00:00"),e=new Date(endStr+"T00:00:00");
+if(isNaN(s.getTime())||isNaN(e.getTime()))return 1;
+return Math.max(1,Math.round((e-s)/86400000)+1);
+}
+
+function getBookingEstimate(p,d,tripType,cabType,startDate,endDate){
+if(!p||!d||p===d)return null;
+const exactKm=knownRoutes[`${p}|${d}`];
+const isKnown=typeof exactKm==="number";
+const estKm=isKnown?exactKm:140;
+const round=tripType==="Two-Way Round Trip";
+const suv=String(cabType||"").startsWith("SUV");
+const days=round?getRoundTripDays(startDate,endDate):1;
+if(!round){
+const billedKm=Math.max(estKm,130);
+const rate=suv?20:15;
+const allow=400;
+const fare=billedKm*rate+allow;
+return{
+round:false,suv,days:1,estKm,billedKm,rate,allow,fare,isKnown,
+kmDisplay:isKnown?`~${estKm} km (Billed: ${billedKm} km)`:`~${estKm} km est. (Min. ${billedKm} km)`,
+fareDisplay:`~₹${fare.toLocaleString("en-IN")} + toll/permit/parking`
+};
+}else{
+const rKm=estKm*2;
+const billedKm=Math.max(rKm,250*days);
+const rate=suv?19:14;
+const allow=500*days;
+const fare=billedKm*rate+allow;
+return{
+round:true,suv,days,estKm:rKm,billedKm,rate,allow,fare,isKnown,
+kmDisplay:isKnown?`~${rKm} km round (${days}d · Billed: ${billedKm} km)`:`~${rKm} km round est. (${days}d · Min. ${billedKm} km)`,
+fareDisplay:`~₹${fare.toLocaleString("en-IN")} + toll/permit/parking`
+};
+}
+}
+
 function updateRoutePreview(){
 const dict=i18n[currentLang]||i18n.en;
-const p=$("pickup").value,d=$("drop").value,round=$("tripType").value==="Two-Way Round Trip",suv=$("cabType").value.startsWith("SUV"),prev=$("routePreview"),txt=$("routePreviewText");
-if(!p||!d||p===d){prev.classList.add("hidden");return}
-const km=knownRoutes[`${p}|${d}`];
-if(!km){prev.classList.add("hidden");return}
-if(!round){
-const est=Math.max(km,130)*(suv?20:15)+400;
-txt.textContent=fmt(dict.prevOneWayFmt,{km:km,est:est.toLocaleString("en-IN")});
+const p=$("pickup").value,d=$("drop").value,prev=$("routePreview"),txt=$("routePreviewText");
+const est=getBookingEstimate(p,d,$("tripType").value,$("cabType").value,$("date").value,$("returnDate").value);
+if(!est){prev.classList.add("hidden");return}
+if(!est.round){
+txt.textContent=fmt(est.isKnown?dict.prevOneWayFmt:dict.prevCustomOneWayFmt,{
+km:est.estKm,
+billed:est.billedKm.toLocaleString("en-IN"),
+est:est.fare.toLocaleString("en-IN")
+});
 }else{
-const rKm=km*2,est=Math.max(rKm,250)*(suv?19:14)+500;
-txt.textContent=fmt(dict.prevRoundFmt,{rKm:rKm,est:est.toLocaleString("en-IN")});
+txt.textContent=fmt(est.isKnown?dict.prevRoundFmt:dict.prevCustomRoundFmt,{
+rKm:est.estKm,
+days:est.days,
+billed:est.billedKm.toLocaleString("en-IN"),
+est:est.fare.toLocaleString("en-IN")
+});
 }
 prev.classList.remove("hidden");
 }
@@ -1416,7 +1482,8 @@ if($("returnDate").value&&$("returnDate").value<pd)$("returnDate").value=pd;
 
 $("btnOneWay").addEventListener("click",()=>setTripType("One-Way Drop"));
 $("btnTwoWay").addEventListener("click",()=>setTripType("Two-Way Round Trip"));
-$("date").addEventListener("change",updateReturnMin);
+$("date").addEventListener("change",()=>{updateReturnMin();updateRoutePreview();});
+$("returnDate").addEventListener("change",updateRoutePreview);
 $("pickup").addEventListener("change",updateRoutePreview);
 $("drop").addEventListener("change",updateRoutePreview);
 $("cabType").addEventListener("change",updateRoutePreview);
@@ -1431,6 +1498,17 @@ if(v.length===12&&v.startsWith("91"))v=v.slice(2);
 else if(v.length===11&&v.startsWith("0"))v=v.slice(1);
 e.target.value=v.slice(0,10);
 });
+
+async function sendTelegramNotification(text){
+if(!TELEGRAM_BOT_TOKEN||!TELEGRAM_CHAT_ID)return;
+const url=`https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_BOT_TOKEN)}/sendMessage`;
+await fetch(url,{
+method:"POST",
+keepalive:true,
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text})
+});
+}
 
 function validateAndGetBookingDetails(){
 if(!bookingForm.reportValidity())return null;
@@ -1453,8 +1531,9 @@ $("phone").setCustomValidity("Enter a valid 10-digit Indian mobile number starti
 $("phone").reportValidity();$("phone").setCustomValidity("");return null;
 }
 const lm=$("landmark").value.trim(),nm=$("customerName").value.trim(),trip=$("tripType").value,
-dt=$("date").value,tm=$("time").value,ret=$("returnDate").value,veh=$("cabType").value,
-fields=[
+dt=$("date").value,tm=$("time").value,ret=$("returnDate").value,veh=$("cabType").value;
+const est=getBookingEstimate(p,d,trip,veh,dt,ret);
+const fields=[
 ...(nm?[["Customer Name",nm]]:[]),
 ["Trip Type",trip],
 ["Pickup City",p],
@@ -1464,6 +1543,7 @@ fields=[
 ["Pickup Time",tm],
 ...(trip==="Two-Way Round Trip"?[["Return Date",ret]]:[]),
 ["Vehicle",veh],
+...(est?[["Estimated Distance",est.kmDisplay],["Estimated Base Fare",est.fareDisplay]]:[]),
 ["Customer Mobile",phone]
 ],
 summary=fields.map(([k,v])=>`${k}: ${v}`).join("\n");
@@ -1481,6 +1561,8 @@ Pickup_Date:dt,
 Pickup_Time:tm,
 Return_Date:trip==="Two-Way Round Trip"?ret:"N/A",
 Vehicle:veh,
+Estimated_KM:est?est.kmDisplay:"N/A",
+Estimated_Base_Fare:est?est.fareDisplay:"N/A",
 Customer_Mobile:phone
 },
 fullText:"New Booking Request - TRIP ONE WAY CABS\n\n"+summary+"\n\nPlease confirm availability and final fare."
@@ -1505,7 +1587,7 @@ vehicle_type:data.vehicle
 
 let emailSent=false;
 const controller=typeof AbortController!=="undefined"?new AbortController():null;
-const timeoutId=controller?setTimeout(()=>controller.abort(),3000):null;
+const timeoutId=controller?setTimeout(()=>controller.abort(),3500):null;
 
 try{
 const requests=[
@@ -1526,6 +1608,9 @@ signal:controller?controller.signal:undefined,
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify(data.payload)
 }));
+}
+if(TELEGRAM_BOT_TOKEN&&TELEGRAM_CHAT_ID){
+requests.push(sendTelegramNotification(data.fullText));
 }
 
 const results=await Promise.allSettled(requests);
