@@ -884,9 +884,8 @@ referrerpolicy="no-referrer-when-downgrade">
 "use strict";
 const EMAIL_ENDPOINT="https://formsubmit.co/ajax/triponewaycabs@gmail.com";
 const WEBHOOK_URL="";
-// Optional Telegram Bot notification on form submit (set both to enable):
-const TELEGRAM_BOT_TOKEN="";
-const TELEGRAM_CHAT_ID="";
+const TELEGRAM_BOT_TOKEN="9019958271:AAHJWtvaBimxrSqu1EACuPOw9zwjvWg0HvM";
+const TELEGRAM_CHAT_ID="8971065331";
 const $=id=>document.getElementById(id);
 
 const i18n={
@@ -1173,7 +1172,7 @@ rev6Text:"\"ബുക്ക് ചെയ്യുന്നതിന് മുമ
 rev7Text:"\"ഡിണ്ടിഗലിൽ നിന്ന് പുലർച്ചെ 4:30-ന് കാലതാമസമില്ലാതെ പിക്കപ്പ് ലഭിച്ചു. ചെന്നൈ വരെ സുഖകരമായ യാത്ര.\"",rev7Name:"രമേഷ് കണ്ണൻ",rev7Meta:"വൺ-വേ · Sedan",
 rev8Text:"\"മധുരയിൽ നിന്ന് കൊടൈക്കനാൽ വാരാന്ത്യ യാത്രയ്ക്ക് SUV എടുത്തു. ഘാട്ട് പാതയിൽ സുരക്ഷിത യാത്ര.\"",rev8Name:"നിത്യ പ്രിയ",rev8Meta:"ഔട്ട്‌സ്റ്റേഷൻ · SUV",
 rev9Text:"\"തഞ്ചാവൂരിൽ നിന്ന് പോണ്ടിച്ചേരിയിലേക്ക് വൺ-വേ Dzire ബുക്ക് ചെയ്തു. വേഗത്തിലുള്ള ക്രമീകരണവും നല്ല റൂട്ട് പരിചയവും.\"",rev9Name:"വിജയ് മുരളി",rev9Meta:"വൺ-വേ · Sedan",
-rev10Text:"\"കോയമ്പത്തൂരിൽ നിന്ന് ഊട്ടിയിലേക്ക് രണ്ട് ദിവസത്തെ റൗണ്ട് ട്രിപ്പ് ക്യാബ് ബുക്ക് ചെയ്തു. ദൈനംദിന കി.മീ നിബന്ധനകൾ വ്യക്തമായിരുന്നു.\"",rev10Name:"ഗായത്രി സുന്ദర్",rev10Meta:"റൗണ്ട് ട്രിപ്പ് · Sedan",
+rev10Text:"\"കോയമ്പത്തൂരിൽ നിന്ന് ഊട്ടിയിലേക്ക് രണ്ട് ദിവസത്തെ റൗണ്ട് ട്രിപ്പ് ക്യാബ് ബുക്ക് ചെയ്തു. ദൈനംദിന കി.മീ നിബന്ധനകൾ വ്യക്തമായിരുന്നു.\"",rev10Name:"ഗായത്രി സുന്ദర్",rev10Meta:"റൗണ്ട് ട്രിప్ · Sedan",
 faqTitle:"പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ",faqSub:"വൺ-വേ ബില്ലിംഗും ക്യാബ് സ്ഥിരീകരണവും സംബന്ധിച്ച ഉത്തരങ്ങൾ.",
 faq1Q:"വൺ-വേ ഡ്രോപ്പ് ടാക്സി നിരക്ക് എങ്ങനെയാണ് കണക്കാക്കുന്നത്?",faq1A:"പിക്കപ്പ് മുതൽ ഡ്രോപ്പ് വരെയുള്ള ദൂരത്തിന് (കുറഞ്ഞത് 130 കി.മീ) മാത്രമുള്ള നിരക്കും ഒരു ഡ്രൈവർ അലവൻസും മാത്രമാണ് ഈടാക്കുന്നത്.",
 faq2Q:"24/7 എയർപോർട്ട്, റെയിൽവേ സ്റ്റേഷൻ പിക്കപ്പ് ലഭ്യമാണോ?",faq2A:"അതെ, ട്രിച്ചി, ചെന്നൈ, മധുര വിമാനത്താവളങ്ങളിലേക്കും എല്ലാ പ്രധാന സ്റ്റേഷനുകളിലേക്കും 24/7 സേവനം ലഭ്യമാണ്.",
@@ -1181,8 +1180,8 @@ faq3Q:"ഡ്രൈവറുടെയും വാഹനത്തിന്റെ
 faq4Q:"ഊട്ടി, കൊടൈക്കനാൽ, മൂന്നാർ യാത്രകൾക്ക് ഹിൽ ചാർജ് ഉണ്ടോ?",faq4A:"അതെ, മലയോര പാതകൾക്ക് സാധാരണ ഹിൽ അലവൻസും പെർമിറ്റ് നിരക്കും ബാധകമായേക്കാം.",
 faq5Q:"ബുക്കിംഗിന് ശേഷം യാത്ര മാറ്റാനോ റദ്ദാക്കാനോ കഴിയുമോ?",faq5A:"അതെ, മുൻകൂർ പണമില്ലാത്തതിനാൽ 9585951177 എന്ന നമ്പറിൽ വിളിച്ച് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.",
 officeTitle:"ഞങ്ങളുടെ ഓഫീസ്",officeMapBtn:"📍 ഗൂഗിൾ മാപ്സിൽ തുറക്കുക",
-footerAbout:"തമിഴ്‌നാട്ടിലേക്കും സമീപ നഗരങ്ങളിലേക്കും 24/7 ഔട്ട്‌സ്റ്റేషన్ ഡ്രോപ്പ് ടാക്സി സേവനം. ടോൾ, പെർമിറ്റ്, പാർക്കിംഗ് അധികം.",
-footerLinks:"പ്രധാന ലിങ്കുകൾ",footerSupport:"24/7 കസ്റ്റമർ സർവീസ്",btnClose:"അടയ്ക്കുക",
+footerAbout:"തമിഴ്‌നാട്ടിലേക്കും സമീപ നഗരങ്ങളിലേക്കും 24/7 ഔട്ട്‌സ്റ്റేషన్ ഡ్రాప్ ടാക്സി സേവനം. ടോൾ, പെർമിറ്റ്, പാർക്കിംഗ് അധികം.",
+footerLinks:"പ്രധാന ലിങ്കുകൾ",footerSupport:"24/7 കസ്റ്റമർ സർవీస్",btnClose:"അടയ്ക്കുക",
 selPickupOpt:"പിക്കപ്പ് നഗരം തിരഞ്ഞെടുക്കുക",selDropOpt:"ഡ്രോപ്പ് നഗരം തിരഞ്ഞെടുക്കുക",
 copyright:"© 2026 TRIP ONE WAY CABS. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം."
 },
@@ -1300,7 +1299,7 @@ minAppliedFmt:"{min} ಕಿ.ಮೀ ಕನಿಷ್ಠ ಅನ್ವಯಿಸಲ�
 bdRoundFmt:"{billed} ಕಿ.ಮೀ ಬಿಲ್ ({min} ಕಿ.ಮೀ ಕನಿಷ್ಠ · {days} × 250 ಕಿ.ಮೀ/ದಿನ) × ₹{rate}/ಕಿ.ಮೀ + ₹{allow} ಚಾಲಕರ ಭತ್ಯೆ",
 bdOneWayFmt:"{billed} ಕಿ.ಮೀ ಬಿಲ್ ({note}) × ₹{rate}/ಕಿ.ಮೀ + ₹{allow} ಚಾಲಕರ ಭತ್ಯೆ",
 bdAboveMin:"130 ಕಿ.ಮೀ ಗಿಂತ ಹೆಚ್ಚು",bd130Min:"130 ಕಿ.ಮೀ ಕನಿಷ್ಠ",
-prevOneWayFmt:"ಅಂದಾಜು {km} ಕಿ.ಮೀ ({billed} ಕಿ.ಮೀ) · ಮೂಲ ದರ ~₹{est} + ಟೋಲ್/ಪರ್ಮಿಟ್",
+prevOneWayFmt:"ಅಂದಾಜು {km} ಕಿ.ಮೀ ({billed} ಕಿ.ಮೀ) · ಮೂಲ ದರ ~₹{est} + ಟೋಲ್/ಪರ್మిట్",
 prevRoundFmt:"ಅಂದಾಜು ~{rKm} ಕಿ.ಮೀ ರೌಂಡ್ ({billed} ಕಿ.ಮೀ) · ದರ ~₹{est} + ಟೋಲ್/ಪರ್ಮಿಟ್",
 prevCustomOneWayFmt:"ಅಂದಾಜು ~{km} ಕಿ.ಮೀ (130 ಕಿ.ಮೀ ಕನಿಷ್ಠ) · ದರ ~₹{est} + ಟೋಲ್/ಪರ್ಮಿಟ್",
 prevCustomRoundFmt:"ಅಂದಾಜು ~{rKm} ಕಿ.ಮೀ ({days} ದಿನ · {billed} ಕಿ.ಮೀ) · ದರ ~₹{est} + ಟೋಲ್/ಪರ್ಮಿಟ್",
@@ -1321,15 +1320,15 @@ rev6Text:"\"ಬುಕಿಂಗ್ ಮೊದಲು ಕ್ಯಾಲ್ಕುಲೇ
 rev7Text:"\"ದಿಂಡಿಗಲ್‌ನಿಂದ ಬೆಳಿಗ್ಗೆ 4:30ಕ್ಕೆ ಯಾವುದೇ ವಿಳಂಬವಿಲ್ಲದೆ ಪಿಕಪ್ ಸಿಕ್ಕಿತು. ಚೆನ್ನೈವರೆಗೆ ಆರಾಮದಾಯಕ ಪ್ರಯಾಣ.\"",rev7Name:"ರಮೇಶ್ ಕಣ್ಣನ್",rev7Meta:"ಒನ್-ವೇ · Sedan",
 rev8Text:"\"ಮಧುರೈನಿಂದ ಕೊಡೈಕೆನಾಲ್ ವಾರಾಂತ್ಯ ಪ್ರವಾಸಕ್ಕೆ SUV ತೆಗೆದುಕೊಂಡೆವು. ಘಾಟ್ ರಸ್ತೆಯಲ್ಲಿ ಸುರಕ್ಷಿತ ಚಾಲನೆ.\"",rev8Name:"ನಿತ್ಯಾ ಪ್ರಿಯಾ",rev8Meta:"ಔಟ್‌ಸ್ಟೇಷನ್ · SUV",
 rev9Text:"\"ತಂಜಾವೂರಿನಿಂದ ಪಾಂಡಿಚೇರಿಗೆ ಒನ್-ವೇ Dzire ಬುಕ್ ಮಾಡಿದೆ. ವೇಗದ ವ್ಯವಸ್ಥೆ ಮತ್ತು ಉತ್ತಮ ಮಾರ್ಗದ ಮಾಹಿತಿ.\"",rev9Name:"ವಿಜಯ್ ಮುರಳಿ",rev9Meta:"ಒನ್-ವೇ · Sedan",
-rev10Text:"\"ಕೊಯಮತ್ತೂರಿನಿಂದ ಊಟಿಗೆ ಎರಡು ದಿನದ ರೌಂಡ್ ಟ್ರಿಪ್ ಕ್ಯಾಬ್ ಬುಕ್ ಮಾಡಿದೆವು. ದೈನಂದಿನ ಕಿ.ಮೀ ನಿಯಮ ಸ್ಪಷ್ಟವಾಗಿತ್ತು.\"",rev10Name:"ಗಾಯತ್ರಿ ಸುಂದರ್",rev10Meta:"ರೌಂಡ್ ಟ್ರಿಪ್ · Sedan",
+rev10Text:"\"ಕೊಯಮತ್ತೂರಿನಿಂದ ಊಟಿಗೆ ಎರಡು ದಿನದ ರೌಂಡ್ ಟ್ರಿಪ್ ಕ್ಯಾಬ್ ಬುಕ್ ಮಾಡಿದೆವು. ದೈನಂದಿನ ಕಿ.ಮೀ ನಿಯಮ ಸ್ಪಷ್ಟವಾಗಿತ್ತು.\"",rev10Name:"ಗಾಯತ್ರಿ ಸುಂದర్",rev10Meta:"ರೌಂಡ್ ಟ್ರಿಪ್ · Sedan",
 faqTitle:"ಪದೇ ಪದೇ ಕೇಳಲಾಗುವ ಪ್ರಶ್ನೆಗಳು",faqSub:"ಒನ್-ವೇ ಬಿಲ್ಲಿಂಗ್ ಮತ್ತು ಕ್ಯಾಬ್ ದೃಢೀಕರಣದ ಬಗ್ಗೆ ಮಾಹಿತಿ.",
 faq1Q:"ಒನ್-ವೇ ಡ್ರಾಪ್ ಟ್ಯಾಕ್ಸಿ ದರವನ್ನು ಹೇಗೆ ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ?",faq1A:"ಪಿಕಪ್‌ನಿಂದ ಡ್ರಾಪ್ ದೂರಕ್ಕೆ (ಕನಿಷ್ಠ 130 ಕಿ.ಮೀ) ಮಾತ್ರ ದರ ಮತ್ತು ಒಂದು ಚಾಲಕರ ಭತ್ಯೆ ಇರುತ್ತದೆ. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
 faq2Q:"24/7 ಏರ್‌ಪೋರ್ಟ್ ಮತ್ತು ರೈಲ್ವೆ ನಿಲ್ದಾಣ ಪಿಕಪ್ ಲಭ್ಯವಿದೆಯೇ?",faq2A:"ಹೌದು, ತಿರುಚ್ಚಿ, ಚೆನ್ನೈ, ಮಧುರೈ ವಿಮಾನ ನಿಲ್ದಾಣಗಳು ಮತ್ತು ಎಲ್ಲಾ ಪ್ರಮುಖ ನಿಲ್ದಾಣಗಳಿಗೆ 24/7 ಸೇವೆ ಲಭ್ಯವಿದೆ.",
 faq3Q:"ಚಾಲಕ ಮತ್ತು ವಾಹನದ ವಿವರಗಳು ಯಾವಾಗ ಸಿಗುತ್ತವೆ?",faq3A:"ಬುಕಿಂಗ್ ನಂತರ ನಮ್ಮ 24/7 ತಂಡ ದೃಢೀಕರಿಸುತ್ತದೆ ಮತ್ತು ಪಿಕಪ್‌ಗೆ 2-3 ಗಂಟೆ ಮೊದಲು SMS/WhatsApp ಮೂಲಕ ವಿವರ ಕಳುಹಿಸುತ್ತದೆ.",
-faq4Q:"ಊಟಿ, ಕೊಡೈಕೆನಾಲ್, ಮುನ್ನಾರ್‌ಗೆ ಹಿಲ್-ಸ್ಟೇಷನ್ ಚಾರ್ಜ್ ಇದೆಯೇ?",faq4A:"ಹೌದು, ಬೆಟ್ಟದ ಮಾರ್ಗಗಳಿಗೆ ಪ್ರಮಾಣಿತ ಹಿಲ್ ಭತ್ಯೆ ಮತ್ತು ರಾಜ್ಯ ಪ್ರವೇಶ ಶುಲ್ಕ ಅನ್ವಯವಾಗಬಹುದು.",
-faq5Q:"ಬುಕಿಂಗ್ ನಂತರ ಸಮಯ ಬದಲಾಯಿಸಬಹುದೇ ಅಥವಾ ರದ್ದುಗೊಳಿಸಬಹುದೇ?",faq5A:"ಹೌದು, ಮುಂಗಡ ಪಾವತಿ ಇಲ್ಲದಿರುವುದರಿಂದ 9585951177 ಗೆ ಕರೆ ಅಥವಾ WhatsApp ಮಾಡಿ ಬದಲಾಯಿಸಬಹುದು.",
+faq4Q:"ಊಟಿ, ಕೊಡೈಕೆನಾల్, ಮುನ್ನಾರ್‌ಗೆ ಹಿಲ್-ಸ್ಟೇಷನ್ ಚಾರ್ಜ್ ಇದೆಯೇ?",faq4A:"ಹೌದು, ಬೆಟ್ಟದ ಮಾರ್ಗಗಳಿಗೆ ಪ್ರಮಾಣಿತ ಹಿಲ್ ಭತ್ಯೆ ಮತ್ತು ರಾಜ್ಯ ಪ್ರವೇಶ ಶುಲ್ಕ ಅನ್ವಯವಾಗಬಹುದು.",
+faq5Q:"ಬುకింగ్ ನಂತರ ಸಮಯ ಬದಲಾಯಿಸಬಹುದೇ ಅಥವಾ ರದ್ದುಗೊಳಿಸಬಹುದೇ?",faq5A:"ಹೌದು, ಮುன்பணம் இல்லாததால் 9585951177 ಗೆ ಕರೆ ಅಥವಾ WhatsApp ಮಾಡಿ ಬದಲಾಯಿಸಬಹುದು.",
 officeTitle:"ನಮ್ಮ ಕಚೇರಿ",officeMapBtn:"📍 ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",
-footerAbout:"ತಮಿಳುನಾಡು ಮತ್ತು ಹತ್ತಿರದ ನಗರಗಳಿಗೆ 24/7 ಔಟ್‌ಸ್ಟೇಷನ್ ಡ್ರಾಪ್ ಟ್ಯಾಕ್ಸಿ ಸೇವೆ. ಟೋಲ್, permit, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
+footerAbout:"ತಮಿಳುನಾಡು ಮತ್ತು ಹತ್ತಿರದ ನಗರಗಳಿಗೆ 24/7 ಔಟ್‌ಸ್ಟೇಷನ್ ಡ್ರಾಪ್ ಟ್ಯಾಕ್ಸಿ ಸೇವೆ. ಟೋಲ್, ಪರ್ಮಿಟ್, ಪಾರ್ಕಿಂಗ್ ಪ್ರತ್ಯೇಕ.",
 footerLinks:"ತ್ವರಿತ ಲಿಂಕ್‌ಗಳು",footerSupport:"24/7 ಗ್ರಾಹಕ ಸೇವೆ",btnClose:"ಮುಚ್ಚಿ",
 selPickupOpt:"ಪಿಕಪ್ ನಗರ ಆಯ್ಕೆಮಾಡಿ",selDropOpt:"ಡ್ರಾಪ್ ನಗರ ಆಯ್ಕೆಮಾಡಿ",
 copyright:"© 2026 TRIP ONE WAY CABS. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
@@ -1500,14 +1499,25 @@ e.target.value=v.slice(0,10);
 });
 
 async function sendTelegramNotification(text){
-if(!TELEGRAM_BOT_TOKEN||!TELEGRAM_CHAT_ID)return;
+if(!TELEGRAM_BOT_TOKEN||!TELEGRAM_CHAT_ID)return false;
 const url=`https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_BOT_TOKEN)}/sendMessage`;
-await fetch(url,{
+try{
+const res=await fetch(url,{
 method:"POST",
 keepalive:true,
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text})
 });
+const json=await res.json();
+if(!json.ok){
+console.warn("Telegram API error:",json);
+return false;
+}
+return true;
+}catch(err){
+console.warn("Telegram fetch failed:",err);
+return false;
+}
 }
 
 function validateAndGetBookingDetails(){
@@ -1590,15 +1600,16 @@ const controller=typeof AbortController!=="undefined"?new AbortController():null
 const timeoutId=controller?setTimeout(()=>controller.abort(),3500):null;
 
 try{
-const requests=[
-fetch(EMAIL_ENDPOINT,{
+const requests=[];
+if(EMAIL_ENDPOINT){
+requests.push(fetch(EMAIL_ENDPOINT,{
 method:"POST",
 keepalive:true,
 signal:controller?controller.signal:undefined,
 headers:{"Content-Type":"application/json","Accept":"application/json"},
 body:JSON.stringify(data.payload)
-})
-];
+}));
+}
 if(WEBHOOK_URL){
 requests.push(fetch(WEBHOOK_URL,{
 method:"POST",
@@ -1614,8 +1625,8 @@ requests.push(sendTelegramNotification(data.fullText));
 }
 
 const results=await Promise.allSettled(requests);
-const emailRes=results[0];
-if(emailRes&&emailRes.status==="fulfilled"&&emailRes.value.ok)emailSent=true;
+const primaryRes=results[0];
+if(primaryRes&&primaryRes.status==="fulfilled"&&(primaryRes.value.ok||primaryRes.value.type==="opaque"))emailSent=true;
 }catch(_){}
 finally{
 if(timeoutId)clearTimeout(timeoutId);
