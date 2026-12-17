@@ -719,7 +719,6 @@ function gtag_report_conversion(url, extraParams) {
   </div>
 </div>
 
-<!-- Upgraded Executive Booking Form -->
 <div class="booking" id="book">
   <div class="booking-head">
     <div>
@@ -1425,13 +1424,27 @@ bookingForm.addEventListener("submit",e=>{
     </div>
   `;
 
-  $("btnConfirmFinal").addEventListener("click",()=>{
-    const waUrl="https://wa.me/919585951177?"+new URLSearchParams({text:data.fullText}).toString();
-    window.open(waUrl,"_blank","noopener,noreferrer");
+  const confirmBtn=$("btnConfirmFinal");
+  confirmBtn.addEventListener("click",()=>{
+    confirmBtn.disabled=true;
+    confirmBtn.textContent="SENDING CONFIRMATION...";
+
+    const confirmedData=Object.assign({},data,{
+      payload:Object.assign({},data.payload,{
+        Booking_Stage:"CONFIRMED",
+        _subject:`[CONFIRMED] ${data.payload._subject}`
+      }),
+      fullText:`✅ CONFIRMED BOOKING - TRIP ONE WAY CABS\n\n${data.summary}\n\nCustomer tapped CONFIRM BOOKING.`
+    });
+
     if(typeof gtag==="function"){
       gtag_report_conversion(undefined,{contact_channel:"confirm_booking_final"});
     }
-    dispatchBookingBackground(data,"CONFIRMED");
+
+    dispatchBookingBackground(confirmedData,"CONFIRMED");
+
+    $("confirmStatus").textContent="Confirmation sent via Email & Telegram! Our 24/7 desk will contact you shortly.";
+    confirmBtn.textContent="BOOKING CONFIRMED ✓";
   });
 
   $("confirmStatus").textContent=confirmReadyMsg;
