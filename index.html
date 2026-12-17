@@ -1,4 +1,4 @@
- rgba(7,16,41,.1<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -415,6 +415,7 @@ footer{padding-right:22px;padding-bottom:190px}
 .office-card{grid-template-columns:1fr;padding:24px}
 .map-container{height:220px}
 footer{padding-right:16px;padding-bottom:168px}
+.confirm-box{padding-bottom:116px}
 .floating-offer{left:10px;bottom:82px;padding:7px 11px;font-size:11px;gap:6px}
 .floating-offer-icon{width:19px;height:19px;font-size:10.5px}
 .floatbar{right:8px;left:8px;bottom:8px;z-index:40;flex-direction:row;background:rgba(4,9,24,.96);backdrop-filter:blur(8px);padding:8px;border:1px solid rgba(251,191,36,.42);border-radius:16px;gap:6px;min-width:0}
@@ -430,11 +431,32 @@ footer{padding-right:16px;padding-bottom:168px}
 .nav-call{padding:7px 11px;font-size:12px}
 .nav-call .call-full{display:none}
 .nav-call .call-short{display:inline}
-.hero{padding:52px 16px 104px}
+.hero{padding:44px 14px 104px}
 .eyebrow{padding:7px 14px;font-size:11.5px;margin-bottom:18px}
-.booking{padding:24px}
+.booking{padding:16px}
 .form-row,.calc-box,.city-row{grid-template-columns:1fr}
 .swap-btn{width:100%;height:36px;margin-bottom:14px}
+.confirm-box{padding:14px 12px 116px;border-radius:12px}
+.confirm-badge{width:34px;height:34px;font-size:17px;margin-bottom:6px}
+.confirm-box h3{font-size:16.5px;margin-bottom:2px}
+.confirm-box > p{font-size:12px;margin-bottom:10px;line-height:1.4}
+.corp-bill{margin:10px 0 12px;border-radius:10px}
+.corp-bill-head{padding:9px 10px}
+.corp-bill-brand svg{width:34px;height:24px}
+.corp-bill-brand strong{font-size:12px}
+.corp-bill-brand small,.corp-bill-tag{font-size:10px}
+.corp-bill-ribbon{font-size:9.5px}
+.corp-bill-ribbon span:first-child,.corp-bill-ribbon span:last-child{padding:5px 6px}
+.corp-bill-body{padding:9px 10px}
+.corp-bill-grid{gap:5px 8px;padding-bottom:7px;margin-bottom:7px}
+.corp-bill-grid span{font-size:9.5px}
+.corp-bill-grid strong{font-size:11.5px;word-break:break-word}
+.corp-bill-table{font-size:11.5px}
+.corp-bill-table th{font-size:9.5px;padding-bottom:4px}
+.corp-bill-table td{padding:4px 0}
+.corp-bill-table tr.corp-total td{padding:6px 8px;font-size:12.5px}
+.corp-bill-foot{padding:6px 8px;font-size:10px;line-height:1.35}
+.quick-channels .btn{padding:8px 6px;font-size:11.5px}
 .trust-strip{padding:20px 14px}
 .trust-grid{grid-template-columns:repeat(2,1fr);gap:10px}
 .trust-card{flex-direction:column;gap:8px;padding:13px 12px}
@@ -909,8 +931,8 @@ const TELEGRAM_BOT_TOKEN="";
 const TELEGRAM_CHAT_ID="8971065331";
 const $=id=>document.getElementById(id);
 
-const confirmEmailedMsg="Your request has been dispatched to our 24/7 desk! For immediate WhatsApp/SMS alert, tap below:";
-const confirmReadyMsg="Your booking summary is ready below. Tap WhatsApp, SMS, or Call to connect with our 24/7 dispatch desk:";
+const confirmEmailedMsg="Your request has been sent to our 24/7 desk! For instant WhatsApp/SMS alert, tap below:";
+const confirmReadyMsg="Your booking summary is ready below. Tap WhatsApp, SMS, or Call for instant dispatch confirmation:";
 
 const cities=["Ariyalur","Bengaluru","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Hosur","Kallakurichi","Kanchipuram","Kanyakumari","Karaikudi","Karur","Kodaikanal","Krishnagiri","Kumbakonam","Madurai","Mayiladuthurai","Munnar","Nagapattinam","Nagercoil","Namakkal","Ooty","Palani","Perambalur","Pollachi","Puducherry","Pudukkottai","Rajapalayam","Ramanathapuram","Rameswaram","Ranipet","Salem","Sivaganga","Sivakasi","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli (Trichy)","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vedasandur","Vellore","Viluppuram","Virudhunagar"],
 populateSelect=(el,placeholder)=>{
@@ -1168,6 +1190,7 @@ pickup:p,drop:d,tripType:trip,vehicle:veh,summary,
 payload:{
 _subject:`New Cab Booking: ${p} to ${d} (${trip})`,
 _template:"table",
+_captcha:"false",
 Customer_Name:nm||"Not provided",
 Trip_Type:trip,
 Pickup_City:p,
@@ -1187,7 +1210,7 @@ fullText:"New Booking Request - TRIP ONE WAY CABS\n\n"+summary+"\n\nPlease confi
 
 function dispatchBookingBackground(data){
 const controller=typeof AbortController!=="undefined"?new AbortController():null;
-const timeoutId=controller?setTimeout(()=>controller.abort(),4000):null;
+const timeoutId=controller?setTimeout(()=>controller.abort(),2500):null;
 const requests=[];
 if(WEBHOOK_URL){
 requests.push(fetch(WEBHOOK_URL,{
@@ -1209,7 +1232,7 @@ body:JSON.stringify(data.payload)
 }).then(r=>{
 if(r&&r.ok)$("confirmStatus").textContent=confirmEmailedMsg;
 return r;
-}));
+}).catch(()=>{}));
 }
 if(TELEGRAM_BOT_TOKEN&&TELEGRAM_CHAT_ID){
 requests.push(sendTelegramNotification(data.fullText));
@@ -1323,6 +1346,7 @@ $("linkQuickSms").href=`sms:+919585951177?body=${encodeURIComponent(data.fullTex
 
 $("bookingFormWrap").classList.add("hidden");
 $("bookingConfirm").classList.remove("hidden");
+$("bookingConfirm").scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 
 $("btnNewBooking").addEventListener("click",()=>{
