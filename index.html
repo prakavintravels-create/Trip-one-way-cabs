@@ -316,6 +316,7 @@ input:focus,select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0
 .simple-est-table td:last-child{font-weight:800;color:#071029;text-align:right;width:44%}
 .btn-confirm-booking{display:block;width:100%;text-align:center;padding:14px 18px;border-radius:12px;background:linear-gradient(145deg,#facc15,#fbbf24);color:#071029;font-size:15.5px;font-weight:900;letter-spacing:.6px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(217,119,6,.3);transition:var(--transition)}
 .btn-confirm-booking:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(217,119,6,.42)}
+.btn-confirm-booking:disabled{opacity:.85;cursor:default;transform:none}
 .quick-channels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
 .quick-channels .btn{padding:10px 8px;font-size:12.5px}
 .btn-reset{background:transparent;border:1px solid #cbd5e1;color:var(--muted);width:100%;padding:9px;font-size:12.5px}
@@ -1355,6 +1356,7 @@ function dispatchBookingBackground(data, stage){
   const requests=[];
   if(WEBHOOK_URL){
     const scriptPayload=Object.assign({},payloadCopy,{
+      Booking_Stage:stage||"ESTIMATE",
       name:payloadCopy.Customer_Name,
       phone:payloadCopy.Customer_Mobile,
       from:payloadCopy.Pickup_City,
