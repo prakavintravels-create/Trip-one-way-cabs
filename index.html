@@ -16,9 +16,9 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--surface);color:var(--ink);font-size:16px;line-height:1.6;font-variant-numeric:tabular-nums}
-section,[id]{scroll-margin-top:84px}
+section,[id]{scroll-margin-top:88px}
 
-/* Fast, zero-blue-flash touch response across ALL buttons & links */
+/* Fast, zero-blue-flash touch response across all buttons & links */
 a,button,.btn,.btn-book-pill,.hero-call-bar,.route,.tariff,summary,.trip-toggle button,.swap-btn,.floatbar a,.offer-pill-flicker,.veh-card,.btn-confirm-booking{
   -webkit-tap-highlight-color:transparent;
   -webkit-touch-callout:none;
@@ -30,12 +30,19 @@ a:focus,button:focus{outline:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 a:active,button:active{transform:scale(.97);transition:transform .06s ease-out}
 
-header{position:sticky;top:0;z-index:30;background:rgba(7,16,41,.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--gold)}
-.nav{max-width:1200px;margin:auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font-weight:900}
-.brand-wing-logo{width:56px;height:40px;flex-shrink:0}
-.brand-title{display:block;font-size:16px;font-weight:900;color:var(--gold-light)}
-.brand small{display:block;color:#fff;font-size:9.5px;letter-spacing:2.2px;font-weight:800}
+header{position:sticky;top:0;z-index:30;background:rgba(7,16,41,.98);backdrop-filter:blur(10px);border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(4,9,24,.28)}
+.nav{max-width:1200px;margin:auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.brand-wing-logo{width:64px;height:44px;flex-shrink:0;display:block;filter:drop-shadow(0 3px 10px rgba(251,191,36,.35))}
+.brand-text{display:inline-flex;flex-direction:column;align-items:stretch}
+.brand-title{display:block;font-size:17px;font-weight:900;letter-spacing:.03em;white-space:nowrap;background:linear-gradient(180deg,#fef9c3 0%,#facc15 50%,#d97706 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.05}
+.brand-subrow{display:flex;align-items:center;gap:6px;margin-top:2px}
+.brand-rule-left,.brand-rule-right{height:1.5px;flex:1;min-width:12px;border-radius:999px}
+.brand-rule-left{background:linear-gradient(270deg,#facc15 0%,rgba(217,119,6,0) 100%)}
+.brand-rule-right{background:linear-gradient(90deg,#facc15 0%,rgba(217,119,6,0) 100%)}
+.brand small{display:block;color:#facc15;font-size:10px;letter-spacing:2.6px;font-weight:900;white-space:nowrap;line-height:1}
+.brand-tagline{display:block;color:#ffffff;font-size:9px;font-weight:600;letter-spacing:.2px;margin-top:2px;white-space:nowrap}
+
 .nav-right{display:flex;align-items:center;gap:14px}
 .navlinks{display:flex;gap:18px;list-style:none}
 .navlinks a{color:#e2e8f0;text-decoration:none;font-weight:700;font-size:14px}
@@ -48,17 +55,14 @@ header{position:sticky;top:0;z-index:30;background:rgba(7,16,41,.97);backdrop-fi
 /* Round-type flickering Special Offer badge (NOT in header) */
 .hero-offer-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .offer-pill-flicker{
-  display:inline-flex;align-items:center;gap:6px;
-  border-radius:999px;padding:6px 14px;
-  background:linear-gradient(135deg,#ef4444,#b91c1c);
-  color:#fff;border:1.5px solid var(--gold-light);
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;
+  background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border:1.5px solid var(--gold-light);
   font-size:12px;font-weight:900;letter-spacing:.4px;cursor:pointer;
-  box-shadow:0 0 0 0 rgba(251,191,36,.75);
   animation:roundOfferFlicker 1.35s ease-in-out infinite;
 }
 @keyframes roundOfferFlicker{
   0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(251,191,36,.75)}
-  45%{opacity:.45;box-shadow:0 0 0 8px rgba(251,191,36,0)}
+  45%{opacity:.48;box-shadow:0 0 0 8px rgba(251,191,36,0)}
   70%{opacity:1;box-shadow:0 0 14px rgba(250,204,21,.8)}
 }
 
@@ -191,6 +195,10 @@ footer a,footer p{color:#cbd5e1;text-decoration:none;display:block;margin:6px 0;
   .floatbar .float-mail{display:none!important}
 }
 @media(max-width:640px){
+  .nav{padding:8px 12px}
+  .brand-wing-logo{width:46px;height:32px}
+  .brand-title{font-size:14px}
+  .brand-tagline{display:none}
   .nav-call .call-full{display:none}.nav-call .call-short{display:inline}
   .tariffs,.trust-grid,.routes,.footer-grid{grid-template-columns:1fr}
   .city-row{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:6px}
@@ -221,14 +229,43 @@ function gtag_report_conversion(url, extraParams) {
 </head>
 <body>
 <header>
-  <nav class="nav">
-    <a class="brand" href="#home">
-      <svg class="brand-wing-logo" viewBox="0 0 128 84" fill="none" aria-hidden="true">
-        <path d="M36 25L6 17L12 26L36 31ZM92 25L122 17L116 26L92 31Z" fill="#fbbf24"/>
-        <path d="M35 12C52 7 76 7 93 12L90 45C87 61 74 71 64 76C54 71 41 61 38 45Z" fill="#1e3a8a" stroke="#fbbf24" stroke-width="3"/>
-        <path d="M53 27L65 21H71V59H63V30.5L53 35.5Z" fill="#fef08a"/>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="Trip One Way Cabs">
+      <svg class="brand-wing-logo" viewBox="0 0 128 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="wingGold" x1="4" y1="16" x2="124" y2="66" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fef9c3"/><stop offset="35%" stop-color="#facc15"/><stop offset="75%" stop-color="#d97706"/><stop offset="100%" stop-color="#92400e"/>
+          </linearGradient>
+          <linearGradient id="shieldRim" x1="64" y1="8" x2="64" y2="76" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+          <linearGradient id="shieldCore" x1="64" y1="12" x2="64" y2="72" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1d4ed8"/><stop offset="52%" stop-color="#0f2964"/><stop offset="100%" stop-color="#040d21"/>
+          </linearGradient>
+          <linearGradient id="numGold" x1="56" y1="20" x2="74" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+        <path d="M36 25L6 17L12 26L36 31Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
+        <path d="M36 34L3 28L10 38L36 42Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
+        <path d="M36 44L9 41L16 50L36 51Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
+        <path d="M92 25L122 17L116 26L92 31Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
+        <path d="M92 34L125 28L118 38L92 42Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
+        <path d="M92 44L119 41L112 50L92 51Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
+        <path d="M35 12C52 7 76 7 93 12L90 45C87 61 74 71 64 76C54 71 41 61 38 45L35 12Z" fill="url(#shieldRim)" stroke="#fef9c3" stroke-width="1"/>
+        <path d="M40 16C54 12 74 12 88 16L85.5 44C83 57.5 72 66 64 70.5C56 66 45 57.5 42.5 44L40 16Z" fill="url(#shieldCore)"/>
+        <path d="M53 27L65 21H71V59H63V30.5L53 35.5V27Z" fill="#78350f"/>
+        <path d="M52 25.8L64 19.8H69.5V57.8H61.5V29.3L52 34.2V25.8Z" fill="url(#numGold)" stroke="#fef9c3" stroke-width="0.7"/>
       </svg>
-      <span><span class="brand-title">TRIP ONE WAY</span><small>CABS</small></span>
+      <span class="brand-text">
+        <span class="brand-title">TRIP ONE WAY</span>
+        <span class="brand-subrow">
+          <span class="brand-rule-left" aria-hidden="true"></span>
+          <small>CABS</small>
+          <span class="brand-rule-right" aria-hidden="true"></span>
+        </span>
+        <span class="brand-tagline">Pay only for One Way travel with comfort</span>
+      </span>
     </a>
     <div class="nav-right">
       <ul class="navlinks">
