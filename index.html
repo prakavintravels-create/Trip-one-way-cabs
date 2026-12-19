@@ -173,7 +173,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(7,16,41,.97);backdrop-fi
 .mobile-subnav a{color:#e2e8f0;text-decoration:none;font-size:12px;font-weight:700;padding:4px 7px;border-radius:6px;flex-shrink:0}
 .mobile-subnav a:hover{color:var(--gold)}
 
-.floating-offer{position:fixed;top:76px;left:16px;z-index:25;display:inline-flex;align-items:center;gap:7px;background:rgba(220,38,38,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#ffffff;border:1px solid rgba(251,191,36,.8);border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:var(--transition)}
+.floating-offer{position:fixed;top:76px;left:16px;z-index:25;display:inline-flex;align-items:center;gap:7px;background:rgba(220,38,38,.82);backdrop-filter:blur(8px);color:#ffffff;border:1px solid rgba(251,191,36,.8);border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:var(--transition)}
 .floating-offer:hover{background:rgba(185,28,28,.95);transform:translateY(-1px)}
 .floating-offer-icon{width:20px;height:20px;border-radius:50%;background:linear-gradient(145deg,var(--gold-light),var(--gold));color:var(--navy);display:grid;place-items:center;font-size:11px;font-weight:900}
 
@@ -195,6 +195,7 @@ h1 span{background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(
 
 .hero-cta-block{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:4px;margin-bottom:8px}
 .hero-call-bar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;background:linear-gradient(145deg,#fef08a 0%,#fbbf24 52%,#d97706 100%);color:var(--navy);border:1.5px solid #fef9c3;border-radius:14px;padding:10px 14px;text-decoration:none;box-shadow:0 10px 24px rgba(217,119,6,.35);transition:var(--transition)}
+.hero-call-bar:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(251,191,36,.45)}
 .hero-call-bar svg{width:24px;height:24px;color:var(--navy);flex-shrink:0}
 .hero-call-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
 .hero-call-text strong{font-size:clamp(16px,2vw,20px);font-weight:900}
@@ -397,20 +398,40 @@ footer a:hover{color:var(--gold)}
   footer{padding-right:22px;padding-bottom:130px}
 }
 @media(max-width:768px){
-  .office-card,.calc-box{grid-template-columns:1fr;padding:20px}
+  .office-card{grid-template-columns:1fr;padding:20px}
   .map-container{height:220px}
   footer{padding-right:16px;padding-bottom:108px}
-  .floating-offer{top:104px;left:10px;padding:5px 10px;font-size:11px}
+  .floating-offer{top:auto;bottom:76px;left:12px;padding:5px 11px;font-size:11px;z-index:44}
   .booking{border-radius:18px;width:100%}
-  .booking-head{padding:15px 16px}
+  .booking-head{padding:14px 16px}
   .booking-head h2{font-size:19px}
   .booking-body{padding:14px}
-  .trip-toggle button{padding:10px 8px;font-size:12.5px}
-  .city-row,.form-row,.veh-cards{grid-template-columns:1fr;gap:10px}
-  .swap-btn{width:100%;height:36px;border-radius:10px;margin:0 0 10px}
-  .field{margin-bottom:11px}
-  .field input,.field select{min-height:44px;font-size:15px}
-  .btn-book-now{min-height:48px;font-size:14px}
+  .trip-toggle{margin-bottom:12px}
+  .trip-toggle button{padding:9px 8px;font-size:12.5px}
+  .city-row{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:6px;align-items:end}
+  .swap-btn{width:34px;height:40px;margin-bottom:10px;border-radius:9px;font-size:14px}
+  .form-row{grid-template-columns:1fr 1fr;gap:8px}
+  .veh-cards{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .veh-card{padding:9px 10px}
+  .field{margin-bottom:10px}
+  label{font-size:12px;margin-bottom:4px}
+  input,select{min-height:40px;padding:8px 10px;font-size:14px}
+  .btn-book-now{min-height:46px;font-size:13.5px;padding:12px 14px}
+
+  /* ===== Mobile Instant Fare Estimator Fix ===== */
+  .calc{padding:44px 14px 96px;scroll-margin-top:98px}
+  .calc .section-head{margin-bottom:20px}
+  .calc .section-head h2{font-size:26px;padding-bottom:8px}
+  .calc .section-head p{font-size:13.5px}
+  .calc-box{grid-template-columns:1fr;gap:16px;padding:18px 16px;border-radius:16px}
+  .calc .field{margin-bottom:10px}
+  .calc label{font-size:12px;margin-bottom:4px}
+  .calc input,.calc select{min-height:42px;padding:8px 12px;font-size:15px}
+  .calc-result{padding:18px 14px;border-radius:14px}
+  .amount{font-size:36px;line-height:1.1;margin:6px 0}
+  .breakdown{font-size:12.5px;margin-bottom:14px}
+  .calc-result .btn{width:100%;min-height:46px;font-size:14px}
+
   .floatbar{position:fixed!important;top:auto!important;right:8px!important;left:8px!important;bottom:8px!important;flex-direction:row!important;background:rgba(4,9,24,.97);backdrop-filter:blur(8px);padding:7px;border:1px solid rgba(251,191,36,.5);border-radius:16px;gap:6px;z-index:45}
   .floatbar a{flex:1 1 0;min-width:0;padding:10px 6px;font-size:12px;line-height:1.15;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .floatbar .float-mail{display:none!important}
@@ -724,8 +745,24 @@ $("bookingForm").addEventListener("submit",e=>{
 });
 $("btnNewBooking").onclick=()=>{$("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");};
 
-const calc=()=>{const r=$("calcTrip").value==="twoway",v=$("calcVehicle").value,km=Math.max(1,Number($("calcKm").value)||130),min=r?250:130,b=Math.max(km,min),rate=v==="suv"?(r?19:20):(r?13:14),tot=b*rate+(r?500:400);$("estTotal").textContent="₹"+tot.toLocaleString("en-IN");$("estBreakdown").textContent=`${b} km × ₹${rate}/km + bata`;};
-["calcTrip","calcVehicle","calcKm"].forEach(id=>$(id).addEventListener("input",calc));
+const calc=()=>{
+  const r=$("calcTrip").value==="twoway",
+        v=$("calcVehicle").value,
+        km=Math.max(1,Number($("calcKm").value)||130),
+        days=r?Math.max(1,Math.floor(Number($("calcDays").value)||1)):1,
+        min=r?250*days:130,
+        b=Math.max(km,min),
+        rate=v==="suv"?(r?19:20):(r?13:14),
+        allow=r?500*days:400,
+        tot=b*rate+allow;
+  $("calcDaysWrap").classList.toggle("hidden",!r);
+  $("estTotal").textContent="₹"+tot.toLocaleString("en-IN");
+  const compact=window.matchMedia("(max-width:768px)").matches;
+  $("estBreakdown").textContent=compact
+    ? `${b} km × ₹${rate}/km + ₹${allow} bata${r?` (${days}d)`:""}`
+    : `${b} km billed × ₹${rate}/km + ₹${allow} driver bata${r?` (${days} day${days>1?"s":""})`:""}`;
+};
+["calcTrip","calcVehicle","calcKm","calcDays"].forEach(id=>$(id).addEventListener("input",calc));
 $("btnCalcProceed").onclick=()=>{$("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");$("book").scrollIntoView({behavior:"smooth"});};
 document.querySelectorAll(".choose").forEach(b=>b.onclick=()=>{setTrip(b.dataset.trip);setVeh(b.dataset.vehicle);$("book").scrollIntoView({behavior:"smooth"});});
 document.querySelectorAll(".route button").forEach(b=>b.onclick()=>{$("pickup").value=b.dataset.from;$("drop").value=b.dataset.to;$("book").scrollIntoView({behavior:"smooth"});});
