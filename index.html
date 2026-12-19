@@ -8,7 +8,7 @@
 <meta name="keywords" content="one way drop taxi, drop taxi trichy, outstation cabs tamil nadu, trichy to chennai drop taxi, trichy to bangalore drop taxi, trichy airport taxi, round trip cab trichy, trip one way cabs">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="TRIP ONE WAY CABS">
-<meta name="theme-color" content="#071029">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://www.triponewaycabs.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
@@ -117,25 +117,25 @@
 </script>
 <style>
 :root{
-  --navy:#071029;
-  --navy2:#0e1d44;
-  --navy3:#172e69;
-  --gold:#fbbf24;
-  --gold2:#d97706;
+  --navy:#0f172a;
+  --navy2:#1e293b;
+  --navy3:#334155;
+  --gold:#eab308;
+  --gold2:#ca8a04;
   --gold-bright:#facc15;
   --gold-light:#fef08a;
-  --ink:#0b132b;
+  --ink:#0f172a;
   --muted:#475569;
-  --line:#dbe4f0;
+  --line:#e2e8f0;
   --green:#16a34a;
   --green-dark:#15803d;
   --blue:#1d4ed8;
   --blue-dark:#1e40af;
   --red:#dc2626;
   --white:#ffffff;
-  --surface:#f4f7fc;
-  --shadow:0 12px 30px rgba(7,16,41,.09);
-  --shadow-lg:0 24px 54px rgba(4,9,24,.34);
+  --surface:#ffffff;
+  --shadow:0 10px 26px rgba(15,23,42,.06);
+  --shadow-lg:0 18px 40px rgba(15,23,42,.1);
   --radius:16px;
   --transition:all .22s ease;
   --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;
@@ -143,453 +143,297 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--font-sans);background:var(--surface);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body{font-family:var(--font-sans);background:var(--white);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 h1,h2,h3,.brand-title,.offer-banner-title{font-family:var(--font-heading);letter-spacing:-.02em;line-height:1.18}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-section,[id]{scroll-margin-top:88px}
+section,[id]{scroll-margin-top:96px}
 .btn,.btn-book-pill,.hero-call-bar,.route,.tariff,summary,.trip-toggle button,.swap-btn,.floatbar a,.floating-offer,.touch-link,.slider-btn,.slider-dot,.trust-card,.btn-confirm-booking,.veh-card{
-  -webkit-user-select:none;
-  user-select:none;
-  -webkit-touch-callout:none;
-  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
 }
-header{position:sticky;top:0;z-index:30;background:rgba(7,16,41,.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(4,9,24,.25)}
+
+/* White-only Header */
+header{position:sticky;top:0;z-index:30;background:var(--white);border-bottom:2px solid var(--gold);box-shadow:0 4px 16px rgba(15,23,42,.06)}
 .nav{max-width:1200px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--gold);font-weight:900;line-height:1.08;flex-shrink:0}
-.brand-wing-logo{width:62px;height:44px;flex-shrink:0;display:block;filter:drop-shadow(0 3px 10px rgba(251,191,36,.35))}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy);font-weight:900;line-height:1.08;flex-shrink:0}
+.brand-wing-logo{width:60px;height:42px;flex-shrink:0;display:block}
 .brand-text{display:inline-flex;flex-direction:column;align-items:stretch}
-.brand-title{display:block;font-size:17px;font-weight:900;letter-spacing:.03em;white-space:nowrap;background:linear-gradient(180deg,#fef9c3 0%,#facc15 48%,#d97706 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 1px 1px rgba(0,0,0,.65))}
+.brand-title{display:block;font-size:17px;font-weight:900;letter-spacing:.03em;white-space:nowrap;color:var(--navy)}
 .brand-subrow{display:flex;align-items:center;gap:6px;margin-top:3px}
-.brand-rule-left,.brand-rule-right{height:1.5px;flex:1;min-width:12px;border-radius:999px;opacity:.9}
-.brand-rule-left{background:linear-gradient(270deg,#facc15 0%,rgba(217,119,6,0) 100%)}
-.brand-rule-right{background:linear-gradient(90deg,#facc15 0%,rgba(217,119,6,0) 100%)}
-.brand small{display:block;color:#ffffff;font-size:10px;letter-spacing:2.4px;font-weight:800;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.brand-rule-left,.brand-rule-right{height:1.5px;flex:1;min-width:12px;border-radius:999px;background:var(--gold)}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.4px;font-weight:800;white-space:nowrap}
 .nav-right{display:flex;align-items:center;gap:14px}
 .navlinks{display:flex;align-items:center;gap:18px;list-style:none}
-.navlinks a{color:#e2e8f0;text-decoration:none;font-weight:700;font-size:14px;transition:var(--transition)}
-.navlinks a:hover{color:var(--gold)}
-.nav-call{background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));color:var(--navy)!important;padding:9px 17px;border-radius:999px;font-weight:800!important;box-shadow:0 4px 14px rgba(217,119,6,.32);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-.nav-call:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(251,191,36,.45)}
+.navlinks a{color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;transition:var(--transition)}
+.navlinks a:hover{color:var(--gold2)}
+.nav-call{background:linear-gradient(145deg,var(--gold-light),var(--gold) 55%,var(--gold2));color:var(--navy)!important;padding:9px 17px;border-radius:999px;font-weight:800!important;box-shadow:0 4px 14px rgba(202,138,4,.28);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .nav-call .call-short{display:none}
-.mobile-subnav{display:none;background:#050b1c;border-top:1px solid rgba(251,191,36,.22);padding:8px 10px;overflow-x:auto;white-space:nowrap;gap:8px;justify-content:center;scrollbar-width:none}
+.mobile-subnav{display:none;background:var(--white);border-top:1px solid var(--line);padding:8px 10px;overflow-x:auto;white-space:nowrap;gap:8px;justify-content:center;scrollbar-width:none}
 .mobile-subnav::-webkit-scrollbar{display:none}
-.mobile-subnav a{color:#e2e8f0;text-decoration:none;font-size:12px;font-weight:700;padding:4px 7px;border-radius:6px;flex-shrink:0}
-.mobile-subnav a:hover{color:var(--gold)}
+.mobile-subnav a{color:var(--navy);text-decoration:none;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;flex-shrink:0}
+.mobile-subnav a:hover{background:#fef9c3}
 
 .floating-offer{
-  position:fixed;
-  top:76px;
-  left:16px;
-  z-index:25;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  background:rgba(220,38,38,.78);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  color:#ffffff;
-  border:1px solid rgba(251,191,36,.8);
-  border-radius:999px;
-  padding:6px 13px;
-  font-family:var(--font-sans);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.3px;
-  cursor:pointer;
-  box-shadow:0 4px 12px rgba(0,0,0,.22);
-  transition:var(--transition);
+  position:fixed;top:86px;left:16px;z-index:25;display:inline-flex;align-items:center;gap:7px;
+  background:var(--white);color:var(--red);border:1.5px solid var(--gold);border-radius:999px;
+  padding:6px 13px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(15,23,42,.12)
 }
-.floating-offer:hover{background:rgba(185,28,28,.95);transform:translateY(-1px)}
-.floating-offer-icon{
-  width:20px;height:20px;border-radius:50%;
-  background:linear-gradient(145deg,var(--gold-light),var(--gold));
-  color:var(--navy);display:grid;place-items:center;font-size:11px;font-weight:900;flex-shrink:0
-}
+.floating-offer-icon{width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:11px;font-weight:900}
 
-.hero{background:radial-gradient(circle at 86% 14%,rgba(29,78,216,.48) 0%,transparent 46%),radial-gradient(circle at 15% 88%,rgba(217,119,6,.2) 0%,transparent 44%),linear-gradient(155deg,#0c1d46 0%,var(--navy) 52%,#040918 100%);color:var(--white);padding:56px 24px}
-.hero-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1.05fr;gap:42px;align-items:center}
-.hero-left{display:flex;flex-direction:column;justify-content:center;padding:4px 0}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;color:#071029;background:linear-gradient(135deg,#fef08a 0%,#fbbf24 60%,#d97706 100%);border:1px solid #fef9c3;border-radius:999px;padding:5px 14px;font-size:11.5px;font-weight:900;letter-spacing:.6px;line-height:1.35;margin-bottom:14px;box-shadow:0 6px 18px rgba(251,191,36,.25)}
-h1{font-size:clamp(32px,4.1vw,48px);line-height:1.12;font-weight:900;letter-spacing:-.02em;margin-bottom:12px}
-h1 span{background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-copy{color:#e2e8f0;font-size:15px;line-height:1.58;margin-bottom:16px}
-.hero-copy strong{color:#fde047;font-weight:800}
+/* White-only Hero */
+.hero{background:var(--white);color:var(--ink);padding:44px 24px;border-bottom:1px solid var(--line)}
+.hero-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1.05fr;gap:38px;align-items:center}
+.hero-left{display:flex;flex-direction:column;justify-content:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;color:var(--navy);background:#fef9c3;border:1px solid var(--gold);border-radius:999px;padding:5px 14px;font-size:11.5px;font-weight:900;margin-bottom:14px}
+h1{font-size:clamp(32px,4.1vw,48px);font-weight:900;color:var(--navy);margin-bottom:12px}
+h1 span{color:var(--gold2)}
+.hero-copy{color:var(--muted);font-size:15px;line-height:1.58;margin-bottom:16px}
+.hero-copy strong{color:var(--navy);font-weight:800}
 
-.highlights-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 18px;width:100%;background:rgba(7,16,41,.48);border:1px solid rgba(251,191,36,.22);border-radius:14px;padding:11px 6px;backdrop-filter:blur(6px)}
+.highlights-icons{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 18px;width:100%;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 6px}
 .hi-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6px;position:relative}
-.hi-item:not(:last-child)::after{content:"";position:absolute;right:0;top:12%;height:76%;width:1px;background:rgba(251,191,36,.35)}
-.hi-circle{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);background:rgba(251,191,36,.1);color:var(--gold);display:grid;place-items:center;margin-bottom:6px;box-shadow:0 4px 12px rgba(251,191,36,.18)}
+.hi-item:not(:last-child)::after{content:"";position:absolute;right:0;top:12%;height:76%;width:1px;background:var(--line)}
+.hi-circle{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);background:#fef9c3;color:var(--navy);display:grid;place-items:center;margin-bottom:6px}
 .hi-circle svg{width:19px;height:19px}
-.hi-item span{font-size:11.5px;font-weight:700;color:#f8fafc;line-height:1.22}
+.hi-item span{font-size:11.5px;font-weight:700;color:var(--navy);line-height:1.22}
 
-.hero-cta-block{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:4px;margin-bottom:8px}
-.hero-call-bar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;background:linear-gradient(145deg,#fef08a 0%,#fbbf24 52%,#d97706 100%);color:var(--navy);border:1.5px solid #fef9c3;border-radius:14px;padding:10px 14px;text-decoration:none;box-shadow:0 10px 24px rgba(217,119,6,.35);transition:var(--transition)}
-.hero-call-bar:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(251,191,36,.45)}
+.hero-cta-block{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:4px}
+.hero-call-bar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));color:var(--navy);border:1.5px solid var(--gold2);border-radius:14px;padding:10px 14px;text-decoration:none;transition:var(--transition)}
 .hero-call-bar svg{width:24px;height:24px;color:var(--navy);flex-shrink:0}
 .hero-call-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
-.hero-call-text strong{font-size:clamp(16px,2vw,20px);font-weight:900;letter-spacing:.3px}
-.hero-call-text small{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-top:2px;opacity:.9}
-.btn-book-pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:56px;background:rgba(9,19,49,.95);color:var(--gold-light);border:1.5px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:900;letter-spacing:.6px;text-decoration:none;box-shadow:0 10px 22px rgba(0,0,0,.35);transition:var(--transition);white-space:nowrap}
-.btn-book-pill:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+.hero-call-text strong{font-size:clamp(16px,2vw,20px);font-weight:900}
+.hero-call-text small{font-size:10px;font-weight:800;text-transform:uppercase;margin-top:2px}
+.btn-book-pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:56px;background:var(--white);color:var(--navy);border:2px solid var(--navy);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:900;text-decoration:none;transition:var(--transition);white-space:nowrap}
+.btn-book-pill:hover{background:#fef9c3}
 
-/* ===== Attention Animations: Call Glow + Book Now Shimmer ===== */
-@keyframes callPulseGlow {
-  0% {
-    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.72), 0 10px 24px rgba(217, 119, 6, 0.35);
-    transform: scale(1);
-  }
-  50% {
-    box-shadow: 0 0 0 11px rgba(251, 191, 36, 0), 0 14px 30px rgba(217, 119, 6, 0.5);
-    transform: scale(1.015);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0), 0 10px 24px rgba(217, 119, 6, 0.35);
-    transform: scale(1);
-  }
+/* Attention Animations: Call Glow + Book Now Shimmer */
+@keyframes callPulseGlow{
+  0%{box-shadow:0 0 0 0 rgba(250,204,21,.72),0 10px 24px rgba(202,138,4,.3);transform:scale(1)}
+  50%{box-shadow:0 0 0 11px rgba(250,204,21,0),0 14px 30px rgba(202,138,4,.45);transform:scale(1.015)}
+  100%{box-shadow:0 0 0 0 rgba(250,204,21,0),0 10px 24px rgba(202,138,4,.3);transform:scale(1)}
 }
-.hero-call-bar,
-.floatbar .float-call {
-  animation: callPulseGlow 2s ease-in-out infinite;
+.hero-call-bar,.floatbar .float-call{animation:callPulseGlow 2s ease-in-out infinite}
+@keyframes iconRing{
+  0%,78%,100%{transform:rotate(0deg)}
+  82%{transform:rotate(-12deg)}86%{transform:rotate(12deg)}90%{transform:rotate(-8deg)}94%{transform:rotate(8deg)}
 }
-@keyframes iconRing {
-  0%, 78%, 100% { transform: rotate(0deg); }
-  82% { transform: rotate(-12deg); }
-  86% { transform: rotate(12deg); }
-  90% { transform: rotate(-8deg); }
-  94% { transform: rotate(8deg); }
+.hero-call-bar svg{animation:iconRing 3.2s ease-in-out infinite;transform-origin:center}
+.btn-book-pill,.btn-book-now{position:relative;overflow:hidden}
+.btn-book-pill::after,.btn-book-now::after{
+  content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;
+  background:linear-gradient(120deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 100%);
+  transform:skewX(-22deg);animation:shimmerSwipe 3s ease-in-out infinite;pointer-events:none
 }
-.hero-call-bar svg {
-  animation: iconRing 3.2s ease-in-out infinite;
-  transform-origin: center;
-}
-.btn-book-pill,
-.btn-book-now {
-  position: relative;
-  overflow: hidden;
-}
-.btn-book-pill::after,
-.btn-book-now::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(254, 240, 138, 0.38) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: skewX(-22deg);
-  animation: shimmerSwipe 3s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes shimmerSwipe {
-  0% { left: -75%; }
-  45%, 100% { left: 135%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-call-bar,
-  .hero-call-bar svg,
-  .floatbar .float-call,
-  .btn-book-pill::after,
-  .btn-book-now::after {
-    animation: none !important;
-  }
+@keyframes shimmerSwipe{0%{left:-75%}45%,100%{left:135%}}
+@media(prefers-reduced-motion:reduce){
+  .hero-call-bar,.hero-call-bar svg,.floatbar .float-call,.btn-book-pill::after,.btn-book-now::after{animation:none!important}
 }
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:14px;transition:var(--transition)}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
-.btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
-.btn-green{background:var(--green);color:var(--white);box-shadow:0 6px 16px rgba(22,163,74,.28)}
-.btn-green:hover{background:var(--green-dark)}
-.btn-blue{background:var(--blue);color:var(--white);box-shadow:0 6px 16px rgba(29,78,216,.28)}
-.btn-blue:hover{background:var(--blue-dark)}
-.btn-gold{background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));color:var(--navy);box-shadow:0 6px 18px rgba(217,119,6,.3)}
-.btn-gold:hover{box-shadow:0 10px 22px rgba(251,191,36,.42)}
-.btn-book-now{width:100%;padding:15px 20px;font-size:15px;font-weight:900;letter-spacing:.7px;margin-top:6px;background:linear-gradient(145deg,var(--gold-light) 0%,var(--gold) 48%,var(--gold2) 100%);color:var(--navy);border:1.5px solid var(--gold2);border-radius:12px;box-shadow:0 10px 24px rgba(217,119,6,.32)}
-.btn-book-now:hover{background:linear-gradient(145deg,var(--navy) 0%,var(--navy2) 100%);color:var(--gold);border-color:var(--gold);box-shadow:0 12px 26px rgba(7,16,41,.28)}
+.btn-green{background:var(--green);color:var(--white)}
+.btn-blue{background:var(--blue);color:var(--white)}
+.btn-gold{background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));color:var(--navy)}
+.btn-book-now{width:100%;padding:15px 20px;font-size:15px;font-weight:900;letter-spacing:.7px;margin-top:6px;background:linear-gradient(145deg,var(--gold-light) 0%,var(--gold) 48%,var(--gold2) 100%);color:var(--navy);border:1.5px solid var(--gold2);border-radius:12px}
 
-.booking{background:var(--white);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(251,191,36,.45)}
-.booking-head{background:linear-gradient(135deg,#071029 0%,#122659 100%);padding:18px 22px;border-bottom:4px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.booking-head h2{color:#fff;font-size:21px;font-weight:900;margin:0}
-.booking-head p{color:#cbd5e1;font-size:12.5px;margin-top:2px}
-.booking-badge{background:rgba(251,191,36,.16);border:1px solid var(--gold);color:var(--gold-light);font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap}
+/* Booking Card (White surface with crisp gold/slate borders) */
+.booking{background:var(--white);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);border:1.5px solid var(--line)}
+.booking-head{background:var(--white);padding:18px 22px;border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.booking-head h2{color:var(--navy);font-size:21px;font-weight:900;margin:0}
+.booking-head p{color:var(--muted);font-size:12.5px;margin-top:2px}
+.booking-badge{background:#fef9c3;border:1px solid var(--gold);color:var(--navy);font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap}
 .booking-body{padding:20px 22px 22px}
 
-.trip-toggle{display:grid;grid-template-columns:1fr 1fr;background:#eef3fa;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px;gap:4px}
-.trip-toggle button{border:0;background:transparent;border-radius:9px;padding:10px 12px;font-weight:800;font-size:13.5px;color:var(--muted);cursor:pointer;transition:var(--transition)}
-.trip-toggle button.active{background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold);box-shadow:0 3px 10px rgba(7,16,41,.22)}
+.trip-toggle{display:grid;grid-template-columns:1fr 1fr;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px;gap:4px}
+.trip-toggle button{border:0;background:transparent;border-radius:9px;padding:10px 12px;font-weight:800;font-size:13.5px;color:var(--muted);cursor:pointer}
+.trip-toggle button.active{background:linear-gradient(145deg,var(--gold-light),var(--gold));color:var(--navy)}
 
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .city-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
-.swap-btn{height:40px;width:40px;margin-bottom:14px;border:1.5px solid var(--gold2);border-radius:50%;background:#fffbeb;color:var(--navy);font-weight:900;font-size:16px;cursor:pointer;display:grid;place-items:center;transition:var(--transition);flex-shrink:0}
-.swap-btn:hover{background:var(--gold);transform:rotate(180deg)}
+.swap-btn{height:40px;width:40px;margin-bottom:14px;border:1.5px solid var(--gold);border-radius:50%;background:#fef9c3;color:var(--navy);font-weight:900;font-size:16px;cursor:pointer;display:grid;place-items:center}
 
 .field{margin-bottom:12px;min-width:0}
-label{display:block;color:var(--navy);font-size:12.5px;font-weight:800;margin-bottom:5px;letter-spacing:.1px}
-input,select{width:100%;min-width:0;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;background:var(--white);color:var(--ink);min-height:42px;transition:var(--transition)}
-input:hover,select:hover{border-color:#94a3b8}
-input:focus,select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(251,191,36,.24)}
+label{display:block;color:var(--navy);font-size:12.5px;font-weight:800;margin-bottom:5px}
+input,select{width:100%;min-width:0;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;background:var(--white);color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(250,204,21,.28)}
 .ampm-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
 
-.route-preview{background:linear-gradient(90deg,#fffbeb 0%,#fef3c7 100%);border:1.5px solid #f59e0b;color:#78350f;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.4}
-.route-preview .bata-chip{background:#071029;color:#facc15;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.route-preview{background:#fef9c3;border:1.5px solid var(--gold);color:var(--navy);border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.route-preview .bata-chip{background:var(--white);color:var(--navy);border:1px solid var(--gold2);font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
 
 .veh-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.veh-card{border:1.5px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:10px 12px;cursor:pointer;transition:var(--transition);text-align:left;display:flex;flex-direction:column;gap:2px}
-.veh-card:hover{border-color:var(--gold2);background:#fffbeb}
-.veh-card.active{border:2px solid var(--gold2);background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 100%);box-shadow:0 4px 14px rgba(217,119,6,.18)}
+.veh-card{border:1.5px solid #cbd5e1;background:var(--white);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+.veh-card.active{border:2px solid var(--gold2);background:#fefce8}
 .veh-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .veh-card strong{font-size:14px;color:var(--navy);font-weight:900}
-.veh-rate{font-size:12.5px;font-weight:900;color:#b45309;background:#fde68a;padding:2px 7px;border-radius:999px}
-.veh-card small{font-size:11.5px;color:#475569;font-weight:600}
+.veh-rate{font-size:12.5px;font-weight:900;color:var(--navy);background:#fef08a;padding:2px 7px;border-radius:999px}
+.veh-card small{font-size:11.5px;color:var(--muted);font-weight:600}
 
-.phone-group{display:flex;align-items:stretch;border:1.5px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#fff;transition:var(--transition)}
-.phone-group:focus-within{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(251,191,36,.24)}
-.phone-prefix{display:flex;align-items:center;padding:0 12px;background:#eef3fa;color:var(--navy);font-weight:800;font-size:14px;border-right:1px solid #cbd5e1;flex-shrink:0}
+.phone-group{display:flex;align-items:stretch;border:1.5px solid #cbd5e1;border-radius:10px;overflow:hidden;background:var(--white)}
+.phone-prefix{display:flex;align-items:center;padding:0 12px;background:#f8fafc;color:var(--navy);font-weight:800;font-size:14px;border-right:1px solid #cbd5e1}
 .phone-group input{border:0;border-radius:0;box-shadow:none!important}
 
 .hidden{display:none!important}
-.note{font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.5;text-align:center}
+.note{font-size:12.5px;color:var(--muted);margin-top:9px;text-align:center}
 
-.confirm-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:18px 16px;text-align:center}
+.confirm-box{background:var(--white);border:1.5px solid #86efac;border-radius:14px;padding:18px 16px;text-align:center}
 .confirm-badge{width:42px;height:42px;border-radius:50%;background:var(--green);color:var(--white);font-size:20px;font-weight:900;display:grid;place-items:center;margin:0 auto 8px}
-.confirm-box h3{color:#14532d;font-size:18px;font-weight:800;margin-bottom:3px}
-.confirm-box > p{font-size:13px;color:#166534;margin-bottom:12px}
-.simple-est-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:18px 16px;text-align:left;box-shadow:0 10px 26px rgba(7,16,41,.08);margin:10px 0 14px}
+.simple-est-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-align:left;margin:10px 0 14px}
 .simple-est-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.simple-est-pill{text-align:center;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:800;background:#f1f5f9;color:#64748b}
-.simple-est-pill.active{background:linear-gradient(145deg,#facc15,#fbbf24);color:#071029;box-shadow:0 4px 12px rgba(251,191,36,.35)}
-.simple-est-route h4{font-family:var(--font-heading);font-size:20px;font-weight:900;color:#071029;margin-bottom:2px}
-.simple-est-route p{font-size:13px;color:#475569;font-weight:600;margin-bottom:14px}
-.simple-est-total{text-align:center;font-family:var(--font-heading);font-size:22px;font-weight:900;color:#071029;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0}
-.simple-est-total span{color:#dc2626}
+.simple-est-pill{text-align:center;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:800;background:#f8fafc;color:var(--muted);border:1px solid var(--line)}
+.simple-est-pill.active{background:linear-gradient(145deg,var(--gold-light),var(--gold));color:var(--navy);border-color:var(--gold2)}
+.simple-est-route h4{font-size:20px;font-weight:900;color:var(--navy);margin-bottom:2px}
+.simple-est-route p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.simple-est-total{text-align:center;font-size:22px;font-weight:900;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.simple-est-total span{color:var(--red)}
 .simple-est-table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px}
-.simple-est-table td{padding:10px 8px;border:1px solid #e2e8f0;color:#334155}
-.simple-est-table td:last-child{font-weight:800;color:#071029;text-align:right;width:44%}
-.btn-confirm-booking{display:block;width:100%;text-align:center;padding:14px 18px;border-radius:12px;background:linear-gradient(145deg,#facc15,#fbbf24);color:#071029;font-size:15.5px;font-weight:900;letter-spacing:.6px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(217,119,6,.3);transition:var(--transition)}
-.btn-confirm-booking:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(217,119,6,.42)}
-.btn-confirm-booking:disabled{opacity:.85;cursor:default;transform:none}
+.simple-est-table td{padding:10px 8px;border:1px solid var(--line);color:var(--ink)}
+.simple-est-table td:last-child{font-weight:800;text-align:right;width:44%}
+.btn-confirm-booking{display:block;width:100%;text-align:center;padding:14px 18px;border-radius:12px;background:linear-gradient(145deg,var(--gold-light),var(--gold));color:var(--navy);font-size:15.5px;font-weight:900;border:1.5px solid var(--gold2);cursor:pointer}
 .quick-channels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
-.quick-channels .btn{padding:10px 8px;font-size:12.5px}
-.btn-reset{background:transparent;border:1px solid #cbd5e1;color:var(--muted);width:100%;padding:9px;font-size:12.5px}
-.btn-reset:hover{background:#f1f5f9;color:var(--navy)}
+.btn-reset{background:var(--white);border:1px solid #cbd5e1;color:var(--muted);width:100%;padding:9px;font-size:12.5px}
 
-.trust-strip{background:var(--white);border-bottom:1px solid var(--line);padding:26px 22px}
+/* Trust, Tariff, Estimator, Routes, Reviews, FAQ, Office, Footer — White-only */
+.trust-strip{background:var(--white);border-bottom:1px solid var(--line);padding:24px 22px}
 .trust-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.trust-card{display:flex;align-items:flex-start;gap:12px;background:var(--surface);border:1px solid var(--line);border-top:3.5px solid var(--gold);border-radius:14px;padding:16px 15px;text-decoration:none;color:inherit;box-shadow:0 4px 12px rgba(7,16,41,.05);transition:var(--transition)}
-.trust-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(7,16,41,.1)}
-.trust-card.tc-support{border-top-color:#f59e0b;background:linear-gradient(180deg,#fffbeb 0%,#f8fafc 100%)}
-.trust-card.tc-cities{border-top-color:#2563eb;background:linear-gradient(180deg,#eff6ff 0%,#f8fafc 100%)}
-.trust-card.tc-verified{border-top-color:#16a34a;background:linear-gradient(180deg,#f0fdf4 0%,#f8fafc 100%)}
-.trust-card.tc-zero{border-top-color:#ea580c;background:linear-gradient(180deg,#fff7ed 0%,#f8fafc 100%)}
-.trust-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px rgba(7,16,41,.14)}
-.trust-icon svg{width:22px;height:22px;display:block}
-.tc-support .trust-icon{background:linear-gradient(135deg,#facc15,#d97706);color:#071029}
-.tc-cities .trust-icon{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#ffffff}
-.tc-verified .trust-icon{background:linear-gradient(135deg,#22c55e,#15803d);color:#ffffff}
-.tc-zero .trust-icon{background:linear-gradient(135deg,#fb923c,#dc2626);color:#ffffff}
-.trust-card strong{display:block;font-family:var(--font-heading);font-size:21px;font-weight:900;color:var(--navy);line-height:1.15}
-.trust-card span{display:block;font-size:13.5px;color:var(--navy2);font-weight:800;margin-top:2px;line-height:1.3}
-.trust-card small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.35}
+.trust-card{display:flex;align-items:flex-start;gap:12px;background:var(--white);border:1px solid var(--line);border-top:3.5px solid var(--gold);border-radius:14px;padding:16px 15px;text-decoration:none;color:inherit}
+.trust-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fef9c3;color:var(--navy);border:1px solid var(--gold)}
+.trust-icon svg{width:22px;height:22px}
+.trust-card strong{display:block;font-size:20px;font-weight:900;color:var(--navy)}
+.trust-card span{display:block;font-size:13px;color:var(--ink);font-weight:700}
+.trust-card small{display:block;font-size:11.5px;color:var(--muted)}
 
-section{padding:76px 22px}
+section{padding:64px 22px;background:var(--white)}
 .container{max-width:1200px;margin:auto}
-.section-head{text-align:center;max-width:720px;margin:0 auto 44px}
-.section-head h2{font-family:var(--font-heading);font-size:clamp(29px,3.4vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.18;color:var(--navy);display:inline-block;position:relative;padding-bottom:12px;margin-bottom:12px}
-.section-head h2::after{content:"";display:block;width:68px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin:10px auto 0}
-.section-head p{color:var(--muted);font-size:15.5px;line-height:1.6}
+.section-head{text-align:center;max-width:720px;margin:0 auto 38px}
+.section-head h2{font-size:clamp(28px,3.4vw,36px);font-weight:900;color:var(--navy);display:inline-block;padding-bottom:10px;margin-bottom:10px}
+.section-head h2::after{content:"";display:block;width:68px;height:4px;border-radius:999px;background:var(--gold);margin:10px auto 0}
+.section-head p{color:var(--muted);font-size:15px}
 
-.offer-banner{background:linear-gradient(135deg,#0c1e4a 0%,var(--navy) 60%,#050b1c 100%);color:var(--white);border:2px solid var(--gold);border-radius:16px;padding:18px 24px;margin-bottom:28px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 12px 28px rgba(7,16,41,.18)}
-.offer-banner-left{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
-.offer-banner-pill{background:var(--red);color:var(--white);border:1px solid #fca5a5;font-size:12px;font-weight:900;letter-spacing:.8px;padding:6px 14px;border-radius:999px;text-transform:uppercase;animation:none}
-.offer-banner-title{font-size:20px;font-weight:900;color:var(--gold)}
-.offer-banner-sub{font-size:14px;color:#e2e8f0;font-weight:600}
-
-.offer-modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,9,24,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
-.offer-modal{background:var(--white);color:var(--ink);border-top:5px solid var(--gold);border-radius:18px;max-width:400px;width:100%;padding:24px;text-align:center;box-shadow:var(--shadow-lg)}
-.offer-modal-pill{display:inline-block;background:var(--red);color:var(--white);font-size:11.5px;font-weight:900;letter-spacing:.8px;padding:5px 12px;border-radius:999px;margin-bottom:12px}
-.offer-modal h3{color:var(--navy);font-size:22px;font-weight:900;margin-bottom:8px}
-.offer-modal p{color:var(--muted);font-size:14.5px;margin-bottom:18px}
-.offer-modal-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:stretch}
-.offer-modal-actions .btn{padding:11px 12px;font-size:13px;white-space:nowrap}
-.offer-modal-close{background:#f1f5f9;color:var(--navy);border:1px solid #cbd5e1;border-radius:10px;padding:11px 14px;font-weight:800;font-size:13px;cursor:pointer}
-.offer-modal-close:hover{background:#e2e8f0}
+.offer-banner{background:var(--white);color:var(--navy);border:2px solid var(--gold);border-radius:16px;padding:16px 22px;margin-bottom:26px;display:flex;align-items:center;justify-content:center;text-align:center}
+.offer-banner-left{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.offer-banner-pill{background:var(--red);color:var(--white);font-size:12px;font-weight:900;padding:5px 13px;border-radius:999px}
+.offer-banner-title{font-size:19px;font-weight:900;color:var(--navy)}
+.offer-banner-sub{font-size:13.5px;color:var(--muted);font-weight:600}
 
 .tariffs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.tariff{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:var(--transition)}
-.tariff:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(7,16,41,.14)}
-.tariff.featured{border:2px solid var(--gold);background:linear-gradient(180deg,#fffbeb 0%,#ffffff 38%)}
-.tag{display:inline-block;align-self:flex-start;background:#e0e7ff;color:#1e3a8a;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.4px;margin-bottom:10px}
-.tag.round{background:#fef3c7;color:#92400e}
-.tariff h3{color:var(--navy);font-size:20.5px;font-weight:800}
+.tariff{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;display:flex;flex-direction:column}
+.tariff.featured{border:2px solid var(--gold)}
+.tag{display:inline-block;align-self:flex-start;background:#fef9c3;color:var(--navy);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:900;margin-bottom:10px}
+.tariff h3{color:var(--navy);font-size:20px;font-weight:800}
 .models{color:var(--muted);font-size:13px;min-height:40px;margin-top:5px}
-.price{font-family:var(--font-heading);font-size:33px;font-weight:900;color:var(--navy);margin:14px 0 8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
-.price .orig-price{font-size:18px;color:var(--red);font-weight:800;text-decoration:line-through;text-decoration-thickness:2px}
-.price small{font-size:14px;color:var(--muted);font-weight:700}
-.offer-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#fef2f2;border:1px solid #fca5a5;color:#dc2626;font-size:11px;font-weight:900;letter-spacing:.5px;align-self:center;box-shadow:0 2px 6px rgba(220,38,38,.1)}
-.tariff ul{list-style:none;margin:12px 0 22px;font-size:14px;flex-grow:1}
-.tariff li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:9px 0}
-.tariff li span{color:var(--muted)}
-.tariff li strong{text-align:right;color:var(--navy)}
-.tariff .btn{width:100%;font-size:14px;min-height:46px}
+.price{font-size:32px;font-weight:900;color:var(--navy);margin:12px 0 8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+.price .orig-price{font-size:17px;color:var(--red);text-decoration:line-through}
+.price small{font-size:14px;color:var(--muted)}
+.offer-badge{padding:3px 9px;border-radius:999px;background:#fef2f2;border:1px solid #fca5a5;color:var(--red);font-size:11px;font-weight:900}
+.tariff ul{list-style:none;margin:12px 0 20px;font-size:14px;flex-grow:1}
+.tariff li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0}
+.tariff .btn{width:100%;min-height:46px}
 
-.calc{background:linear-gradient(155deg,#0d1f4b 0%,var(--navy) 55%,#040918 100%);color:var(--white)}
-.calc .section-head h2{color:var(--white)}
-.calc .section-head h2::after{background:linear-gradient(90deg,var(--gold-light),var(--gold))}
-.calc .section-head p{color:#cbd5e1}
-.calc-box{max-width:920px;margin:auto;background:rgba(14,29,68,.92);backdrop-filter:blur(10px);border:1px solid rgba(251,191,36,.38);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;box-shadow:0 20px 44px rgba(4,9,24,.38)}
-.calc label{color:var(--gold)}
-.calc input,.calc select{background:#060e24;color:var(--white);border-color:#2b3e6b}
-.calc input:focus,.calc select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(251,191,36,.24)}
-.calc-result{background:#050b1c;border:1px solid rgba(251,191,36,.28);border-radius:16px;padding:28px 24px;text-align:center}
-.calc-result .muted{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:1.1px;font-weight:700}
-.min-pill{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.45);color:var(--gold);font-size:11.5px;font-weight:800}
-.amount{font-family:var(--font-heading);font-size:44px;font-weight:900;background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:8px 0}
-.breakdown{font-size:13.5px;color:#cbd5e1;margin-bottom:20px;line-height:1.55}
+.calc{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc-box{max-width:920px;margin:auto;background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.calc-result{background:#fefce8;border:1.5px solid var(--gold);border-radius:16px;padding:24px;text-align:center}
+.calc-result .muted{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700}
+.min-pill{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--white);border:1px solid var(--gold);color:var(--navy);font-size:11.5px;font-weight:800}
+.amount{font-size:42px;font-weight:900;color:var(--navy);margin:8px 0}
+.breakdown{font-size:13.5px;color:var(--muted);margin-bottom:18px}
 
-.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.route{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 4px 14px rgba(7,16,41,.05);transition:var(--transition)}
-.route:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 22px rgba(7,16,41,.1)}
-.route h3{font-size:16.5px;font-weight:800;color:var(--navy)}
-.route p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
-.route .fare-line{color:var(--navy2);font-weight:700;display:block;margin-top:3px}
-.route button{background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold);border:1px solid rgba(251,191,36,.35);border-radius:9px;padding:10px 15px;font-weight:800;font-size:13.5px;cursor:pointer;transition:var(--transition);flex-shrink:0}
-.route button:hover{background:linear-gradient(145deg,var(--gold-light),var(--gold2));color:var(--navy);border-color:var(--gold2);transform:translateY(-1px)}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.route{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.route h3{font-size:16px;font-weight:800;color:var(--navy)}
+.route p{font-size:13px;color:var(--muted);margin-top:3px}
+.route button{background:var(--gold);color:var(--navy);border:1px solid var(--gold2);border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}
 
-.reviews-section{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.reviews-wrap{position:relative}
-.reviews-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px) / 3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 16px;scrollbar-width:thin;scrollbar-color:var(--gold2) #e2e8f0}
-.reviews-track::-webkit-scrollbar{height:6px}
-.reviews-track::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:999px}
-.reviews-track::-webkit-scrollbar-track{background:#e2e8f0;border-radius:999px}
-.review-card{scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;box-shadow:0 6px 18px rgba(7,16,41,.05);transition:var(--transition)}
-.review-card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.review-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.stars{color:var(--gold2);font-size:15.5px;letter-spacing:2px}
-.trip-chip{font-size:11.5px;font-weight:800;color:var(--navy);background:#fef3c7;border:1px solid #f59e0b;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.review-card p{font-size:14.5px;color:var(--ink);line-height:1.65}
-.reviewer-row{display:flex;align-items:center;gap:12px}
-.avatar-badge{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold);border:1.5px solid var(--gold);font-family:var(--font-heading);font-size:13.5px;font-weight:900;display:grid;place-items:center;flex-shrink:0}
-.reviewer{font-size:13px;color:var(--muted);font-weight:700}
-.reviewer strong{color:var(--navy);font-size:14px;display:block}
-.slider-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;flex-wrap:wrap}
-.slider-btn{width:40px;height:40px;border-radius:50%;border:1px solid #cbd5e1;background:var(--white);color:var(--navy);font-size:18px;font-weight:900;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 10px rgba(7,16,41,.06);transition:var(--transition)}
-.slider-btn:hover{background:var(--navy);color:var(--gold);border-color:var(--navy)}
-.slider-dots{display:flex;align-items:center;gap:7px}
-.slider-dot{width:9px;height:9px;border-radius:999px;border:0;background:#cbd5e1;cursor:pointer;padding:0;transition:var(--transition)}
+.reviews-section{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.reviews-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px) / 3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.review-card{scroll-snap-align:start;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.review-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.stars{color:var(--gold2);font-size:15px}
+.trip-chip{font-size:11.5px;font-weight:800;color:var(--navy);background:#fef9c3;border:1px solid var(--gold);padding:3px 10px;border-radius:999px}
+.reviewer-row{display:flex;align-items:center;gap:10px}
+.avatar-badge{width:38px;height:38px;border-radius:50%;background:#fef9c3;color:var(--navy);border:1.5px solid var(--gold);font-size:13px;font-weight:900;display:grid;place-items:center}
+.slider-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.slider-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--navy);font-size:18px;font-weight:900;cursor:pointer}
+.slider-dots{display:flex;gap:7px}
+.slider-dot{width:9px;height:9px;border-radius:999px;border:0;background:#cbd5e1;cursor:pointer}
 .slider-dot.active{width:22px;background:var(--gold2)}
 
-.faq-list{max-width:860px;margin:auto;display:grid;gap:14px}
-details{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:18px 22px;box-shadow:0 4px 12px rgba(7,16,41,.04)}
-summary{font-family:var(--font-heading);font-weight:800;font-size:16.5px;color:var(--navy);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:21px;color:var(--gold2);font-weight:900;flex-shrink:0}
-details[open] summary::after{content:"−"}
-details p{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted);line-height:1.65}
+.faq-list{max-width:860px;margin:auto;display:grid;gap:12px}
+details{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:16px 20px}
+summary{font-weight:800;font-size:16px;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+details p{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted)}
 
-.office-section{background:#eef3fa;border-top:1px solid var(--line)}
-.office-card{background:linear-gradient(155deg,#0d1f4b 0%,var(--navy) 65%,#040918 100%);color:var(--white);border:1px solid rgba(251,191,36,.32);max-width:940px;margin:auto;border-radius:20px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;box-shadow:0 14px 35px rgba(4,9,24,.24)}
-.office-info h2{font-family:var(--font-heading);color:var(--gold-bright);font-size:clamp(27px,3.1vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.18;margin-bottom:18px;padding-bottom:10px;border-bottom:3px solid rgba(250,204,21,.5);display:inline-block}
-.address-box{background:rgba(255,255,255,.07);border:1px solid rgba(251,191,36,.22);border-radius:14px;padding:18px;font-size:16px;line-height:1.65;color:#f1f5f9;margin-bottom:22px}
-.map-btn{display:inline-block;background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));color:var(--navy);text-decoration:none;font-weight:800;padding:14px 24px;border-radius:12px;font-size:15px;transition:transform .2s ease,box-shadow .2s ease}
-.map-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(250,204,21,.38)}
-.map-container{width:100%;height:270px;border-radius:14px;overflow:hidden;border:2px solid rgba(251,191,36,.28)}
-.map-container iframe{width:100%;height:100%;border:0;display:block}
+.office-section{border-top:1px solid var(--line)}
+.office-card{background:var(--white);color:var(--ink);border:1.5px solid var(--line);max-width:940px;margin:auto;border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.office-info h2{color:var(--navy);font-size:30px;font-weight:900;margin-bottom:14px;border-bottom:3px solid var(--gold);padding-bottom:8px;display:inline-block}
+.address-box{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15.5px;margin-bottom:18px}
+.map-btn{display:inline-block;background:linear-gradient(145deg,var(--gold-light),var(--gold));color:var(--navy);text-decoration:none;font-weight:800;padding:13px 22px;border-radius:12px;border:1px solid var(--gold2)}
+.map-container{width:100%;height:260px;border-radius:14px;overflow:hidden;border:1.5px solid var(--line)}
+.map-container iframe{width:100%;height:100%;border:0}
 
-footer{background:#040918;color:#cbd5e1;padding:54px 22px 36px;padding-right:190px;border-top:3px solid var(--gold)}
-.footer-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1.7fr;gap:38px;margin-bottom:34px}
-footer h3{color:var(--gold);margin-bottom:14px;font-size:17.5px;font-weight:800}
-footer p,footer a{font-size:14.5px;color:#cbd5e1;text-decoration:none;display:block;margin:8px 0;line-height:1.6;transition:var(--transition)}
-footer a:hover{color:var(--gold)}
-.touch-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin:8px 0 16px}
-.touch-link{display:inline-flex;align-items:center;gap:10px;width:fit-content;padding:4px 0;color:#f8fafc!important;font-weight:700;font-size:14.5px;border-bottom:1px solid rgba(251,191,36,.25);transition:var(--transition)}
-.touch-link:hover{color:var(--gold)!important;border-bottom-color:var(--gold);transform:translateX(3px)}
-.icon-badge{width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;flex-shrink:0}
-.icon-badge.call{background:rgba(251,191,36,.18);color:var(--gold)}
-.icon-badge.wa{background:rgba(22,163,74,.22);color:#4ade80}
-.icon-badge.mail{background:rgba(37,99,235,.25);color:#93c5fd}
+footer{background:var(--white);color:var(--ink);padding:46px 22px 32px;padding-right:190px;border-top:3px solid var(--gold)}
+.footer-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1.7fr;gap:34px;margin-bottom:28px}
+footer h3{color:var(--navy);margin-bottom:12px;font-size:17px;font-weight:900}
+footer p,footer a{font-size:14.5px;color:var(--muted);text-decoration:none;display:block;margin:7px 0}
+footer a:hover{color:var(--navy)}
+.touch-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+.touch-link{display:inline-flex;align-items:center;gap:10px;color:var(--navy)!important;font-weight:700}
+.icon-badge{width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;background:#fef9c3;color:var(--navy);border:1px solid var(--gold)}
 .icon-badge svg{width:16px;height:16px}
-.copyright{max-width:1200px;margin:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;text-align:center;font-size:13px;color:#94a3b8}
+.copyright{max-width:1200px;margin:auto;border-top:1px solid var(--line);padding-top:16px;text-align:center;font-size:13px;color:var(--muted)}
+
+.offer-modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+.offer-modal{background:var(--white);color:var(--ink);border-top:5px solid var(--gold);border-radius:18px;max-width:400px;width:100%;padding:24px;text-align:center}
+.offer-modal-pill{display:inline-block;background:var(--red);color:var(--white);font-size:11.5px;font-weight:900;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.offer-modal-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:14px}
+.offer-modal-close{background:#f8fafc;color:var(--navy);border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
 
 .floatbar{position:fixed;right:24px;bottom:28px;z-index:40;display:flex;flex-direction:column;gap:10px}
-.floatbar a{border-radius:999px;padding:11px 16px;text-decoration:none;color:var(--white);font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25);font-size:12.5px;text-align:center;min-width:168px;transition:var(--transition)}
-.floatbar a:hover{transform:translateY(-2px)}
+.floatbar a{border-radius:999px;padding:11px 16px;text-decoration:none;color:var(--white);font-weight:800;box-shadow:0 6px 16px rgba(15,23,42,.15);font-size:12.5px;text-align:center;min-width:168px}
 .float-wa{background:var(--green)}
 .float-mail{background:var(--blue)}
-.float-call{background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));border:1.5px solid var(--gold-light);color:var(--navy)!important}
+.float-call{background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));border:1.5px solid var(--gold2);color:var(--navy)!important}
+.float-book{background:var(--white);border:2px solid var(--navy);color:var(--navy)!important}
 
-@media(max-width:1100px){
-  .navlinks{display:none}
-  .mobile-subnav{display:flex}
-}
+@media(max-width:1100px){.navlinks{display:none}.mobile-subnav{display:flex}}
 @media(max-width:960px){
-  .hero-grid{grid-template-columns:1fr;gap:30px}
-  .trust-grid{grid-template-columns:repeat(2,1fr)}
-  .tariffs{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .trust-grid,.tariffs{grid-template-columns:repeat(2,1fr)}
   .reviews-track{grid-auto-columns:calc((100% - 20px) / 2)}
-  footer{padding-right:22px;padding-bottom:130px}
+  footer{padding-right:22px;padding-bottom:120px}
 }
 @media(max-width:768px){
-  .office-card{grid-template-columns:1fr;padding:24px}
+  .office-card,.calc-box{grid-template-columns:1fr;padding:20px}
   .map-container{height:220px}
-  footer{padding-right:16px;padding-bottom:110px}
-  .floating-offer{top:104px;left:10px;padding:5px 10px;font-size:11px;gap:6px}
-  .floating-offer-icon{width:18px;height:18px;font-size:10px}
-  .floatbar{right:8px;left:8px;bottom:8px;flex-direction:row;background:rgba(4,9,24,.97);backdrop-filter:blur(8px);padding:7px;border:1px solid rgba(251,191,36,.5);border-radius:16px;gap:6px;min-width:0}
-  .floatbar a{flex:1;padding:10px 6px;font-size:12px;line-height:1.15;box-shadow:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .float-mail{display:none}
+  footer{padding-right:14px;padding-bottom:96px}
+  .floating-offer{top:102px;left:10px;padding:5px 10px;font-size:11px}
+  .booking{border-radius:18px;width:100%}
+  .booking-head{padding:15px 16px}
+  .booking-head h2{font-size:19px}
+  .booking-body{padding:14px}
+  .trip-toggle button{padding:10px 8px;font-size:12.5px}
+  .city-row,.form-row,.veh-cards{grid-template-columns:1fr;gap:10px}
+  .swap-btn{width:100%;height:36px;border-radius:10px;margin:0 0 10px}
+  .field{margin-bottom:11px}
+  .field input,.field select{min-height:44px;font-size:15px}
+  .btn-book-now{min-height:48px;font-size:14px}
+  .floatbar{position:fixed!important;top:auto!important;right:8px!important;left:8px!important;bottom:8px!important;flex-direction:row!important;background:var(--white);padding:7px;border:1.5px solid var(--gold);border-radius:16px;gap:6px;z-index:45}
+  .floatbar a{flex:1 1 0;min-width:0;padding:10px 6px;font-size:12px;line-height:1.15;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .floatbar .float-mail{display:none!important}
 }
 @media(max-width:640px){
   .nav{padding:10px 12px;gap:8px}
-  .brand{gap:8px}
   .brand-wing-logo{width:46px;height:32px}
   .brand-title{font-size:14px}
   .brand small{font-size:8.5px;letter-spacing:1.8px}
-  .nav-right{gap:7px}
   .nav-call{padding:7px 11px;font-size:12px}
-  .nav-call .call-full{display:none}
-  .nav-call .call-short{display:inline}
-  .hero{padding:52px 14px 28px}
-  .eyebrow{padding:5px 11px;font-size:10px;margin-bottom:10px}
-  h1{font-size:29px;margin-bottom:8px}
-  .hero-copy{font-size:13.5px;margin-bottom:12px}
-  .highlights-icons{margin-bottom:12px;padding:9px 4px}
-  .hi-circle{width:32px;height:32px;margin-bottom:4px}
-  .hi-circle svg{width:16px;height:16px}
-  .hi-item span{font-size:10.5px}
-  .hero-cta-block{grid-template-columns:1fr 1fr;gap:8px;margin-top:2px;margin-bottom:14px}
-  .hero-call-bar{padding:10px;min-height:50px}
-  .hero-call-text strong{font-size:14.5px}
-  .hero-call-text small{font-size:8.5px}
-  .btn-book-pill{padding:10px;min-height:50px;font-size:12.5px}
-  .booking-head{padding:14px 16px}
-  .booking-body{padding:14px}
-  .form-row,.calc-box,.city-row,.veh-cards{grid-template-columns:1fr}
-  .swap-btn{width:100%;height:34px;border-radius:9px;margin-bottom:12px}
-  .swap-btn:hover{transform:none}
-  .confirm-box{padding:16px 12px 24px;border-radius:12px}
-  .simple-est-card{padding:14px 12px}
-  .simple-est-route h4{font-size:18px}
-  .simple-est-total{font-size:20px}
-  .simple-est-table td{padding:8px 6px;font-size:13px}
-  .quick-channels .btn{padding:8px 6px;font-size:11.5px}
-  .trust-strip{padding:20px 14px}
-  .trust-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .trust-card{flex-direction:column;gap:8px;padding:13px 12px}
-  .trust-icon{width:36px;height:36px;border-radius:9px}
-  .trust-icon svg{width:19px;height:19px}
-  .trust-card strong{font-size:18.5px}
-  .trust-card span{font-size:12.5px}
-  .trust-card small{font-size:11px}
-  .tariffs,.routes{grid-template-columns:1fr}
+  .nav-call .call-full{display:none}.nav-call .call-short{display:inline}
+  .hero{padding:44px 14px 28px}
+  h1{font-size:29px}
+  .hero-cta-block{grid-template-columns:1fr 1fr;gap:8px}
+  .hero-call-bar,.btn-book-pill{min-height:50px;padding:10px;font-size:12.5px}
+  .trust-grid,.tariffs,.routes{grid-template-columns:1fr}
   .reviews-track{grid-auto-columns:100%}
-  section{padding:54px 16px}
-  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .footer-grid{grid-template-columns:1fr;gap:22px}
   .offer-modal-actions{grid-template-columns:1fr}
 }
 </style>
@@ -602,13 +446,9 @@ footer a:hover{color:var(--gold)}
   gtag('config', 'G-P7Z2PTERWG');
   gtag('config', 'AW-18628317721');
 </script>
-<!-- Event snippet for Call (9585951177) conversion page -->
 <script>
-  gtag('config', 'AW-18628317721/fkYNCJf24csdEJmk1rJF', {
-    'phone_conversion_number': '9585951177'
-  });
+  gtag('config', 'AW-18628317721/fkYNCJf24csdEJmk1rJF', { 'phone_conversion_number': '9585951177' });
 </script>
-<!-- Event snippet for Click to call conversion page -->
 <script>
 function gtag_report_conversion(url, extraParams) {
   var isTel = typeof url === 'string' && url.indexOf('tel:') === 0;
@@ -619,27 +459,14 @@ function gtag_report_conversion(url, extraParams) {
       window.location.href = url;
     }
   };
-  var clickToCallParams = {
-    'send_to': 'AW-18628317721/gbuLCPzp180dEJmk1rJF',
-    'value': 1.0,
-    'currency': 'INR'
-  };
-  if (!isTel && url) {
-    clickToCallParams.event_callback = go;
-  }
-  var contactParams = Object.assign({
-    'event_timeout': 1500
-  }, extraParams || {});
-  if (!isTel && url) {
-    contactParams.event_callback = go;
-  }
+  var clickToCallParams = { 'send_to': 'AW-18628317721/gbuLCPzp180dEJmk1rJF', 'value': 1.0, 'currency': 'INR' };
+  if (!isTel && url) clickToCallParams.event_callback = go;
+  var contactParams = Object.assign({ 'event_timeout': 1500 }, extraParams || {});
+  if (!isTel && url) contactParams.event_callback = go;
   if (typeof gtag === 'function') {
     gtag('event', 'conversion', clickToCallParams);
     gtag('event', 'conversion_event_contact', contactParams);
-    if (!isTel && url) {
-      setTimeout(go, 800);
-      return false;
-    }
+    if (!isTel && url) { setTimeout(go, 800); return false; }
   }
   return true;
 }
@@ -652,55 +479,32 @@ function gtag_report_conversion(url, extraParams) {
 <svg class="brand-wing-logo" viewBox="0 0 128 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <linearGradient id="wingGold" x1="4" y1="16" x2="124" y2="66" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fef9c3"/>
-      <stop offset="35%" stop-color="#facc15"/>
-      <stop offset="75%" stop-color="#d97706"/>
-      <stop offset="100%" stop-color="#92400e"/>
+      <stop offset="0%" stop-color="#fef9c3"/><stop offset="35%" stop-color="#facc15"/><stop offset="75%" stop-color="#d97706"/><stop offset="100%" stop-color="#92400e"/>
     </linearGradient>
     <linearGradient id="shieldRim" x1="64" y1="8" x2="64" y2="76" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fef9c3"/>
-      <stop offset="50%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#b45309"/>
+      <stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/>
     </linearGradient>
     <linearGradient id="shieldCore" x1="64" y1="12" x2="64" y2="72" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="52%" stop-color="#1e3a8a"/>
-      <stop offset="100%" stop-color="#06122e"/>
+      <stop offset="0%" stop-color="#2563eb"/><stop offset="52%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#06122e"/>
     </linearGradient>
     <linearGradient id="numGold" x1="56" y1="20" x2="74" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fef9c3"/>
-      <stop offset="45%" stop-color="#facc15"/>
-      <stop offset="100%" stop-color="#b45309"/>
+      <stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/>
     </linearGradient>
   </defs>
-  <path d="M36 25L6 17L12 26L36 31Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
-  <path d="M36 34L3 28L10 38L36 42Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
-  <path d="M36 44L9 41L16 50L36 51Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
-  <path d="M92 25L122 17L116 26L92 31Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
-  <path d="M92 34L125 28L118 38L92 42Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
-  <path d="M92 44L119 41L112 50L92 51Z" fill="url(#wingGold)" stroke="#fef08a" stroke-width="0.6"/>
-  <path d="M35 12C52 7 76 7 93 12L90 45C87 61 74 71 64 76C54 71 41 61 38 45L35 12Z" fill="url(#shieldRim)" stroke="#fef9c3" stroke-width="1.1"/>
+  <path d="M36 25L6 17L12 26L36 31Z" fill="url(#wingGold)"/><path d="M36 34L3 28L10 38L36 42Z" fill="url(#wingGold)"/><path d="M36 44L9 41L16 50L36 51Z" fill="url(#wingGold)"/>
+  <path d="M92 25L122 17L116 26L92 31Z" fill="url(#wingGold)"/><path d="M92 34L125 28L118 38L92 42Z" fill="url(#wingGold)"/><path d="M92 44L119 41L112 50L92 51Z" fill="url(#wingGold)"/>
+  <path d="M35 12C52 7 76 7 93 12L90 45C87 61 74 71 64 76C54 71 41 61 38 45L35 12Z" fill="url(#shieldRim)"/>
   <path d="M40 16C54 12 74 12 88 16L85.5 44C83 57.5 72 66 64 70.5C56 66 45 57.5 42.5 44L40 16Z" fill="url(#shieldCore)"/>
-  <path d="M53 27L65 21H71V59H63V30.5L53 35.5V27Z" fill="#78350f"/>
-  <path d="M52 25.8L64 19.8H69.5V57.8H61.5V29.3L52 34.2V25.8Z" fill="url(#numGold)" stroke="#fef9c3" stroke-width="0.7"/>
+  <path d="M52 25.8L64 19.8H69.5V57.8H61.5V29.3L52 34.2V25.8Z" fill="url(#numGold)"/>
 </svg>
 <span class="brand-text">
   <span class="brand-title">TRIP ONE WAY</span>
-  <span class="brand-subrow">
-    <span class="brand-rule-left" aria-hidden="true"></span>
-    <small>CABS</small>
-    <span class="brand-rule-right" aria-hidden="true"></span>
-  </span>
+  <span class="brand-subrow"><span class="brand-rule-left"></span><small>CABS</small><span class="brand-rule-right"></span></span>
 </span>
 </a>
 <div class="nav-right">
 <ul class="navlinks">
-<li><a href="#tariff">Tariff</a></li>
-<li><a href="#calculator">Fare Calculator</a></li>
-<li><a href="#routes">Popular Routes</a></li>
-<li><a href="#reviews">Reviews</a></li>
-<li><a href="#faq">FAQ</a></li>
-<li><a href="#office">Office</a></li>
+<li><a href="#tariff">Tariff</a></li><li><a href="#calculator">Fare Calculator</a></li><li><a href="#routes">Popular Routes</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li><li><a href="#office">Office</a></li>
 </ul>
 <a class="nav-call" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'nav_call'});"><span class="call-full">Call 9585951177</span><span class="call-short">☎ 9585951177</span></a>
 </div>
@@ -710,9 +514,8 @@ function gtag_report_conversion(url, extraParams) {
 </div>
 </header>
 
-<button type="button" class="floating-offer" id="floatingOfferBtn" aria-expanded="false" aria-controls="offerModal" aria-label="Special Offer: Tap to view offer details">
-  <span class="floating-offer-icon" aria-hidden="true">₹</span>
-  <span>Special Offer</span>
+<button type="button" class="floating-offer" id="floatingOfferBtn" aria-expanded="false" aria-controls="offerModal">
+  <span class="floating-offer-icon">₹</span><span>Special Offer</span>
 </button>
 
 <main>
@@ -720,51 +523,18 @@ function gtag_report_conversion(url, extraParams) {
 <div class="hero-grid">
 <div class="hero-left">
   <span class="eyebrow">⚡ 24/7 CUSTOMER SERVICE · OUTSTATION DROP TAXI</span>
-
-  <h1 id="heroHeading">
-    Pay Only For One Way.<br>
-    Travel With <span>Comfort.</span>
-  </h1>
-
-  <p class="hero-copy">
-    Book your dependable outstation cabs across Tamil Nadu, Pondicherry and Bangalore etc.<br>
-    <strong>At Sedan Rs 14/km (₹1 off ₹15/km) - SUV Rs 20/km</strong>
-  </p>
-
+  <h1 id="heroHeading">Pay Only For One Way.<br>Travel With <span>Comfort.</span></h1>
+  <p class="hero-copy">Book your dependable outstation cabs across Tamil Nadu, Pondicherry and Bangalore etc.<br><strong>At Sedan Rs 14/km (₹1 off ₹15/km) - SUV Rs 20/km</strong></p>
   <div class="highlights-icons">
-    <div class="hi-item">
-      <div class="hi-circle" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-      </div>
-      <span>24/7<br>Support</span>
-    </div>
-    <div class="hi-item">
-      <div class="hi-circle" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-      </div>
-      <span>Doorstep<br>Pickups</span>
-    </div>
-    <div class="hi-item">
-      <div class="hi-circle" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-      </div>
-      <span>Verified<br>Drivers</span>
-    </div>
-    <div class="hi-item">
-      <div class="hi-circle" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"/></svg>
-      </div>
-      <span>Zero Return<br>Fare</span>
-    </div>
+    <div class="hi-item"><div class="hi-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div><span>24/7<br>Support</span></div>
+    <div class="hi-item"><div class="hi-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><span>Doorstep<br>Pickups</span></div>
+    <div class="hi-item"><div class="hi-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><span>Verified<br>Drivers</span></div>
+    <div class="hi-item"><div class="hi-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"/></svg></div><span>Zero Return<br>Fare</span></div>
   </div>
-
   <div class="hero-cta-block">
-    <a class="hero-call-bar" href="tel:+919585951177" aria-label="Call 9585951177 directly" onclick="return gtag_report_conversion(this.href,{contact_channel:'hero_call'});">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path><path d="M12 21h4a2 2 0 0 0 2-2v-1"></path></svg>
-      <span class="hero-call-text">
-        <strong>9585951177</strong>
-        <small>Call 24/7 Desk</small>
-      </span>
+    <a class="hero-call-bar" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'hero_call'});">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      <span class="hero-call-text"><strong>9585951177</strong><small>Call 24/7 Desk</small></span>
     </a>
     <a class="btn-book-pill" href="#book">BOOK NOW →</a>
   </div>
@@ -772,10 +542,7 @@ function gtag_report_conversion(url, extraParams) {
 
 <div class="booking" id="book">
   <div class="booking-head">
-    <div>
-      <h2>Book Your Cab</h2>
-      <p>Instant fare estimate · 24/7 dispatch support</p>
-    </div>
+    <div><h2>Book Your Cab</h2><p>Instant fare estimate · 24/7 dispatch support</p></div>
     <span class="booking-badge">No Advance · Instant Quote</span>
   </div>
   <div class="booking-body">
@@ -787,86 +554,46 @@ function gtag_report_conversion(url, extraParams) {
       <form id="bookingForm">
         <input type="hidden" id="tripType" value="One-Way Drop">
         <input type="hidden" id="cabType" value="Sedan (Dzire / Etios)">
-
         <div class="city-row">
           <div class="field"><label for="pickup">Pickup city *</label><select id="pickup" name="pickup" required></select></div>
-          <button type="button" id="btnSwapCities" class="swap-btn" title="Swap pickup and drop cities" aria-label="Swap pickup and drop cities">⇄</button>
+          <button type="button" id="btnSwapCities" class="swap-btn" aria-label="Swap cities">⇄</button>
           <div class="field"><label for="drop">Drop city *</label><select id="drop" name="drop" required></select></div>
         </div>
-
-        <div id="routePreview" class="route-preview hidden" aria-live="polite">
-          <span id="routePreviewText"></span>
-          <span class="bata-chip">Driver Bata Included</span>
-        </div>
-
+        <div id="routePreview" class="route-preview hidden" aria-live="polite"><span id="routePreviewText"></span><span class="bata-chip">Driver Bata Included</span></div>
         <div class="field"><label for="landmark">Pickup area / landmark (optional)</label><input id="landmark" name="landmark" type="text" placeholder="e.g., Trichy Airport, Anna Nagar, Bus Stand"></div>
-
         <div class="form-row">
           <div class="field"><label for="date">Pickup date *</label><input id="date" name="date" type="date" required></div>
           <div class="field">
             <label for="timeHour">Pickup time (12-hr) *</label>
             <div class="ampm-row">
-              <select id="timeHour" name="timeHour" aria-label="Pickup hour" required>
-                <option value="01">01</option><option value="02">02</option><option value="03">03</option>
-                <option value="04">04</option><option value="05">05</option><option value="06">06</option>
-                <option value="07">07</option><option value="08">08</option><option value="09">09</option>
-                <option value="10">10</option><option value="11">11</option><option value="12">12</option>
-              </select>
-              <select id="timeMinute" name="timeMinute" aria-label="Pickup minute" required>
-                <option value="00">00</option><option value="05">05</option><option value="10">10</option>
-                <option value="15">15</option><option value="20">20</option><option value="25">25</option>
-                <option value="30">30</option><option value="35">35</option><option value="40">40</option>
-                <option value="45">45</option><option value="50">50</option><option value="55">55</option>
-              </select>
-              <select id="timePeriod" name="timePeriod" aria-label="AM or PM" required>
-                <option value="AM">AM</option><option value="PM">PM</option>
-              </select>
+              <select id="timeHour" required><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+              <select id="timeMinute" required><option value="00">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option></select>
+              <select id="timePeriod" required><option value="AM">AM</option><option value="PM">PM</option></select>
             </div>
           </div>
         </div>
-
         <div class="field hidden" id="returnDateWrap"><label for="returnDate">Return date *</label><input id="returnDate" name="returnDate" type="date"></div>
-
         <label style="margin-bottom:6px">Select vehicle *</label>
-        <div class="veh-cards" role="radiogroup" aria-label="Select vehicle type">
-          <button type="button" class="veh-card active" id="vehSedan" data-vehicle="Sedan (Dzire / Etios)" aria-pressed="true">
-            <span class="veh-card-top"><strong>SEDAN</strong><span class="veh-rate" id="rateSedan">₹14/km</span></span>
-            <small>Dzire, Etios · 4+1 Seats</small>
-          </button>
-          <button type="button" class="veh-card" id="vehSuv" data-vehicle="SUV (Innova / Ertiga)" aria-pressed="false">
-            <span class="veh-card-top"><strong>SUV</strong><span class="veh-rate" id="rateSuv">₹20/km</span></span>
-            <small>Innova, Ertiga · 6/7+1 Seats</small>
-          </button>
+        <div class="veh-cards" role="radiogroup">
+          <button type="button" class="veh-card active" id="vehSedan" data-vehicle="Sedan (Dzire / Etios)" aria-pressed="true"><span class="veh-card-top"><strong>SEDAN</strong><span class="veh-rate" id="rateSedan">₹14/km</span></span><small>Dzire, Etios · 4+1 Seats</small></button>
+          <button type="button" class="veh-card" id="vehSuv" data-vehicle="SUV (Innova / Ertiga)" aria-pressed="false"><span class="veh-card-top"><strong>SUV</strong><span class="veh-rate" id="rateSuv">₹20/km</span></span><small>Innova, Ertiga · 6/7+1 Seats</small></button>
         </div>
-
         <div class="form-row">
-          <div class="field">
-            <label for="customerName">Your name (optional)</label>
-            <input id="customerName" name="customerName" type="text" autocomplete="name" placeholder="Enter your name">
-          </div>
-          <div class="field">
-            <label for="phone">Mobile number *</label>
-            <div class="phone-group">
-              <span class="phone-prefix">+91</span>
-              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="9876543210" pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" required title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.">
-            </div>
-          </div>
+          <div class="field"><label for="customerName">Your name (optional)</label><input id="customerName" type="text" placeholder="Enter your name"></div>
+          <div class="field"><label for="phone">Mobile number *</label><div class="phone-group"><span class="phone-prefix">+91</span><input id="phone" type="tel" inputmode="numeric" placeholder="9876543210" pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" required></div></div>
         </div>
-
         <button class="btn btn-book-now" type="submit" id="btnBookNow">BOOK NOW · GET ESTIMATE →</button>
         <p class="note">Pay directly to driver after your trip. Zero cancellation charges.</p>
       </form>
     </div>
-
     <div id="bookingConfirm" class="confirm-box hidden" aria-live="polite">
-      <div class="confirm-badge">✓</div>
-      <h3>Booking Request Sent!</h3>
-      <p id="confirmStatus">Your fare estimate is ready below. Tap CONFIRM BOOKING to alert our dispatch desk:</p>
-      <div id="confirmSummary" aria-label="Simple Fare Estimation"></div>
+      <div class="confirm-badge">✓</div><h3>Booking Request Sent!</h3>
+      <p id="confirmStatus"></p>
+      <div id="confirmSummary"></div>
       <div class="quick-channels">
         <a id="linkQuickWa" class="btn btn-green" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a id="linkQuickSms" class="btn btn-blue" href="#">Send SMS</a>
-        <a class="btn btn-gold" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'confirm_call'});">Call 9585951177</a>
+        <a class="btn btn-gold" href="tel:+919585951177">Call 9585951177</a>
       </div>
       <button type="button" id="btnNewBooking" class="btn btn-reset">Book Another Trip</button>
     </div>
@@ -875,730 +602,142 @@ function gtag_report_conversion(url, extraParams) {
 </div>
 </section>
 
-<div class="trust-strip">
-<div class="trust-grid">
-<a class="trust-card tc-support" href="tel:+919585951177" aria-label="24/7 Instant cab support - Call 9585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'trust_call'});">
-  <span class="trust-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-  </span>
-  <div>
-    <strong>24/7</strong>
-    <span>Instant cab support</span>
-    <small>Call or WhatsApp 9585951177 anytime</small>
-  </div>
-</a>
-<a class="trust-card tc-cities" href="#routes" aria-label="50+ cities across Tamilnadu, Pondicherry and nearby">
-  <span class="trust-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-  </span>
-  <div>
-    <strong>50+ Cities</strong>
-    <span>Tamilnadu, Pondicherry etc</span>
-    <small>Trichy, Chennai, Madurai, Bengaluru &amp; more</small>
-  </div>
-</a>
-<a class="trust-card tc-verified" href="#reviews" aria-label="Verified experience drivers">
-  <span class="trust-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-  </span>
-  <div>
-    <strong>Verified</strong>
-    <span>Experience drivers</span>
-    <small>Trained highway &amp; hill-route specialists</small>
-  </div>
-</a>
-<a class="trust-card tc-zero" href="#tariff" aria-label="Zero return charges on one-way drops">
-  <span class="trust-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-  </span>
-  <div>
-    <strong>Zero</strong>
-    <span>Return charges</span>
-    <small>Pay only for one-way drop distance</small>
-  </div>
-</a>
-</div>
-</div>
+<div class="trust-strip"><div class="trust-grid">
+<a class="trust-card" href="tel:+919585951177"><div><strong>24/7</strong><span>Instant cab support</span><small>Call or WhatsApp 9585951177</small></div></a>
+<a class="trust-card" href="#routes"><div><strong>50+ Cities</strong><span>Tamilnadu, Pondicherry etc</span><small>Trichy, Chennai, Madurai, Bengaluru</small></div></a>
+<a class="trust-card" href="#reviews"><div><strong>Verified</strong><span>Experience drivers</span><small>Trained highway &amp; hill specialists</small></div></a>
+<a class="trust-card" href="#tariff"><div><strong>Zero</strong><span>Return charges</span><small>Pay only for one-way distance</small></div></a>
+</div></div>
 
-<section id="tariff">
-<div class="container">
+<section id="tariff"><div class="container">
 <div class="section-head"><h2>Outstation Taxi Tariff</h2><p>Affordable Sedan &amp; SUV fares for 24/7 outstation travel. Toll, permit, parking is extra.</p></div>
-<div class="offer-banner" role="region" aria-label="Special tariff offer">
-<div class="offer-banner-left">
-<span class="offer-banner-pill">SPECIAL OFFER</span>
-<div>
-<div class="offer-banner-title">Flat ₹1/km Off Active</div>
-<div class="offer-banner-sub">Sedan One-Way ₹15/km → ₹14/km · Applicable on all one-way drops &amp; round trips</div>
-</div>
-</div>
-</div>
+<div class="offer-banner"><div class="offer-banner-left"><span class="offer-banner-pill">SPECIAL OFFER</span><div><div class="offer-banner-title">Flat ₹1/km Off Active</div><div class="offer-banner-sub">Sedan One-Way ₹15/km → ₹14/km</div></div></div></div>
 <div class="tariffs">
-<article class="tariff featured">
-<span class="tag">ONE-WAY DROP</span><h3>SEDAN One way</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p>
-<div class="price"><span class="orig-price">₹15</span>₹14 <small>/ km</small><span class="offer-badge">₹1 OFF</span></div>
-<ul><li><span>Minimum billing</span><strong>130 km</strong></li><li><span>Driver bata</span><strong>₹400</strong></li><li><span>Seating</span><strong>4 + driver</strong></li><li><span>Luggage</span><strong>2 large bags</strong></li></ul>
-<button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="Sedan (Dzire / Etios)">Select Sedan</button>
-</article>
-<article class="tariff">
-<span class="tag">ONE-WAY DROP</span><h3>SUV One way</h3><p class="models">Toyota Innova, Maruti Ertiga, Marazzo, Xylo</p>
-<div class="price"><span class="orig-price">₹21</span>₹20 <small>/ km</small><span class="offer-badge">OFFER</span></div>
-<ul><li><span>Minimum billing</span><strong>130 km</strong></li><li><span>Driver bata</span><strong>₹400</strong></li><li><span>Seating</span><strong>6 / 7 + driver</strong></li><li><span>Luggage</span><strong>4 large bags</strong></li></ul>
-<button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="SUV (Innova / Ertiga)">Select SUV</button>
-</article>
-<article class="tariff">
-<span class="tag round">ROUND TRIP</span><h3>SEDAN Round trip</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p>
-<div class="price"><span class="orig-price">₹14</span>₹13 <small>/ km</small><span class="offer-badge">OFFER</span></div>
-<ul><li><span>Minimum billing</span><strong>250 km / day</strong></li><li><span>Driver bata</span><strong>₹500 / day</strong></li><li><span>Seating</span><strong>4 + driver</strong></li><li><span>Luggage</span><strong>2 large bags</strong></li></ul>
-<button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="Sedan (Dzire / Etios)">Select 2-Way Sedan</button>
-</article>
-<article class="tariff">
-<span class="tag round">ROUND TRIP</span><h3>SUV Round trip</h3><p class="models">Toyota Innova, Maruti Ertiga, Marazzo, Xylo</p>
-<div class="price"><span class="orig-price">₹20</span>₹19 <small>/ km</small><span class="offer-badge">OFFER</span></div>
-<ul><li><span>Minimum billing</span><strong>250 km / day</strong></li><li><span>Driver bata</span><strong>₹500 / day</strong></li><li><span>Seating</span><strong>6 / 7 + driver</strong></li><li><span>Luggage</span><strong>4 large bags</strong></li></ul>
-<button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="SUV (Innova / Ertiga)">Select 2-Way SUV</button>
-</article>
+<article class="tariff featured"><span class="tag">ONE-WAY DROP</span><h3>SEDAN One way</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p><div class="price"><span class="orig-price">₹15</span>₹14 <small>/ km</small><span class="offer-badge">₹1 OFF</span></div><ul><li><span>Minimum billing</span><strong>130 km</strong></li><li><span>Driver bata</span><strong>₹400</strong></li></ul><button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="Sedan (Dzire / Etios)">Select Sedan</button></article>
+<article class="tariff"><span class="tag">ONE-WAY DROP</span><h3>SUV One way</h3><p class="models">Toyota Innova, Maruti Ertiga, Marazzo, Xylo</p><div class="price"><span class="orig-price">₹21</span>₹20 <small>/ km</small><span class="offer-badge">OFFER</span></div><ul><li><span>Minimum billing</span><strong>130 km</strong></li><li><span>Driver bata</span><strong>₹400</strong></li></ul><button class="btn btn-gold choose" data-trip="One-Way Drop" data-vehicle="SUV (Innova / Ertiga)">Select SUV</button></article>
+<article class="tariff"><span class="tag">ROUND TRIP</span><h3>SEDAN Round trip</h3><p class="models">Swift Dzire, Toyota Etios, Xcent</p><div class="price"><span class="orig-price">₹14</span>₹13 <small>/ km</small><span class="offer-badge">OFFER</span></div><ul><li><span>Minimum billing</span><strong>250 km / day</strong></li><li><span>Driver bata</span><strong>₹500 / day</strong></li></ul><button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="Sedan (Dzire / Etios)">Select 2-Way Sedan</button></article>
+<article class="tariff"><span class="tag">ROUND TRIP</span><h3>SUV Round trip</h3><p class="models">Toyota Innova, Maruti Ertiga, Marazzo, Xylo</p><div class="price"><span class="orig-price">₹20</span>₹19 <small>/ km</small><span class="offer-badge">OFFER</span></div><ul><li><span>Minimum billing</span><strong>250 km / day</strong></li><li><span>Driver bata</span><strong>₹500 / day</strong></li></ul><button class="btn btn-gold choose" data-trip="Two-Way Round Trip" data-vehicle="SUV (Innova / Ertiga)">Select 2-Way SUV</button></article>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="calc" id="calculator">
-<div class="container">
-<div class="section-head"><h2>Instant Fare Estimator</h2><p>Estimate your base fare. Toll, permit, parking is extra at actual cost.</p></div>
+<section class="calc" id="calculator"><div class="container">
+<div class="section-head"><h2>Instant Fare Estimator</h2><p>Toll, permit, parking is extra at actual cost.</p></div>
 <div class="calc-box">
 <div>
-<div class="field"><label for="calcTrip">Trip type</label><select id="calcTrip"><option value="oneway">One-way (minimum 130 km)</option><option value="twoway">Round trip (minimum 250 km per day)</option></select></div>
+<div class="field"><label for="calcTrip">Trip type</label><select id="calcTrip"><option value="oneway">One-way (min 130 km)</option><option value="twoway">Round trip (min 250 km/day)</option></select></div>
 <div class="field"><label for="calcVehicle">Vehicle type</label><select id="calcVehicle"><option value="sedan">Sedan</option><option value="suv">SUV</option></select></div>
-<div class="field"><label for="calcKm">Estimated total billable distance (km)</label><input id="calcKm" type="number" min="1" max="10000" step="1" value="150" inputmode="numeric"></div>
-<div class="field hidden" id="calcDaysWrap"><label for="calcDays">Number of calendar days</label><input id="calcDays" type="number" min="1" max="60" step="1" value="1" inputmode="numeric"></div>
-<p class="note" style="color:#cbd5e1;text-align:left">For round trips, minimum billing is 250 km per calendar day. Toll, permit, parking is extra at actuals.</p>
+<div class="field"><label for="calcKm">Estimated distance (km)</label><input id="calcKm" type="number" min="1" value="150"></div>
+<div class="field hidden" id="calcDaysWrap"><label for="calcDays">Days</label><input id="calcDays" type="number" min="1" value="1"></div>
 </div>
 <div class="calc-result">
-<div class="muted">Estimated base fare</div>
-<div id="minAppliedBadge" class="min-pill hidden"></div>
-<div class="amount" id="estTotal" aria-live="polite">₹2,500</div>
-<p class="breakdown" id="estBreakdown">150 km billed (above 130 km min.) × ₹14/km (₹1 off ₹15/km) + ₹400 driver allowance</p>
+<div class="muted">Estimated base fare</div><div id="minAppliedBadge" class="min-pill hidden"></div>
+<div class="amount" id="estTotal">₹2,500</div><p class="breakdown" id="estBreakdown"></p>
 <button type="button" id="btnCalcProceed" class="btn btn-gold">Proceed to Book</button>
 </div>
 </div>
-</div>
-</section>
+</div></section>
 
-<section id="routes">
-<div class="container">
-<div class="section-head"><h2>Popular One-Way Routes</h2><p>Select a route to fill in the pickup and drop locations in the booking form. Toll, permit, parking is extra.</p></div>
+<section id="routes"><div class="container">
+<div class="section-head"><h2>Popular One-Way Routes</h2></div>
 <div class="routes">
-<article class="route"><div><h3>Chennai → Madurai</h3><p><span>Approx. 460 km</span><span class="fare-line">Sedan ₹6,840 · SUV ₹9,600</span></p></div><button type="button" data-from="Chennai" data-to="Madurai" data-km="460">Book</button></article>
-<article class="route"><div><h3>Chennai → Coimbatore</h3><p><span>Approx. 505 km</span><span class="fare-line">Sedan ₹7,470 · SUV ₹10,500</span></p></div><button type="button" data-from="Chennai" data-to="Coimbatore" data-km="505">Book</button></article>
-<article class="route"><div><h3>Madurai → Rameswaram</h3><p><span>Approx. 175 km</span><span class="fare-line">Sedan ₹2,850 · SUV ₹3,900</span></p></div><button type="button" data-from="Madurai" data-to="Rameswaram" data-km="175">Book</button></article>
-<article class="route"><div><h3>Madurai → Kodaikanal</h3><p><span>Approx. 115 km</span><span class="fare-line">Sedan ₹2,220* · SUV ₹3,000*</span></p></div><button type="button" data-from="Madurai" data-to="Kodaikanal" data-km="115">Book</button></article>
-<article class="route"><div><h3>Dindigul → Chennai</h3><p><span>Approx. 420 km</span><span class="fare-line">Sedan ₹6,280 · SUV ₹8,800</span></p></div><button type="button" data-from="Dindigul" data-to="Chennai" data-km="420">Book</button></article>
-<article class="route"><div><h3>Trichy → Bengaluru</h3><p><span>Approx. 340 km</span><span class="fare-line">Sedan ₹5,160 · SUV ₹7,200</span></p></div><button type="button" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru" data-km="340">Book</button></article>
+<article class="route"><div><h3>Chennai → Madurai</h3><p>~460 km · Sedan ₹6,840</p></div><button type="button" data-from="Chennai" data-to="Madurai" data-km="460">Book</button></article>
+<article class="route"><div><h3>Chennai → Coimbatore</h3><p>~505 km · Sedan ₹7,470</p></div><button type="button" data-from="Chennai" data-to="Coimbatore" data-km="505">Book</button></article>
+<article class="route"><div><h3>Trichy → Bengaluru</h3><p>~340 km · Sedan ₹5,160</p></div><button type="button" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru" data-km="340">Book</button></article>
 </div>
-<p class="note" style="text-align:center;margin-top:18px">*Route fares are indicative base estimates using Sedan ₹14/km (₹1 off ₹15/km) and the 130 km one-way minimum. Toll, permit, parking is extra. Actual route distance and final quote may vary.</p>
-</div>
-</section>
+</div></section>
 
-<section class="reviews-section" id="reviews">
-<div class="container">
-<div class="section-head"><h2>What Our Passengers Say</h2><p>Slide through 10 verified-style passenger experiences across Tamil Nadu &amp; nearby routes. Toll, permit, parking is extra.</p></div>
-<div class="reviews-wrap">
-<div class="reviews-track" id="reviewsTrack" role="region" aria-label="Passenger reviews slider" tabindex="0">
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Chennai → Madurai</span></div><p>"Booked an early morning Sedan from Chennai Airport to Madurai. The driver arrived 15 minutes early, the car was clean, and the billing matched the exact estimate."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">KS</span><div class="reviewer"><strong>Karthik Subramanian</strong><span>One-Way Drop · Sedan</span></div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Trichy → Bengaluru</span></div><p>"Very responsive WhatsApp support even at midnight. We booked an Innova for a family trip from Trichy to Bengaluru and had a smooth, safe highway journey."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">PD</span><div class="reviewer"><strong>Priya Darshini</strong><span>One-Way Drop · SUV</span></div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Coimbatore → Salem</span></div><p>"Transparent pricing without unnecessary return charges. Used their service twice between Coimbatore and Salem—polite drivers and punctual doorstep pickup."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">SN</span><div class="reviewer"><strong>Senthil Nathan</strong><span>One-Way Drop · Sedan</span></div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Trichy → Chennai</span></div><p>"Needed an urgent drop from Kailash Nagar, Trichy to Chennai. Got a quick call confirmation and an Etios right on time with AC working smoothly."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">AR</span><div class="reviewer"><strong>Aravind Raj</strong><span>One-Way Drop · Sedan</span></div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Madurai → Rameswaram</span></div><p>"Booked an Ertiga for our parents' temple visit to Rameswaram. Calm driving, helpful assistance with luggage, and clear explanation of toll charges."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">MV</span><div class="reviewer"><strong>Meenakshi Sundaram</strong><span>One-Way Drop · SUV</span></div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Chennai → Coimbatore</span></div><p>"Used the fare estimator before booking and the final calculation was super clear. No hidden surprises—great option for long one-way highway drops."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">DK</span><div class="reviewer"><strong>Deepak Krishnan</strong><span>One-Way Drop · Sedan</span></div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Dindigul → Chennai</span></div><p>"Driver picked us up from Dindigul at 4:30 AM without any delay. Comfortable ride all the way to Chennai and easy booking via WhatsApp."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">RK</span><div class="reviewer"><strong>Ramesh Kannan</strong><span>One-Way Drop · Sedan</span></div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Madurai → Kodaikanal</span></div><p>"Took an SUV for a weekend trip from Madurai up to Kodaikanal. Steady ghat driving, clean interior, and 24/7 phone support whenever we needed updates."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">NP</span><div class="reviewer"><strong>Nithya Priya</strong><span>Outstation Trip · SUV</span></div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Thanjavur → Puducherry</span></div><p>"Booked a Dzire one-way from Thanjavur to Puducherry. Quick dispatch, fair per-km rate, and friendly driver who knew all the best bypass routes."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">VM</span><div class="reviewer"><strong>Vijay Murali</strong><span>One-Way Drop · Sedan</span></div></div></article>
-<article class="review-card"><div><div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="trip-chip">Coimbatore → Ooty</span></div><p>"Booked a round-trip cab from Coimbatore to Ooty for two days. Daily km and bata terms were clear from the start, making the whole trip stress-free."</p></div><div class="reviewer-row"><span class="avatar-badge" aria-hidden="true">GS</span><div class="reviewer"><strong>Gayathri Sundar</strong><span>Round Trip · Sedan</span></div></div></article>
+<section class="reviews-section" id="reviews"><div class="container">
+<div class="section-head"><h2>What Our Passengers Say</h2></div>
+<div class="reviews-track" id="reviewsTrack">
+<article class="review-card"><div><div class="review-top"><span class="stars">★★★★★</span><span class="trip-chip">Chennai → Madurai</span></div><p>"Driver arrived early, clean car, exact billing."</p></div><div class="reviewer-row"><span class="avatar-badge">KS</span><div><strong>Karthik Subramanian</strong></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars">★★★★★</span><span class="trip-chip">Trichy → Bengaluru</span></div><p>"24/7 WhatsApp support and smooth family ride."</p></div><div class="reviewer-row"><span class="avatar-badge">PD</span><div><strong>Priya Darshini</strong></div></div></article>
+<article class="review-card"><div><div class="review-top"><span class="stars">★★★★★</span><span class="trip-chip">Trichy → Chennai</span></div><p>"Transparent one-way fare with zero return charges."</p></div><div class="reviewer-row"><span class="avatar-badge">AR</span><div><strong>Aravind Raj</strong></div></div></article>
 </div>
-<div class="slider-controls">
-<button type="button" class="slider-btn" id="btnReviewPrev" aria-label="Previous passenger reviews">‹</button>
-<div class="slider-dots" id="reviewDots" role="tablist" aria-label="Review slide indicators"></div>
-<button type="button" class="slider-btn" id="btnReviewNext" aria-label="Next passenger reviews">›</button>
-</div>
-</div>
-</div>
-</section>
+<div class="slider-controls"><button type="button" class="slider-btn" id="btnReviewPrev">‹</button><div class="slider-dots" id="reviewDots"></div><button type="button" class="slider-btn" id="btnReviewNext">›</button></div>
+</div></section>
 
-<section id="faq">
-<div class="container">
-<div class="section-head"><h2>Frequently Asked Questions</h2><p>Quick answers about one-way billing, cab confirmation, and travel details. Toll, permit, parking is extra.</p></div>
+<section id="faq"><div class="container">
+<div class="section-head"><h2>Frequently Asked Questions</h2></div>
 <div class="faq-list">
-<details><summary>How is the one-way drop taxi fare calculated?</summary><p>For one-way drops, you pay only for the pickup-to-drop distance (subject to a 130 km minimum billing) multiplied by the per-km rate (Sedan ₹14/km after ₹1 offer discount off ₹15/km), plus a single driver allowance. Toll, permit, parking is extra at actuals.</p></details>
-<details><summary>Do you offer 24/7 airport and railway station pickups?</summary><p>Yes. We provide punctual 24/7 pickups and drops at Trichy International Airport (TRZ), Trichy Junction, Chennai Airport, Madurai Airport, and all major bus stands and railway stations across Tamil Nadu.</p></details>
-<details><summary>When will I receive my driver and vehicle details?</summary><p>Once you submit your request via our booking form, WhatsApp, or Email, our 24/7 dispatch team confirms vehicle availability immediately. Driver name, phone number, and car registration details are shared via SMS/WhatsApp at least 2 to 3 hours before pickup.</p></details>
-<details><summary>Are hill-station charges applicable for Ooty, Kodaikanal, or Munnar?</summary><p>Yes, trips involving steep ghat sections such as Ooty, Kodaikanal, or Munnar may include a standard hill-station allowance and applicable state entry permit charges, which our team will clarify clearly before confirming your booking.</p></details>
-<details><summary>Can I modify or cancel my booking after requesting a cab?</summary><p>Yes. Since there is no advance payment required to submit a booking request, you can call or WhatsApp our 24/7 helpline at 9585951177 anytime to reschedule or cancel your trip.</p></details>
+<details><summary>How is the one-way drop taxi fare calculated?</summary><p>Pickup-to-drop distance (min 130 km) × rate + driver bata. Toll, permit, parking extra.</p></details>
+<details><summary>Can I modify or cancel my booking?</summary><p>Yes, call or WhatsApp 9585951177 anytime.</p></details>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="office-section" id="office">
-<div class="office-card">
-<div class="office-info">
-<h2>Our Office</h2>
-<div class="address-box">
-📍 No.5, Annai Complex, Thanjavur Main Road,<br>
-opp SBI Bank, Kailash Nagar, Trichy-620019
-</div>
-<a href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer" class="map-btn">
-📍 Open in Google Maps
-</a>
-</div>
-<div class="map-container">
-<iframe
-title="TRIP ONE WAY CABS Office Location - Kailash Nagar, Trichy"
-src="https://maps.google.com/maps?q=No.5,+Annai+Complex,+Thanjavur+Main+Road,+Kailash+Nagar,+Trichy+620019&t=&z=15&ie=UTF8&iwloc=&output=embed"
-allowfullscreen=""
-loading="lazy"
-referrerpolicy="no-referrer-when-downgrade">
-</iframe>
-</div>
-</div>
-</section>
+<section class="office-section" id="office"><div class="office-card">
+<div class="office-info"><h2>Our Office</h2><div class="address-box">📍 No.5, Annai Complex, Thanjavur Main Road, opp SBI Bank, Kailash Nagar, Trichy-620019</div><a href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer" class="map-btn">📍 Open in Google Maps</a></div>
+<div class="map-container"><iframe title="Office Map" src="https://maps.google.com/maps?q=No.5,+Annai+Complex,+Thanjavur+Main+Road,+Kailash+Nagar,+Trichy+620019&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe></div>
+</div></section>
 </main>
 
 <footer id="contact">
 <div class="footer-grid">
-<div><h3>TRIP ONE WAY CABS</h3><p>Your outstation and drop taxi booking service across Tamil Nadu and selected nearby destinations. Contact our 24/7 customer service team to check vehicle availability and confirm your fare. Toll, permit, parking is extra.</p></div>
-<div><h3>Quick Links</h3><a href="#book">Book a Cab</a><a href="#tariff">Tariff</a><a href="#calculator">Fare Calculator</a><a href="#routes">Popular Routes</a><a href="#reviews">Customer Reviews</a><a href="#faq">FAQ</a><a href="#office">Office Location</a></div>
+<div><h3>TRIP ONE WAY CABS</h3><p>24/7 Outstation &amp; Drop Taxi Service across Tamil Nadu, Pondicherry &amp; Bengaluru.</p></div>
+<div><h3>Quick Links</h3><a href="#book">Book</a><a href="#tariff">Tariff</a><a href="#calculator">Calculator</a><a href="#routes">Routes</a><a href="#office">Office</a></div>
 <div>
 <h3>24/7 Customer Service</h3>
 <ul class="touch-list">
-<li>
-<a class="touch-link" href="tel:+919585951177" target="_top" aria-label="Mobile 9585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'footer_call'});">
-<span class="icon-badge call" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>
-</span>
-<span>9585951177</span>
-</a>
-</li>
-<li>
-<a class="touch-link" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20need%20a%20taxi%20quote." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 9585951177" onclick="return gtag_report_conversion(undefined,{contact_channel:'footer_whatsapp'});">
-<span class="icon-badge wa" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-</span>
-<span>9585951177</span>
-</a>
-</li>
-<li>
-<a class="touch-link" href="mailto:triponewaycabs@gmail.com?subject=Cab%20Booking%20Enquiry%20-%20TRIP%20ONE%20WAY%20CABS" target="_top" aria-label="Mail triponewaycabs@gmail.com">
-<span class="icon-badge mail" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-</span>
-<span>triponewaycabs@gmail.com</span>
-</a>
-</li>
+<li><a class="touch-link" href="tel:+919585951177"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2"/></svg></span><span>9585951177</span></a></li>
+<li><a class="touch-link" href="https://wa.me/919585951177" target="_blank" rel="noopener noreferrer"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>9585951177</span></a></li>
+<li><a class="touch-link" href="mailto:triponewaycabs@gmail.com"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span>triponewaycabs@gmail.com</span></a></li>
 </ul>
-<a href="https://maps.app.goo.gl/sot7o8aRgTQVU5dN6?g_st=aw" target="_blank" rel="noopener noreferrer">📍 No.5, Annai Complex, Thanjavur Main Road, opp SBI Bank, Kailash Nagar, Trichy-620019</a>
+<p>📍 No.5, Annai Complex, Thanjavur Main Road, Kailash Nagar, Trichy-620019</p>
 </div>
 </div>
 <div class="copyright">© 2026 TRIP ONE WAY CABS. All Rights Reserved.</div>
 </footer>
 
-<div class="offer-modal-backdrop hidden" id="offerModal" role="dialog" aria-modal="true" aria-labelledby="offerModalTitle">
-<div class="offer-modal">
-<span class="offer-modal-pill">SPECIAL OFFER</span>
-<h3 id="offerModalTitle">Flat ₹1/km Off Active</h3>
-<p>Sedan One-Way ₹15/km → ₹14/km. Applicable on all one-way drops &amp; round trips.</p>
-<div class="offer-modal-actions">
-<a class="btn btn-green" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'offer_modal_call'});">☎ 9585951177</a>
-<button type="button" class="btn btn-gold" id="offerBookBtn">Book Now →</button>
-<button type="button" class="offer-modal-close" id="offerCloseBtn">Close</button>
-</div>
-</div>
-</div>
+<div class="offer-modal-backdrop hidden" id="offerModal"><div class="offer-modal">
+<span class="offer-modal-pill">SPECIAL OFFER</span><h3>Flat ₹1/km Off Active</h3><p>Sedan One-Way ₹15/km → ₹14/km.</p>
+<div class="offer-modal-actions"><a class="btn btn-green" href="tel:+919585951177">☎ 9585951177</a><button type="button" class="btn btn-gold" id="offerBookBtn">Book Now →</button><button type="button" class="offer-modal-close" id="offerCloseBtn">Close</button></div>
+</div></div>
 
 <div class="floatbar">
-<a class="float-call" href="tel:+919585951177" target="_top" onclick="return gtag_report_conversion(this.href,{contact_channel:'float_confirm_call'});">☎ Call Now</a>
-<a class="float-wa" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20need%20a%20taxi%20quote." target="_blank" rel="noopener noreferrer" onclick="return gtag_report_conversion(undefined,{contact_channel:'float_whatsapp'});">WhatsApp</a>
-<a class="float-mail" href="mailto:triponewaycabs@gmail.com?subject=Cab%20Booking%20Enquiry%20-%20TRIP%20ONE%20WAY%20CABS" target="_top">Email</a>
-<a class="float-call" href="#book">Book Now →</a>
+  <a class="float-call" href="tel:+919585951177" target="_top" onclick="return gtag_report_conversion(this.href,{contact_channel:'float_confirm_call'});">☎ Call Now</a>
+  <a class="float-wa" href="https://wa.me/919585951177?text=Hello%20TRIP%20ONE%20WAY%20CABS%2C%20I%20need%20a%20taxi%20quote." target="_blank" rel="noopener noreferrer" onclick="return gtag_report_conversion(undefined,{contact_channel:'float_whatsapp'});">WhatsApp</a>
+  <a class="float-mail" href="mailto:triponewaycabs@gmail.com?subject=Cab%20Booking%20Enquiry%20-%20TRIP%20ONE%20WAY%20CABS" target="_top">Email</a>
+  <a class="float-book" href="#book">Book Now →</a>
 </div>
 
 <script>
 (()=>{
 "use strict";
-const EMAIL_ENDPOINT="";
 const WEBHOOK_URL="https://script.google.com/macros/s/AKfycbzPZ3YcZxJ8bOjpa10vZKwRdKqEDwt71bSKVMnU-b1vMyJ98w40eT2kH2UPbcqGWcJfUw/exec";
-const TELEGRAM_BOT_TOKEN="";
-const TELEGRAM_CHAT_ID="8971065331";
 const $=id=>document.getElementById(id);
+const cities=["Bengaluru","Chennai","Coimbatore","Dindigul","Erode","Hosur","Kanchipuram","Kanyakumari","Karaikudi","Karur","Kodaikanal","Kumbakonam","Madurai","Munnar","Ooty","Palani","Puducherry","Rameswaram","Salem","Thanjavur","Tiruchirappalli (Trichy)","Tirunelveli","Vedasandur","Vellore"];
+const populate=(el,ph)=>{const d=document.createElement("option");d.value="";d.disabled=true;d.selected=true;d.textContent=ph;el.appendChild(d);cities.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;el.appendChild(o)});};
+populate($("pickup"),"Select Pickup City");populate($("drop"),"Select Drop City");
+const today=new Date().toISOString().slice(0,10);$("date").min=today;$("date").value=today;
 
-const confirmEmailedMsg="Your request has been sent to our 24/7 desk! Tap below to confirm:";
-const confirmReadyMsg="Your fare estimate is ready below. Tap CONFIRM BOOKING to alert our dispatch desk:";
+const setTrip=t=>{const r=t==="Two-Way Round Trip";$("tripType").value=t;$("btnOneWay").classList.toggle("active",!r);$("btnTwoWay").classList.toggle("active",r);$("returnDateWrap").classList.toggle("hidden",!r);$("rateSedan").textContent=r?"₹13/km":"₹14/km";$("rateSuv").textContent=r?"₹19/km":"₹20/km";};
+$("btnOneWay").onclick=()=>setTrip("One-Way Drop");$("btnTwoWay").onclick=()=>setTrip("Two-Way Round Trip");
+const setVeh=v=>{const s=v.startsWith("SUV");$("cabType").value=v;$("vehSedan").classList.toggle("active",!s);$("vehSuv").classList.toggle("active",s);};
+$("vehSedan").onclick=()=>setVeh("Sedan (Dzire / Etios)");$("vehSuv").onclick=()=>setVeh("SUV (Innova / Ertiga)");
+$("btnSwapCities").onclick=()=>{const a=$("pickup").value,b=$("drop").value;$("pickup").value=b;$("drop").value=a;};
 
-const cities=["Ariyalur","Bengaluru","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Hosur","Kallakurichi","Kanchipuram","Kanyakumari","Karaikudi","Karur","Kodaikanal","Krishnagiri","Kumbakonam","Madurai","Mayiladuthurai","Munnar","Nagapattinam","Nagercoil","Namakkal","Ooty","Palani","Perambalur","Pollachi","Puducherry","Pudukkottai","Rajapalayam","Ramanathapuram","Rameswaram","Ranipet","Salem","Sivaganga","Sivakasi","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli (Trichy)","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vedasandur","Vellore","Viluppuram","Virudhunagar"],
-populateSelect=(el,placeholder)=>{
-  const frag=document.createDocumentFragment(),def=document.createElement("option");
-  def.value="";def.disabled=true;def.selected=true;def.textContent=placeholder;frag.appendChild(def);
-  cities.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;frag.appendChild(o)});
-  el.appendChild(frag);
-};
-populateSelect($("pickup"),"Select Pickup City");
-populateSelect($("drop"),"Select Drop City");
-
-const bookingForm=$("bookingForm"),
-getLocalDate=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10),
-now=new Date(),localDate=getLocalDate(now);
-$("date").min=localDate;$("date").value=localDate;$("returnDate").min=localDate;
-
-function set12HourFrom24(dateObj){
-  let h24=dateObj.getHours();
-  const minStep=Math.min(55,Math.ceil(dateObj.getMinutes()/5)*5);
-  if(minStep===60){h24=(h24+1)%24;$("timeMinute").value="00";}
-  else{$("timeMinute").value=String(minStep).padStart(2,"0");}
-  const period=h24>=12?"PM":"AM";
-  let h12=h24%12;
-  if(h12===0)h12=12;
-  $("timeHour").value=String(h12).padStart(2,"0");
-  $("timePeriod").value=period;
-}
-set12HourFrom24(new Date(now.getTime()+60*60000));
-
-function get12HourDisplay(){
-  return `${$("timeHour").value}:${$("timeMinute").value} ${$("timePeriod").value}`;
-}
-
-function get24HourTime(){
-  let h=Number($("timeHour").value);
-  const m=$("timeMinute").value;
-  const p=$("timePeriod").value;
-  if(p==="AM"){if(h===12)h=0;}
-  else{if(h!==12)h+=12;}
-  return `${String(h).padStart(2,"0")}:${m}`;
-}
-
-const pairs=[
-  ["Chennai","Madurai",460],["Chennai","Coimbatore",505],["Chennai","Tiruchirappalli (Trichy)",330],
-  ["Chennai","Bengaluru",350],["Chennai","Puducherry",155],["Chennai","Salem",345],
-  ["Chennai","Kumbakonam",275],["Chennai","Thanjavur",315],["Chennai","Dindigul",420],
-  ["Chennai","Vellore",140],["Chennai","Tiruvannamalai",195],["Chennai","Hosur",305],
-  ["Chennai","Kanchipuram",75],["Chennai","Chengalpattu",60],["Chennai","Viluppuram",165],
-  ["Chennai","Cuddalore",185],["Chennai","Nagapattinam",305],["Chennai","Tirunelveli",620],
-  ["Chennai","Kanyakumari",700],["Chennai","Rameswaram",560],
-  ["Tiruchirappalli (Trichy)","Bengaluru",340],["Tiruchirappalli (Trichy)","Madurai",135],
-  ["Tiruchirappalli (Trichy)","Coimbatore",215],["Tiruchirappalli (Trichy)","Thanjavur",60],
-  ["Tiruchirappalli (Trichy)","Kumbakonam",95],["Tiruchirappalli (Trichy)","Rameswaram",235],
-  ["Tiruchirappalli (Trichy)","Salem",140],["Tiruchirappalli (Trichy)","Kodaikanal",200],
-  ["Tiruchirappalli (Trichy)","Puducherry",205],["Tiruchirappalli (Trichy)","Dindigul",100],
-  ["Tiruchirappalli (Trichy)","Karur",80],["Tiruchirappalli (Trichy)","Pudukkottai",55],
-  ["Tiruchirappalli (Trichy)","Karaikudi",95],["Tiruchirappalli (Trichy)","Namakkal",90],
-  ["Tiruchirappalli (Trichy)","Perambalur",55],["Tiruchirappalli (Trichy)","Ariyalur",65],
-  ["Tiruchirappalli (Trichy)","Mayiladuthurai",125],["Tiruchirappalli (Trichy)","Nagapattinam",150],
-  ["Tiruchirappalli (Trichy)","Tiruvarur",105],["Tiruchirappalli (Trichy)","Vedasandur",105],
-  ["Madurai","Rameswaram",175],["Madurai","Kodaikanal",115],["Madurai","Munnar",155],
-  ["Madurai","Kanyakumari",245],["Madurai","Coimbatore",215],["Madurai","Salem",235],
-  ["Madurai","Tirunelveli",160],["Madurai","Thoothukudi",140],["Madurai","Tenkasi",160],
-  ["Madurai","Dindigul",65],["Madurai","Theni",75],["Madurai","Vedasandur",60],
-  ["Madurai","Karaikudi",90],["Madurai","Sivaganga",50],["Madurai","Virudhunagar",50],
-  ["Madurai","Sivakasi",75],["Madurai","Rajapalayam",95],["Madurai","Ramanathapuram",115],
-  ["Madurai","Palani",120],["Madurai","Bengaluru",445],["Madurai","Puducherry",335],
-  ["Coimbatore","Bengaluru",365],["Coimbatore","Ooty",85],["Coimbatore","Salem",180],
-  ["Coimbatore","Erode",100],["Coimbatore","Tiruppur",55],["Coimbatore","Pollachi",45],
-  ["Coimbatore","Palani",110],["Coimbatore","Dindigul",160],["Coimbatore","Munnar",165],
-  ["Coimbatore","Kodaikanal",255],["Coimbatore","Puducherry",415],
-  ["Salem","Bengaluru",205],["Salem","Hosur",165],["Salem","Dharmapuri",70],
-  ["Salem","Krishnagiri",115],["Salem","Namakkal",55],["Salem","Erode",65],
-  ["Salem","Puducherry",260],["Salem","Tiruvannamalai",165],["Salem","Vellore",195],
-  ["Dindigul","Chennai",420],["Dindigul","Kodaikanal",100],["Dindigul","Palani",60],
-  ["Dindigul","Karur",80],["Dindigul","Vedasandur",25],["Dindigul","Theni",75],
-  ["Thanjavur","Kumbakonam",40],["Thanjavur","Puducherry",170],["Thanjavur","Nagapattinam",95],
-  ["Thanjavur","Mayiladuthurai",75],["Thanjavur","Tiruvarur",55],["Thanjavur","Karaikudi",95],
-  ["Puducherry","Bengaluru",315],["Puducherry","Kumbakonam",140],["Puducherry","Tiruvannamalai",110],
-  ["Puducherry","Viluppuram",40],["Puducherry","Cuddalore",25]
-],
-knownRoutes={};
-pairs.forEach(([a,b,km])=>{knownRoutes[`${a}|${b}`]=km;knownRoutes[`${b}|${a}`]=km});
-
-function estimateCityPairKm(a,b){
-  if(a===b)return 0;
-  const direct=knownRoutes[`${a}|${b}`];
-  if(typeof direct==="number")return direct;
-  const hubs=["Tiruchirappalli (Trichy)","Chennai","Madurai","Salem","Coimbatore","Puducherry"];
-  let best=null;
-  for(const h of hubs){
-    const d1=knownRoutes[`${a}|${h}`],d2=knownRoutes[`${h}|${b}`];
-    if(typeof d1==="number"&&typeof d2==="number"){
-      const sum=Math.round((d1+d2)*0.92);
-      if(best===null||sum<best)best=sum;
-    }
-  }
-  return best!==null?best:150;
-}
-
-function getRoundTripDays(startStr,endStr){
-  if(!startStr||!endStr)return 1;
-  const s=new Date(startStr+"T00:00:00"),e=new Date(endStr+"T00:00:00");
-  if(isNaN(s.getTime())||isNaN(e.getTime()))return 1;
-  return Math.max(1,Math.round((e-s)/86400000)+1);
-}
-
-function getBookingEstimate(p,d,tripType,cabType,startDate,endDate){
-  if(!p||!d||p===d)return null;
-  const exactKm=knownRoutes[`${p}|${d}`];
-  const isKnown=typeof exactKm==="number";
-  const estKm=isKnown?exactKm:estimateCityPairKm(p,d);
-  const round=tripType==="Two-Way Round Trip";
-  const suv=String(cabType||"").startsWith("SUV");
-  const days=round?getRoundTripDays(startDate,endDate):1;
-  if(!round){
-    const billedKm=Math.max(estKm,130),rate=suv?20:14,allow=400,fare=billedKm*rate+allow;
-    return{round:false,suv,days:1,estKm,billedKm,rate,allow,fare,isKnown,
-      kmDisplay:isKnown?`~${estKm} km (Billed: ${billedKm} km)`:`~${estKm} km est. (Billed: ${billedKm} km)`,
-      fareDisplay:`~₹${fare.toLocaleString("en-IN")} + toll/permit/parking`};
-  }else{
-    const rKm=estKm*2,billedKm=Math.max(rKm,250*days),rate=suv?19:13,allow=500*days,fare=billedKm*rate+allow;
-    return{round:true,suv,days,estKm:rKm,billedKm,rate,allow,fare,isKnown,
-      kmDisplay:isKnown?`~${rKm} km round (${days}d · Billed: ${billedKm} km)`:`~${rKm} km round est. (${days}d · Billed: ${billedKm} km)`,
-      fareDisplay:`~₹${fare.toLocaleString("en-IN")} + toll/permit/parking`};
-  }
-}
-
-function selectVehicle(vehicleName){
-  const isSuv=String(vehicleName||"").startsWith("SUV");
-  $("cabType").value=isSuv?"SUV (Innova / Ertiga)":"Sedan (Dzire / Etios)";
-  $("vehSedan").classList.toggle("active",!isSuv);
-  $("vehSuv").classList.toggle("active",isSuv);
-  $("vehSedan").setAttribute("aria-pressed",String(!isSuv));
-  $("vehSuv").setAttribute("aria-pressed",String(isSuv));
-  updateRoutePreview();
-}
-
-function updateVehicleRates(isRound){
-  $("rateSedan").textContent=isRound?"₹13/km":"₹14/km";
-  $("rateSuv").textContent=isRound?"₹19/km":"₹20/km";
-}
-
-function updateRoutePreview(){
-  const p=$("pickup").value,d=$("drop").value,prev=$("routePreview"),txt=$("routePreviewText");
-  const est=getBookingEstimate(p,d,$("tripType").value,$("cabType").value,$("date").value,$("returnDate").value);
-  if(!est){prev.classList.add("hidden");return}
-  if(!est.round){
-    txt.textContent=`~${est.estKm} km (billed ${est.billedKm.toLocaleString("en-IN")} km) · Est. ₹${est.fare.toLocaleString("en-IN")}`;
-  }else{
-    txt.textContent=`~${est.estKm} km round (${est.days}d) · Est. ₹${est.fare.toLocaleString("en-IN")}`;
-  }
-  prev.classList.remove("hidden");
-}
-
-function setTripType(type){
-  const round=type==="Two-Way Round Trip";
-  $("tripType").value=type;
-  $("btnOneWay").classList.toggle("active",!round);
-  $("btnTwoWay").classList.toggle("active",round);
-  $("btnOneWay").setAttribute("aria-pressed",String(!round));
-  $("btnTwoWay").setAttribute("aria-pressed",String(round));
-  $("returnDateWrap").classList.toggle("hidden",!round);
-  $("returnDate").required=round;
-  if(!round)$("returnDate").value="";
-  updateVehicleRates(round);
-  updateReturnMin();
-  updateRoutePreview();
-}
-
-function updateReturnMin(){
-  const pd=$("date").value||localDate;
-  $("returnDate").min=pd;
-  if($("returnDate").value&&$("returnDate").value<pd)$("returnDate").value=pd;
-}
-
-$("vehSedan").addEventListener("click",()=>selectVehicle("Sedan (Dzire / Etios)"));
-$("vehSuv").addEventListener("click",()=>selectVehicle("SUV (Innova / Ertiga)"));
-$("btnOneWay").addEventListener("click",()=>setTripType("One-Way Drop"));
-$("btnTwoWay").addEventListener("click",()=>setTripType("Two-Way Round Trip"));
-$("date").addEventListener("change",()=>{updateReturnMin();updateRoutePreview();});
-$("returnDate").addEventListener("change",updateRoutePreview);
-$("pickup").addEventListener("change",updateRoutePreview);
-$("drop").addEventListener("change",updateRoutePreview);
-$("btnSwapCities").addEventListener("click",()=>{
-  const p=$("pickup").value,d=$("drop").value;
-  if(!p&&!d)return;
-  $("pickup").value=d;$("drop").value=p;updateRoutePreview();
-});
-$("phone").addEventListener("input",e=>{
-  let v=e.target.value.replace(/\D/g,"");
-  if(v.length===12&&v.startsWith("91"))v=v.slice(2);
-  else if(v.length===11&&v.startsWith("0"))v=v.slice(1);
-  e.target.value=v.slice(0,10);
-});
-
-async function sendTelegramNotification(text){
-  if(!TELEGRAM_BOT_TOKEN||!TELEGRAM_CHAT_ID)return false;
-  const url=`https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_BOT_TOKEN)}/sendMessage`;
-  try{
-    const res=await fetch(url,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text})});
-    const json=await res.json();
-    return Boolean(json&&json.ok);
-  }catch(_){return false;}
-}
-
-function validateAndGetBookingDetails(){
-  if(!bookingForm.reportValidity())return null;
-  const p=$("pickup").value,d=$("drop").value;
-  if(p&&d&&p===d){
-    $("drop").setCustomValidity("Drop city must be different from pickup city.");
-    $("drop").reportValidity();$("drop").setCustomValidity("");return null;
-  }
-  const todayStr=getLocalDate(new Date());
-  const time24=get24HourTime();
-  if($("date").value===todayStr){
-    const cur=new Date().toTimeString().slice(0,5);
-    if(time24<cur){
-      $("timeHour").setCustomValidity("Please select an upcoming pickup time for today.");
-      $("timeHour").reportValidity();$("timeHour").setCustomValidity("");return null;
-    }
-  }
-  const phone=$("phone").value.trim();
-  if(!/^[6-9]\d{9}$/.test(phone)){
-    $("phone").setCustomValidity("Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.");
-    $("phone").reportValidity();$("phone").setCustomValidity("");return null;
-  }
-  const lm=$("landmark").value.trim(),nm=$("customerName").value.trim(),trip=$("tripType").value,
-  dt=$("date").value,tm12=get12HourDisplay(),ret=$("returnDate").value,veh=$("cabType").value;
-  const est=getBookingEstimate(p,d,trip,veh,dt,ret);
-  const fields=[
-    ...(nm?[["Customer Name",nm]]:[]),
-    ["Trip Type",trip],
-    ["Pickup City",p],
-    ...(lm?[["Pickup Area/Landmark",lm]]:[]),
-    ["Drop City",d],
-    ["Pickup Date",dt],
-    ["Pickup Time",tm12],
-    ...(trip==="Two-Way Round Trip"?[["Return Date",ret]]:[]),
-    ["Vehicle",veh],
-    ...(est?[["Estimated Distance",est.kmDisplay],["Estimated Base Fare",est.fareDisplay]]:[]),
-    ["Customer Mobile",phone]
-  ],
-  summary=fields.map(([k,v])=>`${k}: ${v}`).join("\n");
-  return{
-    pickup:p,drop:d,tripType:trip,vehicle:veh,summary,
-    payload:{
-      _subject:`New Cab Booking: ${p} to ${d} (${trip})`,
-      _template:"table",
-      _captcha:"false",
-      Customer_Name:nm||"Not provided",
-      Trip_Type:trip,
-      Pickup_City:p,
-      Pickup_Landmark:lm||"Not provided",
-      Drop_City:d,
-      Pickup_Date:dt,
-      Pickup_Time:tm12,
-      Return_Date:trip==="Two-Way Round Trip"?ret:"N/A",
-      Vehicle:veh,
-      Estimated_KM:est?est.kmDisplay:"N/A",
-      Estimated_Base_Fare:est?est.fareDisplay:"N/A",
-      Customer_Mobile:phone
-    },
-    fullText:"New Booking Request - TRIP ONE WAY CABS\n\n"+summary+"\n\nPlease confirm availability and final fare."
-  };
-}
-
-function dispatchBookingBackground(data, stage){
-  const label=stage==="CONFIRMED"?"[CONFIRMED] ":"[ESTIMATE] ";
-  const payloadCopy=Object.assign({},data.payload,{
-    _subject:label+data.payload._subject
-  });
-  const controller=typeof AbortController!=="undefined"?new AbortController():null;
-  const timeoutId=controller?setTimeout(()=>controller.abort(),5000):null;
-  const requests=[];
-  if(WEBHOOK_URL){
-    const scriptPayload=Object.assign({},payloadCopy,{
-      Booking_Stage:stage||"ESTIMATE",
-      name:payloadCopy.Customer_Name,
-      phone:payloadCopy.Customer_Mobile,
-      from:payloadCopy.Pickup_City,
-      to:payloadCopy.Drop_City
-    });
-    requests.push(
-      fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",keepalive:true,signal:controller?controller.signal:undefined,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(scriptPayload)})
-      .then(()=>{$("confirmStatus").textContent=confirmEmailedMsg;}).catch(()=>{})
-    );
-  }
-  if(EMAIL_ENDPOINT){
-    requests.push(
-      fetch(EMAIL_ENDPOINT,{method:"POST",keepalive:true,signal:controller?controller.signal:undefined,headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payloadCopy)})
-      .then(r=>{if(r&&r.ok)$("confirmStatus").textContent=confirmEmailedMsg;return r;}).catch(()=>{})
-    );
-  }
-  if(TELEGRAM_BOT_TOKEN&&TELEGRAM_CHAT_ID){
-    requests.push(sendTelegramNotification(label+data.fullText));
-  }
-  Promise.allSettled(requests).finally(()=>{if(timeoutId)clearTimeout(timeoutId);});
-}
-
-bookingForm.addEventListener("submit",e=>{
+$("bookingForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const data=validateAndGetBookingDetails();if(!data)return;
-  if(typeof gtag==="function"){
-    gtag("event","conversion",{
-      send_to:"AW-18628317721/gbuLCPzp180dEJmk1rJF",
-      value:1.0,currency:"INR",
-      contact_channel:"booking_form",
-      trip_type:data.tripType,pickup_city:data.pickup,drop_city:data.drop,vehicle_type:data.vehicle
-    });
-  }
-  dispatchBookingBackground(data,"ESTIMATE");
-
-  const est=getBookingEstimate(data.pickup,data.drop,data.tripType,data.vehicle,$("date").value,$("returnDate").value);
-  const totalEst=est?est.fare:0;
-  const dt=$("date").value,tm12=get12HourDisplay();
-  const shortCar=data.vehicle.startsWith("SUV")?"SUV":"SEDAN";
-  const isOneWay=data.tripType==="One-Way Drop";
-  const tripLabel=isOneWay?"One Way":"Round Trip";
-
-  $("confirmSummary").innerHTML=`
-    <div class="simple-est-card">
-      <div class="simple-est-toggle">
-        <div class="simple-est-pill ${isOneWay?"active":""}">→ One Way</div>
-        <div class="simple-est-pill ${!isOneWay?"active":""}">⇄ Round Trip</div>
-      </div>
-      <div class="simple-est-route">
-        <h4>${data.pickup} to ${data.drop}</h4>
-        <p>${tripLabel} | ${dt}, ${tm12}</p>
-      </div>
-      <div class="simple-est-total">
-        Trip Estimation <span>Rs.${totalEst.toLocaleString("en-IN")}</span>
-      </div>
-      <table class="simple-est-table">
-        <tbody>
-          <tr><td>Total Distance :</td><td>${est?est.billedKm:0} KM</td></tr>
-          <tr><td>Rate Per Km :</td><td>Rs. ${est?est.rate:14}</td></tr>
-          <tr><td>Selected Car Type :</td><td>${shortCar}</td></tr>
-          <tr><td>Driver Bata :</td><td>Included</td></tr>
-          <tr><td>Toll Cost :</td><td>Extra</td></tr>
-          <tr><td>Permit Charges :</td><td>Extra (If any)</td></tr>
-        </tbody>
-      </table>
-      <button type="button" id="btnConfirmFinal" class="btn-confirm-booking">CONFIRM BOOKING</button>
-    </div>
-  `;
-
-  const confirmBtn=$("btnConfirmFinal");
-  confirmBtn.addEventListener("click",()=>{
-    confirmBtn.disabled=true;
-    confirmBtn.textContent="SENDING CONFIRMATION...";
-
-    const confirmedData=Object.assign({},data,{
-      payload:Object.assign({},data.payload,{
-        Booking_Stage:"CONFIRMED",
-        _subject:`[CONFIRMED] ${data.payload._subject}`
-      }),
-      fullText:`✅ CONFIRMED BOOKING - TRIP ONE WAY CABS\n\n${data.summary}\n\nCustomer tapped CONFIRM BOOKING.`
-    });
-
-    if(typeof gtag==="function"){
-      gtag_report_conversion(undefined,{contact_channel:"confirm_booking_final"});
-    }
-
-    dispatchBookingBackground(confirmedData,"CONFIRMED");
-
-    $("confirmStatus").textContent="Confirmation sent via Email & Telegram! Our 24/7 desk will contact you shortly.";
-    confirmBtn.textContent="BOOKING CONFIRMED ✓";
-  });
-
-  $("confirmStatus").textContent=confirmReadyMsg;
-  $("linkQuickWa").href="https://wa.me/919585951177?"+new URLSearchParams({text:data.fullText}).toString();
-  $("linkQuickWa").onclick=function(){return gtag_report_conversion(undefined,{contact_channel:"confirm_whatsapp"});};
-  $("linkQuickSms").href=`sms:+919585951177?body=${encodeURIComponent(data.fullText)}`;
-
-  $("bookingFormWrap").classList.add("hidden");
-  $("bookingConfirm").classList.remove("hidden");
-  $("bookingConfirm").scrollIntoView({behavior:"smooth",block:"nearest"});
+  const p=$("pickup").value,d=$("drop").value,ph=$("phone").value.trim(),trip=$("tripType").value,veh=$("cabType").value;
+  if(!p||!d||p===d||!/^[6-9]\d{9}$/.test(ph))return;
+  const round=trip==="Two-Way Round Trip",suv=veh.startsWith("SUV"),rate=suv?(round?19:20):(round?13:14),km=round?250:150,total=km*rate+(round?500:400);
+  if(WEBHOOK_URL)fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({Booking_Stage:"ESTIMATE",from:p,to:d,phone:ph,tripType:trip,vehicle:veh})}).catch(()=>{});
+  $("confirmSummary").innerHTML=`<div class="simple-est-card"><div class="simple-est-route"><h4>${p} to ${d}</h4><p>${trip} · ${$("date").value}</p></div><div class="simple-est-total">Trip Estimation <span>Rs.${total.toLocaleString("en-IN")}</span></div><table class="simple-est-table"><tbody><tr><td>Distance :</td><td>${km} KM</td></tr><tr><td>Rate / Km :</td><td>Rs. ${rate}</td></tr><tr><td>Driver Bata :</td><td>Included</td></tr><tr><td>Toll / Permit :</td><td>Extra</td></tr></tbody></table><button type="button" id="btnConfirmFinal" class="btn-confirm-booking">CONFIRM BOOKING</button></div>`;
+  $("linkQuickWa").href=`https://wa.me/919585951177?text=${encodeURIComponent(`Booking: ${p} to ${d} (${trip}, ${veh}, ${ph})`)}`;
+  $("linkQuickSms").href=`sms:+919585951177?body=${encodeURIComponent(`Booking: ${p} to ${d} (${ph})`)}`;
+  $("bookingFormWrap").classList.add("hidden");$("bookingConfirm").classList.remove("hidden");
+  $("btnConfirmFinal").onclick=()=>{if(WEBHOOK_URL)fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({Booking_Stage:"CONFIRMED",from:p,to:d,phone:ph})}).catch(()=>{});$("btnConfirmFinal").textContent="BOOKING CONFIRMED ✓";};
 });
+$("btnNewBooking").onclick=()=>{$("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");};
 
-$("btnNewBooking").addEventListener("click",()=>{
-  $("bookingConfirm").classList.add("hidden");
-  $("bookingFormWrap").classList.remove("hidden");
-});
-
-function calculateFare(){
-  const trip=$("calcTrip").value,veh=$("calcVehicle").value,km=Math.max(0,Math.min(10000,Number($("calcKm").value)||0)),
-  days=Math.max(1,Math.min(60,Math.floor(Number($("calcDays").value)||1))),round=trip==="twoway";
-  $("calcDaysWrap").classList.toggle("hidden",!round);
-  const min=round?250*days:130,billed=Math.max(km,min),rate=veh==="suv"?(round?19:20):(round?13:14),
-  allow=round?500*days:400,total=billed*rate+allow,badge=$("minAppliedBadge");
-  if(km>0&&km<min){badge.textContent=`${min} km minimum applied`;badge.classList.remove("hidden")}else badge.classList.add("hidden");
-  $("estTotal").textContent="₹"+Math.round(total).toLocaleString("en-IN");
-  if(round){
-    $("estBreakdown").textContent=`${billed.toLocaleString("en-IN")} km billed (${min} km minimum · ${days} × 250 km/day) × ₹${rate}/km + ₹${allow.toLocaleString("en-IN")} driver allowance`;
-  }else{
-    const note=km>min?"above 130 km min.":"130 km minimum";
-    const rateNote=veh==="suv"?"₹20/km":"₹14/km (₹1 off ₹15/km)";
-    $("estBreakdown").textContent=`${billed.toLocaleString("en-IN")} km billed (${note}) × ${rateNote} + ₹${allow.toLocaleString("en-IN")} driver allowance`;
-  }
-}
-["calcTrip","calcVehicle","calcKm","calcDays"].forEach(id=>$(id).addEventListener("input",calculateFare));
-["calcTrip","calcVehicle"].forEach(id=>$(id).addEventListener("change",calculateFare));
-$("calcKm").addEventListener("blur",()=>{if(!Number($("calcKm").value)||Number($("calcKm").value)<1){$("calcKm").value=130;calculateFare()}});
-$("calcDays").addEventListener("blur",()=>{if(!Number($("calcDays").value)||Number($("calcDays").value)<1){$("calcDays").value=1;calculateFare()}});
-
-$("btnCalcProceed").addEventListener("click",()=>{
-  const round=$("calcTrip").value==="twoway",suv=$("calcVehicle").value==="suv";
-  $("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");
-  setTripType(round?"Two-Way Round Trip":"One-Way Drop");
-  selectVehicle(suv?"SUV (Innova / Ertiga)":"Sedan (Dzire / Etios)");
-  $("book").scrollIntoView({behavior:"smooth",block:"center"});$("pickup").focus({preventScroll:true});
-});
-document.querySelectorAll(".choose").forEach(b=>b.addEventListener("click",()=>{
-  $("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");
-  setTripType(b.dataset.trip);
-  selectVehicle(b.dataset.vehicle);
-  $("book").scrollIntoView({behavior:"smooth",block:"center"});
-}));
-document.querySelectorAll(".route button").forEach(b=>b.addEventListener("click",()=>{
-  $("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");
-  setTripType("One-Way Drop");$("pickup").value=b.dataset.from;$("drop").value=b.dataset.to;
-  if(b.dataset.km){$("calcTrip").value="oneway";$("calcKm").value=b.dataset.km;calculateFare()}
-  updateRoutePreview();$("book").scrollIntoView({behavior:"smooth",block:"center"});$("date").focus({preventScroll:true});
-}));
-
-const floatingOfferBtn=$("floatingOfferBtn"),offerModal=$("offerModal"),offerCloseBtn=$("offerCloseBtn"),offerBookBtn=$("offerBookBtn");
-function toggleOfferModal(show){
-  offerModal.classList.toggle("hidden",!show);
-  floatingOfferBtn.setAttribute("aria-expanded",String(show));
-}
-floatingOfferBtn.addEventListener("click",()=>toggleOfferModal(true));
-offerCloseBtn.addEventListener("click",()=>toggleOfferModal(false));
-offerModal.addEventListener("click",e=>{if(e.target===offerModal)toggleOfferModal(false);});
-offerBookBtn.addEventListener("click",()=>{
-  toggleOfferModal(false);
-  $("bookingConfirm").classList.add("hidden");
-  $("bookingFormWrap").classList.remove("hidden");
-  $("book").scrollIntoView({behavior:"smooth",block:"center"});
-});
-
-const track=$("reviewsTrack"),dotsWrap=$("reviewDots"),cards=Array.from(track.querySelectorAll(".review-card"));
-cards.forEach((_,idx)=>{
-  const dot=document.createElement("button");
-  dot.type="button";dot.className="slider-dot"+(idx===0?" active":"");
-  dot.setAttribute("aria-label",`Go to review ${idx+1}`);
-  dot.addEventListener("click",()=>{
-    const card=cards[idx];
-    if(card)track.scrollTo({left:card.offsetLeft-track.offsetLeft,behavior:"smooth"});
-  });
-  dotsWrap.appendChild(dot);
-});
-const dots=Array.from(dotsWrap.querySelectorAll(".slider-dot"));
-function stepReviews(dir){
-  const step=(cards[0]?cards[0].offsetWidth+20:340)*dir;
-  track.scrollBy({left:step,behavior:"smooth"});
-}
-$("btnReviewPrev").addEventListener("click",()=>stepReviews(-1));
-$("btnReviewNext").addEventListener("click",()=>stepReviews(1));
-track.addEventListener("scroll",()=>{
-  let closest=0,minDist=Infinity;
-  cards.forEach((c,i)=>{
-    const dist=Math.abs((c.offsetLeft-track.offsetLeft)-track.scrollLeft);
-    if(dist<minDist){minDist=dist;closest=i}
-  });
-  dots.forEach((d,i)=>d.classList.toggle("active",i===closest));
-},{passive:true});
-
-calculateFare();
+const calc=()=>{const r=$("calcTrip").value==="twoway",v=$("calcVehicle").value,km=Math.max(1,Number($("calcKm").value)||130),min=r?250:130,b=Math.max(km,min),rate=v==="suv"?(r?19:20):(r?13:14),tot=b*rate+(r?500:400);$("estTotal").textContent="₹"+tot.toLocaleString("en-IN");$("estBreakdown").textContent=`${b} km × ₹${rate}/km + bata`;};
+["calcTrip","calcVehicle","calcKm"].forEach(id=>$(id).addEventListener("input",calc));
+$("btnCalcProceed").onclick=()=>{$("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");$("book").scrollIntoView({behavior:"smooth"});};
+document.querySelectorAll(".choose").forEach(b=>b.onclick=()=>{setTrip(b.dataset.trip);setVeh(b.dataset.vehicle);$("book").scrollIntoView({behavior:"smooth"});});
+document.querySelectorAll(".route button").forEach(b=>b.onclick()=>{$("pickup").value=b.dataset.from;$("drop").value=b.dataset.to;$("book").scrollIntoView({behavior:"smooth"});});
+$("floatingOfferBtn").onclick=()=>$("offerModal").classList.remove("hidden");
+$("offerCloseBtn").onclick=()=>$("offerModal").classList.add("hidden");
+$("offerBookBtn").onclick=()=>{$("offerModal").classList.add("hidden");$("book").scrollIntoView({behavior:"smooth"});};
+calc();
 })();
 </script>
 </body>
