@@ -30,7 +30,7 @@ a:focus,button:focus{outline:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 a:active,button:active{transform:scale(.97);transition:transform .06s ease-out}
 
-header{position:sticky;top:0;z-index:30;background:rgba(7,16,41,.98);backdrop-filter:blur(10px);border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(4,9,24,.28)}
+header{position:sticky;top:0;z-index:30;background:#071029;border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(4,9,24,.28)}
 .nav{max-width:1200px;margin:auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;min-width:0}
 .brand-wing-logo{width:64px;height:44px;flex-shrink:0;display:block;filter:drop-shadow(0 3px 10px rgba(251,191,36,.35))}
@@ -229,13 +229,15 @@ footer a,footer p{color:#cbd5e1;text-decoration:none;display:block;margin:6px 0;
 @media(max-width:640px){
   .nav{padding:8px 12px}
   .brand-wing-logo{width:46px;height:32px}
-  .brand-title{font-size:14px}
+  .brand-title{font-size:13px}
   .brand-tagline{display:none}
+  .nav-call{padding:7px 11px;font-size:12.5px}
   .nav-call .call-full{display:none}.nav-call .call-short{display:inline}
   .hero{padding:28px 12px}
   .booking-body{padding:13px}
   .tariffs,.trust-grid,.routes,.footer-grid{grid-template-columns:1fr}
   .city-row{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:5px}
+  .city-row select{padding:9px 6px;font-size:12.5px}
   .form-row,.veh-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 }
 </style>
@@ -254,7 +256,8 @@ function gtag_report_conversion(url, extraParams) {
     gtag('event', 'conversion', Object.assign({
       send_to: 'AW-18628317721/gbuLCPzp180dEJmk1rJF',
       value: 1.0,
-      currency: 'INR'
+      currency: 'INR',
+      transport_type: 'beacon'
     }, extraParams || {}));
   }
   return true;
@@ -386,7 +389,7 @@ function gtag_report_conversion(url, extraParams) {
           <div id="confirmSummary"></div>
           <div class="quick-channels">
             <a id="linkQuickWa" class="btn btn-green" href="#" target="_blank" rel="noopener noreferrer" onclick="gtag_report_conversion(this.href,{contact_channel:'confirm_whatsapp'})">WhatsApp</a>
-            <a id="linkQuickSms" class="btn btn-blue" href="#">SMS</a>
+            <a id="linkQuickSms" class="btn btn-blue" href="#" onclick="gtag_report_conversion(this.href,{contact_channel:'confirm_sms'})">SMS</a>
             <a class="btn btn-gold" href="tel:+919585951177" onclick="gtag_report_conversion(this.href,{contact_channel:'confirm_call'})">Call</a>
           </div>
           <button type="button" id="btnNewBooking" class="btn" style="width:100%;border:1px solid #cbd5e1;background:#fff">Book Another Trip</button>
@@ -463,7 +466,7 @@ function gtag_report_conversion(url, extraParams) {
   </div>
 </div></section>
 
-<footer id="contact"><div class="footer-grid">
+<footer id="office"><div class="footer-grid">
   <div><h3>TRIP ONE WAY CABS</h3><p>24/7 Outstation &amp; Drop Taxi across Tamil Nadu, Pondicherry &amp; Bengaluru.</p></div>
   <div><h3>Quick Links</h3><a href="#book">Book</a><a href="#tariff">Tariff</a><a href="#calculator">Calculator</a><a href="#reviews">Reviews</a><a href="#routes">Routes</a></div>
   <div><h3>24/7 Customer Service</h3><a href="tel:+919585951177" onclick="gtag_report_conversion(this.href,{contact_channel:'footer_call'})">📞 9585951177</a><a href="mailto:triponewaycabs@gmail.com">✉️ triponewaycabs@gmail.com</a><p>📍 No.5, Annai Complex, Thanjavur Main Road, opp SBI Bank, Kailash Nagar, Trichy-620019</p></div>
@@ -480,7 +483,7 @@ function gtag_report_conversion(url, extraParams) {
 
 <div class="floatbar">
   <a class="float-call" href="tel:+919585951177" onclick="gtag_report_conversion(this.href,{contact_channel:'float_call'})">☎ Call Now</a>
-  <a class="float-wa" href="https://wa.me/919585951177" target="_blank" rel="noopener noreferrer" onclick="gtag_report_conversion(this.href,{contact_channel:'float_wa'})">WhatsApp</a>
+  <a class="float-wa" href="https://wa.me/919585951177?text=Hi%2C%20I%20need%20a%20one-way%20drop%20taxi." target="_blank" rel="noopener noreferrer" onclick="gtag_report_conversion(this.href,{contact_channel:'float_wa'})">WhatsApp</a>
   <a class="float-mail" href="mailto:triponewaycabs@gmail.com">Email</a>
   <a class="float-book" href="#book">Book Now →</a>
 </div>
