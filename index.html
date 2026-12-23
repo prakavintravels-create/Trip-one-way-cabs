@@ -579,7 +579,7 @@ const cities=[
   "Tirupati","Tiruppur","Tiruvannamalai","Udupi","Vedasandur","Vellore","Vijayawada","Visakhapatnam","Wayanad"
 ];
 
-/* Exact highway distance overrides for major Tamil Nadu, Kerala, Karnataka, Puducherry & Andhra Pradesh routes */
+/* Exact highway distance overrides (Tamil Nadu, Kerala, Karnataka, Puducherry & Andhra Pradesh) */
 const kmMap={
   "Chennai|Madurai":460,"Chennai|Coimbatore":505,"Chennai|Tiruchirappalli (Trichy)":330,
   "Chennai|Bengaluru":350,"Chennai|Puducherry":155,"Chennai|Salem":345,"Chennai|Kanyakumari":700,
@@ -619,7 +619,7 @@ const kmMap={
   "Puducherry|Bengaluru":315,"Puducherry|Tirupati":240
 };
 
-/* Lat/Lon for all 70 dropdown cities (auto-calculates all 2,415 pairs) */
+/* Lat/Lon for all 70 dropdown cities */
 const cityCoords={
   "Alappuzha":[9.49,76.33],"Anantapur":[14.68,77.60],"Ariyalur":[11.14,79.08],"Ballari":[15.14,76.92],
   "Belagavi":[15.85,74.50],"Bengaluru":[12.97,77.59],"Chengalpattu":[12.69,79.98],
@@ -644,40 +644,77 @@ const cityCoords={
   "Visakhapatnam":[17.69,83.22],"Wayanad":[11.68,76.13]
 };
 
-const calcRoadKm=(a,b)=>{
-  const c1=cityCoords[a],c2=cityCoords[b];
-  if(!c1||!c2)return null;
-  const R=6371,dLat=(c2[0]-c1[0])*Math.PI/180,dLon=(c2[1]-c1[1])*Math.PI/180;
-  const h=Math.sin(dLat/2)**2+Math.cos(c1[0]*Math.PI/180)*Math.cos(c2[0]*Math.PI/180)*Math.sin(dLon/2)**2;
-  const airKm=2*R*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
-  return Math.max(25,Math.round((airKm*1.26)/5)*5);
+const calcRoadKm=function(a,b){
+  try{
+    const c1=cityCoords[String(a).trim()],c2=cityCoords[String(b).trim()];
+    if(!c1||!c2)return null;
+    const R=6371;
+    const dLat=(c2[0]-c1[0])*Math.PI/180;
+    const dLon=(c2[1]-c1[1])*Math.PI/180;
+    const lat1=c1[0]*Math.PI/180;
+    const lat2=c2[0]*Math.PI/180;
+    const h=Math.min(1,Math.pow(Math.sin(dLat/2),2)+Math.cos(lat1)*Math.cos(lat2)*Math.pow(Math.sin(dLon/2),2));
+    const airKm=2*R*Math.atan2(Math.sqrt(h),Math.sqrt(Math.max(0,1-h)));
+    return Math.max(25,Math.round((airKm*1.26)/5)*5);
+  }catch(err){
+    return null;
+  }
 };
 
-const populate=(el,ph)=>{const d=document.createElement("option");d.value="";d.disabled=true;d.selected=true;d.textContent=ph;el.appendChild(d);cities.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;el.appendChild(o)});};
-populate($("pickup"),"Select Pickup City");populate($("drop"),"Select Drop City");
+const populate=function(el,ph){
+  if(!el)return;
+  el.innerHTML="";
+  const d=document.createElement("option");
+  d.value="";d.disabled=true;d.selected=true;d.textContent=ph;
+  el.appendChild(d);
+  cities.forEach(function(c){
+    const o=document.createElement("option");
+    o.value=c;o.textContent=c;
+    el.appendChild(o);
+  });
+};
+populate($("pickup"),"Select Pickup City");
+populate($("drop"),"Select Drop City");
 
-/* IST-safe local date (fixes UTC yesterday bug between 12:00 AM and 5:30 AM IST) */
+/* IST-safe local date */
 const now=new Date();
-const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+const today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
 $("date").min=today;$("date").value=today;$("returnDate").min=today;
 
-const getDays=(s,e)=>{if(!s||!e)return 1;const a=new Date(s+"T00:00:00"),b=new Date(e+"T00:00:00");return Math.max(1,Math.round((b-a)/86400000)+1)};
-const getEst=(p,d,trip,veh,start,end)=>{
-  const round=trip==="Two-Way Round Trip",suv=veh.startsWith("SUV"),days=round?getDays(start,end):1;
-  const knownKm=kmMap[`${p}|${d}`]||kmMap[`${d}|${p}`]||null;
-  const autoKm=knownKm?null:calcRoadKm(p,d);
-  const baseKm=knownKm||autoKm||150;
-  if(!round){const billed=Math.max(baseKm,130),rate=suv?20:15,bata=400;return{round,days:1,billed,rate,bata,total:billed*rate+bata,approx:!knownKm}}
-  const rKm=baseKm*2,billed=Math.max(rKm,250*days),rate=suv?19:13,bata=500*days;
-  return{round,days,billed,rate,bata,total:billed*rate+bata,approx:!knownKm}
+const getDays=function(s,e){
+  if(!s||!e)return 1;
+  const a=new Date(s+"T00:00:00"),b=new Date(e+"T00:00:00");
+  return Math.max(1,Math.round((b-a)/86400000)+1);
 };
 
-function showError(msg){const el=$("bookingError");if(!msg){el.textContent="";el.classList.add("hidden");return;}el.textContent=msg;el.classList.remove("hidden");}
+const getEst=function(p,d,trip,veh,start,end){
+  const pClean=String(p||"").trim(),dClean=String(d||"").trim();
+  const round=trip==="Two-Way Round Trip";
+  const suv=String(veh||"").indexOf("SUV")===0;
+  const days=round?getDays(start,end):1;
+  const knownKm=kmMap[pClean+"|"+dClean]||kmMap[dClean+"|"+pClean]||null;
+  const autoKm=knownKm?null:calcRoadKm(pClean,dClean);
+  const baseKm=knownKm||autoKm||150;
+  if(!round){
+    const billed=Math.max(baseKm,130),rate=suv?20:15,bata=400;
+    return{round:false,days:1,billed:billed,rate:rate,bata:bata,total:billed*rate+bata,approx:!knownKm};
+  }
+  const rKm=baseKm*2,billed=Math.max(rKm,250*days),rate=suv?19:13,bata=500*days;
+  return{round:true,days:days,billed:billed,rate:rate,bata:bata,total:billed*rate+bata,approx:!knownKm};
+};
+
+function showError(msg){
+  const el=$("bookingError");
+  if(!el)return;
+  if(!msg){el.textContent="";el.classList.add("hidden");return;}
+  el.textContent=msg;el.classList.remove("hidden");
+}
+
 function updatePreview(){
   const p=$("pickup").value,d=$("drop").value;
   if(!p||!d||p===d){$("routePreview").classList.add("hidden");return;}
   const est=getEst(p,d,$("tripType").value,$("cabType").value,$("date").value,$("returnDate").value);
-  $("routePreviewText").textContent=`${est.approx?"~":""}${est.billed} km (${est.days}d) · Est. ₹${est.total.toLocaleString("en-IN")}`;
+  $("routePreviewText").textContent=(est.approx?"~":"")+est.billed+" km ("+est.days+"d) · Est. ₹"+est.total.toLocaleString("en-IN");
   $("routePreviewNote").textContent=est.approx?"Approx · Final as per actual km":"Bata Included";
   $("routePreview").classList.remove("hidden");
 }
