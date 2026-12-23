@@ -567,13 +567,24 @@ const cities=["Ariyalur","Bengaluru","Chengalpattu","Chennai","Coimbatore","Cudd
 const kmMap={
   "Chennai|Madurai":460,"Chennai|Coimbatore":505,"Chennai|Tiruchirappalli (Trichy)":330,
   "Chennai|Bengaluru":350,"Chennai|Puducherry":155,"Chennai|Salem":345,"Chennai|Kanyakumari":700,
+  "Chennai|Vellore":135,"Chennai|Hosur":300,"Chennai|Kumbakonam":271,"Chennai|Thanjavur":307,
+  "Chennai|Tirunelveli":601,"Chennai|Dindigul":416,"Chennai|Cuddalore":171,"Chennai|Kanchipuram":67,
+  "Chennai|Karur":372,"Chennai|Krishnagiri":248,
   "Tiruchirappalli (Trichy)|Bengaluru":340,"Tiruchirappalli (Trichy)|Chennai":330,
   "Tiruchirappalli (Trichy)|Madurai":135,"Tiruchirappalli (Trichy)|Coimbatore":215,
   "Tiruchirappalli (Trichy)|Puducherry":205,"Tiruchirappalli (Trichy)|Salem":140,
   "Tiruchirappalli (Trichy)|Thanjavur":60,"Tiruchirappalli (Trichy)|Dindigul":100,
-  "Tiruchirappalli (Trichy)|Rameswaram":230,"Madurai|Rameswaram":175,"Madurai|Kodaikanal":115,
-  "Madurai|Coimbatore":215,"Madurai|Bengaluru":435,"Madurai|Kanyakumari":245,
-  "Coimbatore|Bengaluru":365,"Coimbatore|Ooty":85,"Coimbatore|Salem":165
+  "Tiruchirappalli (Trichy)|Rameswaram":230,"Tiruchirappalli (Trichy)|Kanyakumari":365,
+  "Tiruchirappalli (Trichy)|Tirunelveli":300,
+  "Madurai|Rameswaram":175,"Madurai|Kodaikanal":115,"Madurai|Coimbatore":215,
+  "Madurai|Bengaluru":435,"Madurai|Kanyakumari":245,"Madurai|Thanjavur":165,
+  "Madurai|Karur":137,"Madurai|Theni":78,"Madurai|Palani":111,"Madurai|Kumbakonam":202,
+  "Madurai|Dindigul":63,"Madurai|Karaikudi":81,"Madurai|Hosur":363,
+  "Coimbatore|Bengaluru":365,"Coimbatore|Ooty":85,"Coimbatore|Salem":165,
+  "Coimbatore|Erode":98,"Coimbatore|Tiruppur":50,"Coimbatore|Pollachi":41,
+  "Coimbatore|Palani":101,"Coimbatore|Karur":129,
+  "Vellore|Bengaluru":189,"Vellore|Puducherry":151,"Hosur|Bengaluru":40,
+  "Rameswaram|Bengaluru":540,"Thanjavur|Bengaluru":366,"Thanjavur|Puducherry":167
 };
 
 const populate=(el,ph)=>{const d=document.createElement("option");d.value="";d.disabled=true;d.selected=true;d.textContent=ph;el.appendChild(d);cities.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;el.appendChild(o)});};
