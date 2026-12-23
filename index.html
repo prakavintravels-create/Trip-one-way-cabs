@@ -170,11 +170,6 @@ input,select{width:100%;max-width:100%;min-width:0;padding:9px 9px;border:1.5px 
 .btn-confirm-booking{width:100%;padding:13px;border-radius:11px;background:linear-gradient(145deg,#facc15,#fbbf24);color:var(--navy);font-weight:900;border:0;cursor:pointer}
 .quick-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
 
-.trust-strip{background:#fff;border-bottom:1px solid var(--line);padding:18px 22px}
-.trust-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.trust-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
-.trust-card strong{display:block;font-size:18px;color:var(--navy)}
-
 section{padding:44px 20px}
 .container{max-width:1200px;margin:auto}
 .section-head{text-align:center;max-width:740px;margin:0 auto 24px}
@@ -255,7 +250,7 @@ footer a:hover{color:var(--gold)}
 @media(max-width:960px){
 .hero-grid,.calc-box{grid-template-columns:1fr}
 .tariffs{grid-template-columns:repeat(2,minmax(0,1fr))}
-.trust-grid,.routes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.routes{grid-template-columns:repeat(2,minmax(0,1fr))}
 .reviews-track{grid-auto-columns:calc((100% - 16px) / 2)}
 footer{padding-right:22px;padding-bottom:110px}
 }
@@ -278,7 +273,7 @@ footer{padding-right:22px;padding-bottom:110px}
 .nav-call .call-full{display:none}.nav-call .call-short{display:inline}
 .hero{padding:28px 12px}
 .booking-body{padding:13px}
-.tariffs,.trust-grid,.routes,.footer-grid{grid-template-columns:1fr}
+.tariffs,.routes,.footer-grid{grid-template-columns:1fr}
 .city-row{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:5px}
 .city-row select{padding:9px 6px;font-size:12.5px}
 .form-row,.veh-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -443,13 +438,6 @@ function gtag_report_conversion(url, extraParams) {
   </div>
 </section>
 
-<div class="trust-strip"><div class="trust-grid">
-  <a class="trust-card" href="tel:+919585951177" onclick="gtag_report_conversion(this.href,{contact_channel:'trust_call'})"><strong>24/7</strong><span>Instant cab support</span></a>
-  <a class="trust-card" href="#routes"><strong>50+ Cities</strong><span>Tamil Nadu &amp; nearby</span></a>
-  <a class="trust-card" href="#tariff"><strong>Verified</strong><span>Experienced drivers</span></a>
-  <a class="trust-card" href="#tariff"><strong>Zero</strong><span>Return fare on 1-way</span></a>
-</div></div>
-
 <section id="tariff"><div class="container">
   <div class="section-head"><h2>Outstation Taxi Tariff</h2><p>Toll, permit, parking is extra at actual cost.</p></div>
   <div class="tariffs">
@@ -573,7 +561,33 @@ const kmMap={
   "Tiruchirappalli (Trichy)|Thanjavur":60,"Tiruchirappalli (Trichy)|Dindigul":100,
   "Tiruchirappalli (Trichy)|Rameswaram":230,"Madurai|Rameswaram":175,"Madurai|Kodaikanal":115,
   "Madurai|Coimbatore":215,"Madurai|Bengaluru":435,"Madurai|Kanyakumari":245,
-  "Coimbatore|Bengaluru":365,"Coimbatore|Ooty":85,"Coimbatore|Salem":165
+  "Coimbatore|Bengaluru":365,"Coimbatore|Ooty":85,"Coimbatore|Salem":165,
+  "Nagercoil|Ramanathapuram":320,"Coimbatore|Cuddalore":355
+};
+
+const cityCoords={
+  "Ariyalur":[11.1397,79.0757],"Bengaluru":[12.9716,77.5946],"Chengalpattu":[12.6918,79.9756],
+  "Chennai":[13.0827,80.2707],"Coimbatore":[11.0168,76.9558],"Cuddalore":[11.7480,79.7714],
+  "Dharmapuri":[12.1211,78.1582],"Dindigul":[10.3673,77.9803],"Erode":[11.3410,77.7172],
+  "Hosur":[12.7409,77.8253],"Kallakurichi":[11.7384,78.9639],"Kanchipuram":[12.8342,79.7036],
+  "Kanyakumari":[8.0883,77.5385],"Karaikudi":[10.0731,78.7802],"Karur":[10.9601,78.0766],
+  "Kodaikanal":[10.2381,77.4892],"Krishnagiri":[12.5186,78.2137],"Kumbakonam":[10.9602,79.3845],
+  "Madurai":[9.9252,78.1198],"Mayiladuthurai":[11.1018,79.6524],"Munnar":[10.0889,77.0595],
+  "Nagapattinam":[10.7672,79.8449],"Nagercoil":[8.1833,77.4119],"Namakkal":[11.2189,78.1674],
+  "Ooty":[11.4102,76.6950],"Palani":[10.4500,77.5200],"Perambalur":[11.2342,78.8820],
+  "Pollachi":[10.6589,77.0085],"Puducherry":[11.9416,79.8083],"Pudukkottai":[10.3797,78.8208],
+  "Ramanathapuram":[9.3639,78.8395],"Rameswaram":[9.2876,79.3129],"Salem":[11.6643,78.1460],
+  "Sivaganga":[9.8433,78.4809],"Thanjavur":[10.7870,79.1378],"Theni":[10.0104,77.4768],
+  "Thoothukudi":[8.7642,78.1348],"Tiruchirappalli (Trichy)":[10.7905,78.7047],"Tirunelveli":[8.7139,77.7567],
+  "Tiruppur":[11.1085,77.3411],"Tiruvannamalai":[12.2253,79.0747],"Vedasandur":[10.5280,77.9498],
+  "Vellore":[12.9165,79.1325]
+};
+
+const haversineKm=(c1,c2)=>{
+  const R=6371,toRad=d=>d*Math.PI/180;
+  const dLat=toRad(c2[0]-c1[0]),dLon=toRad(c2[1]-c1[1]);
+  const a=Math.sin(dLat/2)**2+Math.cos(toRad(c1[0]))*Math.cos(toRad(c2[0]))*Math.sin(dLon/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 };
 
 const populate=(el,ph)=>{const d=document.createElement("option");d.value="";d.disabled=true;d.selected=true;d.textContent=ph;el.appendChild(d);cities.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;el.appendChild(o)});};
@@ -588,10 +602,19 @@ const getDays=(s,e)=>{if(!s||!e)return 1;const a=new Date(s+"T00:00:00"),b=new D
 const getEst=(p,d,trip,veh,start,end)=>{
   const round=trip==="Two-Way Round Trip",suv=veh.startsWith("SUV"),days=round?getDays(start,end):1;
   const knownKm=kmMap[`${p}|${d}`]||kmMap[`${d}|${p}`]||null;
-  const baseKm=knownKm||150;
-  if(!round){const billed=Math.max(baseKm,130),rate=suv?20:15,bata=400;return{round,days:1,billed,rate,bata,total:billed*rate+bata,approx:!knownKm}}
+  let baseKm=knownKm,approx=false;
+  if(!baseKm&&cityCoords[p]&&cityCoords[d]){
+    // Round to nearest 5 km with a 1.28 highway winding factor
+    baseKm=Math.max(20,Math.round((haversineKm(cityCoords[p],cityCoords[d])*1.28)/5)*5);
+    approx=true;
+  }
+  if(!baseKm){baseKm=150;approx=true;}
+  if(!round){
+    const billed=Math.max(baseKm,130),rate=suv?20:15,bata=400;
+    return{round,days:1,billed,rate,bata,total:billed*rate+bata,approx};
+  }
   const rKm=baseKm*2,billed=Math.max(rKm,250*days),rate=suv?19:13,bata=500*days;
-  return{round,days,billed,rate,bata,total:billed*rate+bata,approx:!knownKm}
+  return{round,days,billed,rate,bata,total:billed*rate+bata,approx};
 };
 
 function showError(msg){const el=$("bookingError");if(!msg){el.textContent="";el.classList.add("hidden");return;}el.textContent=msg;el.classList.remove("hidden");}
