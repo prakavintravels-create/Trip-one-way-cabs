@@ -200,18 +200,26 @@ section{padding:44px 20px}
 .tariff li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0}
 .tariff .btn{width:100%;padding:10px 12px;font-size:13.5px}
 
-/* 3-Card Feature Strip + Say Hello To Travel Expert Banner */
+/* 3-Card Photo Promo Strip + Say Hello To Travel Expert Banner */
 .promo-section{background:#f8fafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:38px 20px}
 .promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
-.promo-card{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;padding:22px 18px 18px;text-align:center;position:relative;min-height:220px}
+.promo-card{
+  position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:20px 16px 0;text-align:center;min-height:270px
+}
 .promo-card.light{background:linear-gradient(160deg,#ffffff 0%,#fffbeb 100%);border:1.5px solid #fde68a;color:var(--navy)}
 .promo-card.dark{background:linear-gradient(155deg,#0c1d46 0%,var(--navy) 65%,#040918 100%);border:1.5px solid var(--gold);color:#fff}
-.promo-icon-badge{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:24px;font-weight:900;background:linear-gradient(145deg,var(--gold-light),var(--gold) 55%,var(--gold2));color:var(--navy);box-shadow:0 6px 16px rgba(217,119,6,.28)}
-.promo-card h3{font-size:19px;font-weight:900;line-height:1.2;margin-bottom:5px}
+.promo-icon-badge{width:46px;height:46px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:20px;font-weight:900;background:linear-gradient(145deg,var(--gold-light),var(--gold) 55%,var(--gold2));color:var(--navy);box-shadow:0 6px 14px rgba(217,119,6,.28)}
+.promo-card h3{font-size:20px;font-weight:900;line-height:1.18;margin-bottom:4px}
 .promo-card.dark h3{color:var(--gold-light)}
-.promo-card p{font-size:13px;opacity:.85;margin-bottom:14px}
-.promo-visual{margin-top:auto;background:rgba(7,16,41,.06);border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--navy)}
-.promo-card.dark .promo-visual{background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.35);color:var(--gold-light)}
+.promo-card p{font-size:12.5px;opacity:.9;margin-bottom:12px}
+.promo-img-wrap{
+  margin:0 -16px;height:148px;overflow:hidden;position:relative;
+  background:#e2e8f0;border-top:1px solid rgba(7,16,41,.08)
+}
+.promo-card.dark .promo-img-wrap{background:#0b1938;border-top-color:rgba(251,191,36,.3)}
+.promo-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
 
 .expert-banner{background:linear-gradient(135deg,#0c1d46 0%,#071029 100%);border:1.5px solid var(--gold);border-radius:18px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:var(--shadow)}
 .expert-copy .expert-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
@@ -268,7 +276,7 @@ section{padding:44px 20px}
 .route p{font-size:13px;color:var(--muted);margin-top:2px}
 .route button{background:var(--navy);color:var(--gold);border:1px solid rgba(251,191,36,.35);border-radius:8px;padding:9px 13px;font-weight:800;cursor:pointer;white-space:nowrap}
 
-/* Centered Footer (like reference Image 2) */
+/* Centered Footer */
 footer{background:#040918;color:#e2e8f0;padding:40px 22px 28px;border-top:4px solid var(--gold);text-align:center;position:relative}
 .footer-center{max-width:760px;margin:auto}
 .footer-address{color:var(--gold);font-size:15.5px;font-weight:800;line-height:1.5;text-decoration:none;display:inline-block;margin-bottom:8px}
@@ -286,9 +294,9 @@ footer{background:#040918;color:#e2e8f0;padding:40px 22px 28px;border-top:4px so
 .footer-links-row a:hover,.policy-btn:hover{color:var(--gold)}
 .back-to-top{position:absolute;right:20px;bottom:22px;width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));color:var(--navy);font-size:20px;font-weight:900;border:0;cursor:pointer;box-shadow:0 6px 16px rgba(217,119,6,.4);display:grid;place-items:center}
 
-/* Floating Action Bar */
+/* Floating Action Bar — Round Pill Buttons */
 .floatbar{position:fixed;right:20px;bottom:24px;z-index:40;display:flex;flex-direction:column;gap:8px}
-.floatbar a{border-radius:999px;padding:10px 15px;text-decoration:none;color:#fff;font-weight:800;font-size:12.5px;min-width:170px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.floatbar a{border-radius:999px;padding:10px 16px;text-decoration:none;color:#fff;font-weight:800;font-size:12.5px;min-width:170px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .floatbar .fb-ico{font-size:16px;line-height:1}
 .floatbar .fb-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
 .floatbar .fb-txt strong{font-size:13px;font-weight:900}
@@ -334,11 +342,11 @@ footer{background:#040918;color:#e2e8f0;padding:40px 22px 28px;border-top:4px so
     position:fixed!important;top:auto!important;right:10px!important;left:10px!important;bottom:10px!important;
     flex-direction:row!important;align-items:stretch;
     background:rgba(4,9,24,.96);backdrop-filter:blur(8px);
-    padding:7px;border:1.5px solid rgba(251,191,36,.55);border-radius:18px;
+    padding:7px;border:1.5px solid rgba(251,191,36,.55);border-radius:999px;
     gap:7px;z-index:45;box-shadow:0 12px 30px rgba(0,0,0,.45)
   }
   .floatbar a{
-    flex:1 1 0;min-width:0;border-radius:12px;padding:8px 6px;
+    flex:1 1 0;min-width:0;border-radius:999px;padding:9px 8px;
     display:flex;align-items:center;justify-content:center;gap:6px;
     text-decoration:none;white-space:nowrap;overflow:hidden
   }
@@ -537,32 +545,43 @@ function gtag_report_conversion(url, extraParams) {
   </div>
 </div></section>
 
-<!-- 3-CARD PROMO STRIP + SAY HELLO TO YOUR TRAVEL EXPERT -->
+<!-- 3-CARD LOCAL FLEET PROMO STRIP + SAY HELLO TO YOUR TRAVEL EXPERT -->
 <section class="promo-section"><div class="container">
   <div class="promo-grid">
+    <!-- Card 1: Book Now at Zero Cost (Sedan - Dzire / Etios) -->
     <article class="promo-card light">
       <div>
         <div class="promo-icon-badge">₹0</div>
         <h3>Book Now<br>at Zero Cost</h3>
-        <p>No advance needed to reserve your cab</p>
+        <p>AC Sedans: <strong>Dzire &amp; Etios</strong> · No advance</p>
       </div>
-      <div class="promo-visual">📱 Instant Quote · Pay After Trip</div>
+      <div class="promo-img-wrap">
+        <img src="images/sedan-etios-dzire.jpg" alt="White Toyota Etios and Swift Dzire Sedan" loading="lazy">
+      </div>
     </article>
+
+    <!-- Card 2: One-Way Drop Across TN & BLR (SUV - Innova / Ertiga) -->
     <article class="promo-card dark">
       <div>
         <div class="promo-icon-badge">🚖</div>
         <h3>One-Way Drop<br>Across TN &amp; BLR</h3>
-        <p>Verified drivers · Clean AC Sedans &amp; SUVs</p>
+        <p>AC SUVs: <strong>Innova, Ertiga, Marazzo &amp; Xylo</strong></p>
       </div>
-      <div class="promo-visual">⚡ 24/7 Dispatch · Zero Return Fare</div>
+      <div class="promo-img-wrap">
+        <img src="images/suv-innova-ertiga.jpg" alt="Toyota Innova and Ertiga SUV outstation cab" loading="lazy">
+      </div>
     </article>
+
+    <!-- Card 3: Free Cancellation (3 Hours) -->
     <article class="promo-card light">
       <div>
         <div class="promo-icon-badge">✓</div>
         <h3>Free<br>Cancellation</h3>
-        <p>Up to 1 hour before your pickup time</p>
+        <p>Up to <strong>3 hours</strong> before your pickup time</p>
       </div>
-      <div class="promo-visual">🛡️ Flexible Rescheduling Anytime</div>
+      <div class="promo-img-wrap">
+        <img src="images/free-cancel-cab.jpg" alt="Flexible cab booking with free cancellation" loading="lazy">
+      </div>
     </article>
   </div>
 
@@ -879,7 +898,7 @@ $("offerModal").addEventListener("click",e=>{if(e.target===$("offerModal"))close
 const openPolicy=(title,html)=>{$("policyTitle").textContent=title;$("policyBody").innerHTML=html;$("policyModal").classList.remove("hidden");};
 const closePolicy=()=>$("policyModal").classList.add("hidden");
 $("btnOpenPrivacy").addEventListener("click",()=>openPolicy("Privacy Policy","<p>We collect your name, phone number, pickup/drop cities, and travel time solely to provide fare estimates and dispatch your cab.</p><p>We do not sell or share your personal details with third-party marketers. For inquiries, call <a href='tel:+919585951177' style='color:#1d4ed8;font-weight:700'>Call Now</a> or email triponewaycabs@gmail.com.</p>"));
-$("btnOpenTerms").addEventListener("click",()=>openPolicy("Terms &amp; Cancellation","<ul><li><strong>Minimum Billing:</strong> 130 km for One-Way drops; 250 km/day for Round Trips.</li><li><strong>Extra Charges:</strong> Toll, interstate permit, and parking fees are payable at actual cost.</li><li><strong>Payment:</strong> Pay directly to the driver after trip completion.</li><li><strong>Cancellation:</strong> Free cancellation before driver dispatch. Please call us to reschedule or cancel.</li></ul>"));
+$("btnOpenTerms").addEventListener("click",()=>openPolicy("Terms &amp; Cancellation","<ul><li><strong>Minimum Billing:</strong> 130 km for One-Way drops; 250 km/day for Round Trips.</li><li><strong>Extra Charges:</strong> Toll, interstate permit, and parking fees are payable at actual cost.</li><li><strong>Payment:</strong> Pay directly to the driver after trip completion.</li><li><strong>Cancellation:</strong> Free cancellation up to 3 hours before pickup time. Please call us to reschedule or cancel.</li></ul>"));
 $("policyCloseBtn").addEventListener("click",closePolicy);
 $("policyModal").addEventListener("click",e=>{if(e.target===$("policyModal"))closePolicy();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeOffer();closePolicy();}});
