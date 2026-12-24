@@ -229,8 +229,8 @@ section{padding:44px 20px}
 .customers-heading{font-size:15px;font-weight:700;text-align:center;margin-bottom:8px;white-space:nowrap;color:var(--ink)}
 .customers-count{color:#2563eb}
 .avatar-stack{display:flex;justify-content:center;align-items:center}
-.avatar-stack img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-9px;background:#e5e7eb}
-.avatar-stack img:first-child{margin-left:0}
+.avatar-stack span{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:900;color:#fff;border:2px solid #fff;margin-left:-9px;box-shadow:0 2px 6px rgba(7,16,41,.18)}
+.avatar-stack span:first-child{margin-left:0}
 .google-card{flex-direction:row;align-items:center;justify-content:center;gap:12px}
 .google-g{flex-shrink:0}
 .google-meta .stars{color:#f59e0b;font-size:16px;letter-spacing:1px;line-height:1.1}
@@ -363,7 +363,7 @@ iframe[title*="chat widget"],
   .rating-bar{gap:10px}
   .rating-card{padding:12px}
   .customers-heading,.google-score{font-size:13px}
-  .avatar-stack img{width:28px;height:28px;margin-left:-8px}
+  .avatar-stack span{width:28px;height:28px;font-size:10px;margin-left:-8px}
 }
 </style>
 
@@ -552,11 +552,11 @@ function gtag_report_conversion(url, extraParams) {
           <span class="customers-count">1,000+</span> Happy Customers
         </div>
         <div class="avatar-stack" aria-hidden="true">
-          <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="">
-          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
-          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
-          <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
-          <img src="https://randomuser.me/api/portraits/men/83.jpg" alt="">
+          <span style="background:#b91c1c">MK</span>
+          <span style="background:#1d4ed8">RS</span>
+          <span style="background:#0f766e">KS</span>
+          <span style="background:#7c3aed">PD</span>
+          <span style="background:#b45309">AR</span>
         </div>
       </div>
 
@@ -691,6 +691,18 @@ function gtag_report_conversion(url, extraParams) {
 const WEBHOOK_URL="https://script.google.com/macros/s/AKfycbzPZ3YcZxJ8bOjpa10vZKwRdKqEDwt71bSKVMnU-b1vMyJ98w40eT2kH2UPbcqGWcJfUw/exec";
 const $=id=>document.getElementById(id);
 
+const fallbackCarSvg = label =>
+  "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110">` +
+    `<rect width="240" height="110" rx="12" fill="#e2e8f0"/>` +
+    `<path d="M42 74h156l-10-24c-3-7-10-12-18-12H70c-8 0-15 5-18 12L42 74z" fill="#071029"/>` +
+    `<path d="M65 44h110l7 14H58l7-14z" fill="#fbbf24"/>` +
+    `<circle cx="74" cy="76" r="13" fill="#0f172a"/><circle cx="74" cy="76" r="5" fill="#cbd5e1"/>` +
+    `<circle cx="166" cy="76" r="13" fill="#0f172a"/><circle cx="166" cy="76" r="5" fill="#cbd5e1"/>` +
+    `<text x="120" y="102" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#071029">${label}</text>` +
+    `</svg>`
+  );
+
 const cities=[
   "Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Hosur","Kallakurichi","Kanchipuram","Kanyakumari","Karaikudi","Karur","Kodaikanal","Krishnagiri","Kumbakonam","Madurai","Mayiladuthurai","Nagapattinam","Nagercoil","Namakkal","Ooty","Palani","Perambalur","Pollachi","Pudukkottai","Ramanathapuram","Rameswaram","Salem","Sivaganga","Thanjavur","Theni","Thoothukudi","Tiruchirappalli (Trichy)","Tirunelveli","Tiruppur","Tiruvannamalai","Vedasandur","Vellore",
   "Puducherry","Karaikal",
@@ -765,16 +777,16 @@ const haversineKm=(c1,c2)=>{
 
 const tariffData={
   oneway:[
-    {key:"sedan",title:"Sedan",models:"Swift Dzire, Zest, Xcent, Indigo",img:"images/dzire.png",rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"Book Sedan →"},
-    {key:"etios",title:"Etios",models:"Etios, Ciaz, Amaze",img:"images/etios.png",rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"Book Etios →"},
-    {key:"suv",title:"SUV",models:"Innova",img:"images/ertiga.png",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"Book SUV →"},
-    {key:"crysta",title:"Crysta",models:"Innova Crysta",img:"images/innova.png",rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"Book Crysta →"}
+    {key:"sedan",title:"Sedan",models:"Swift Dzire, Zest, Xcent, Indigo",img:"/images/dzire.png",rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"Book Sedan →"},
+    {key:"etios",title:"Etios",models:"Etios, Ciaz, Amaze",img:"/images/etios.png",rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"Book Etios →"},
+    {key:"suv",title:"SUV",models:"Innova",img:"/images/ertiga.png",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"Book SUV →"},
+    {key:"crysta",title:"Crysta",models:"Innova Crysta",img:"/images/innova.png",rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"Book Crysta →"}
   ],
   round:[
-    {key:"sedan",title:"Sedan",models:"Xcent, Swift, Zest",img:"images/dzire.png",rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"Book Sedan →"},
-    {key:"etios",title:"Etios",models:"Etios, Ciaz, Amaze",img:"images/etios.png",rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"Book Etios →"},
-    {key:"suv",title:"SUV",models:"Innova, Ertiga, Xylo",img:"images/ertiga.png",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"Book SUV →"},
-    {key:"crysta",title:"Crysta",models:"Innova Crysta",img:"images/innova.png",rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"Book Crysta →"}
+    {key:"sedan",title:"Sedan",models:"Xcent, Swift, Zest",img:"/images/dzire.png",rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"Book Sedan →"},
+    {key:"etios",title:"Etios",models:"Etios, Ciaz, Amaze",img:"/images/etios.png",rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"Book Etios →"},
+    {key:"suv",title:"SUV",models:"Innova, Ertiga, Xylo",img:"/images/ertiga.png",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"Book SUV →"},
+    {key:"crysta",title:"Crysta",models:"Innova Crysta",img:"/images/innova.png",rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"Book Crysta →"}
   ]
 };
 
@@ -874,7 +886,7 @@ function renderTariffs(mode){
         </div>
       </div>
       <div class="tariff-art">
-        <img src="${item.img}" alt="${item.title} - ${item.models}">
+        <img src="${item.img}" alt="${item.title} - ${item.models}" loading="lazy" onerror="this.onerror=null;this.src=fallbackCarSvg('${item.title}');">
       </div>
       <div class="tariff-body">
         <ul class="tariff-rows">
