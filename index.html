@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One Way Drop Taxi in Trichy &amp; Tamil Nadu | TRIP ONE WAY CABS</title>
-<meta name="description" content="Book 24/7 One-Way Drop Taxi &amp; Round-Trip Outstation Cabs across Tamil Nadu, Puducherry, Kerala, Karnataka &amp; Andhra Pradesh. First ride at ₹1 for new users. Sedan ₹15/km, Etios ₹16/km, SUV ₹20/km, Crysta ₹24/km.">
+<meta name="description" content="Book 24/7 One-Way Drop Taxi &amp; Round-Trip Outstation Cabs across Tamil Nadu, Puducherry, Kerala, Karnataka &amp; Andhra Pradesh. Flat ₹1/km discount on your bill. Sedan ₹15/km, Etios ₹16/km, SUV ₹20/km, Crysta ₹24/km.">
 <meta name="theme-color" content="#071029">
 <link rel="canonical" href="https://www.triponewaycabs.com/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071029'/%3E%3Cpath d='M32 8L48 14L46 36C44 46 38 52 32 56C26 52 20 46 18 36L16 14L32 8Z' fill='%23fbbf24'/%3E%3Cpath d='M25 22L34 18H39V46H32V25L25 29V22Z' fill='%23071029'/%3E%3C/svg%3E">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.triponewaycabs.com/">
 <meta property="og:title" content="One Way Drop Taxi in Trichy &amp; Tamil Nadu | TRIP ONE WAY CABS">
-<meta property="og:description" content="First ride at just ₹1 for new users! Pay only for one way: Sedan ₹15/km, Etios ₹16/km, SUV ₹20/km, Crysta ₹24/km.">
+<meta property="og:description" content="Flat ₹1/km discount on your bill! Pay only for one way: Sedan ₹15/km, Etios ₹16/km, SUV ₹20/km, Crysta ₹24/km.">
 <meta property="og:locale" content="en_IN">
 
 <script type="application/ld+json">
@@ -317,8 +317,16 @@ iframe[title*="chat widget"],
   }
 }
 
-.offer-modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,9,24,.72);display:flex;align-items:center;justify-content:center;padding:18px}
-.offer-modal{background:#fff;color:var(--ink);border-top:5px solid var(--gold);border-radius:16px;max-width:420px;width:100%;padding:22px;text-align:center;max-height:85vh;overflow-y:auto}
+/* Offer Modal with Image Location */
+.offer-modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,9,24,.78);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
+.offer-modal{position:relative;background:#fff;color:var(--ink);border-top:5px solid var(--gold);border-radius:20px;max-width:480px;width:100%;padding:18px;text-align:center;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(4,9,24,.45)}
+.offer-close-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;z-index:2}
+.offer-poster-img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid var(--line);margin-bottom:12px}
+.offer-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.offer-actions .btn-green{background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;padding:11px 18px;border-radius:11px;font-weight:900}
+.offer-actions .btn-gold{padding:11px 18px;border-radius:11px;font-weight:900}
+.offer-actions .offer-close-btn{border:1px solid #cbd5e1;background:#f8fafc;color:var(--ink);padding:11px 16px;border-radius:11px;font-weight:800}
+
 .policy-modal{text-align:left}
 .policy-modal h3{color:var(--navy);margin-bottom:8px}
 .policy-modal p,.policy-modal li{font-size:13.5px;color:#334155;margin-bottom:6px}
@@ -493,10 +501,10 @@ function gtag_report_conversion(url, extraParams) {
 
     <div class="hero-content">
       <div class="hero-offer-row">
-        <button type="button" class="offer-pill-flicker" id="floatingOfferBtn">First Ride at Just ₹1 · New Users</button>
+        <button type="button" class="offer-pill-flicker" id="floatingOfferBtn">Special Offer · ₹1/km Discount</button>
       </div>
       <h1>Pay Only For One Way.<br>Travel With <span>Comfort.</span></h1>
-      <p class="hero-copy">Tamil Nadu, Puducherry, Kerala, Karnataka &amp; Andhra Pradesh · <strong>Special ₹1 offer for first-time users</strong></p>
+      <p class="hero-copy">Tamil Nadu, Puducherry, Kerala, Karnataka &amp; Andhra Pradesh · <strong>Flat ₹1/km discount on your bill</strong></p>
       <div class="highlights-icons">
         <div class="hi-item">🎧<span>24/7<br>Support</span></div>
         <div class="hi-item">📍<span>Doorstep<br>Pickups</span></div>
@@ -649,14 +657,15 @@ function gtag_report_conversion(url, extraParams) {
   <button type="button" class="back-to-top" id="btnBackToTop" aria-label="Back to top">↑</button>
 </footer>
 
-<div class="offer-modal-backdrop hidden" id="offerModal">
+<div class="offer-modal-backdrop hidden" id="offerModal" role="dialog" aria-modal="true" aria-label="Special Offer Poster">
   <div class="offer-modal">
-    <h3>First Ride at Just ₹1*</h3>
-    <p style="margin:10px 0 14px">Special offer for first-time users.<br>One-Way: Sedan ₹15 · Etios ₹16 · SUV ₹20 · Crysta ₹24/km.<br>Round Trip: Sedan ₹13 · Etios ₹14 · SUV ₹19 · Crysta ₹23/km.</p>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+    <button type="button" class="offer-close-x" id="offerCloseIcon" aria-label="Close offer popup">×</button>
+    <!-- Save your generated poster image to images/trip-one-way-offer.jpg -->
+    <img class="offer-poster-img" src="images/trip-one-way-offer.jpg" alt="Trip One Way Cabs Rs 1/km Discount Offer and Rates" onerror="this.style.display='none'">
+    <div class="offer-actions">
       <a class="btn btn-green" href="tel:+919585951177" onclick="gtag_report_conversion(this.href,{contact_channel:'offer_call'})">Call Now</a>
       <button type="button" class="btn btn-gold" id="offerBookBtn">Book Now →</button>
-      <button type="button" class="btn" id="offerCloseBtn" style="border:1px solid #cbd5e1">Close</button>
+      <button type="button" class="btn offer-close-btn" id="offerCloseBtn">Close</button>
     </div>
   </div>
 </div>
@@ -949,6 +958,7 @@ $("btnNewBooking").addEventListener("click",showFormWrap);
 
 const closeOffer=()=>$("offerModal").classList.add("hidden");
 $("floatingOfferBtn").addEventListener("click",()=>$("offerModal").classList.remove("hidden"));
+$("offerCloseIcon").addEventListener("click",closeOffer);
 $("offerCloseBtn").addEventListener("click",closeOffer);
 $("offerBookBtn").addEventListener("click",()=>{closeOffer();$("book").scrollIntoView({behavior:"smooth"});});
 $("offerModal").addEventListener("click",e=>{if(e.target===$("offerModal"))closeOffer();});
@@ -956,7 +966,7 @@ $("offerModal").addEventListener("click",e=>{if(e.target===$("offerModal"))close
 const openPolicy=(title,html)=>{$("policyTitle").textContent=title;$("policyBody").innerHTML=html;$("policyModal").classList.remove("hidden");};
 const closePolicy=()=>$("policyModal").classList.add("hidden");
 $("btnOpenPrivacy").addEventListener("click",()=>openPolicy("Privacy Policy","<p>We collect your name, phone number, pickup/drop cities, and travel time solely to provide fare estimates and dispatch your cab.</p><p>We do not sell or share your personal details with third-party marketers. For inquiries, call <a href='tel:+919585951177' style='color:#1d4ed8;font-weight:700'>95 85 95 11 77</a> or email triponewaycabs@gmail.com.</p>"));
-$("btnOpenTerms").addEventListener("click",()=>openPolicy("Terms &amp; Cancellation","<ul><li><strong>First-Time User Offer:</strong> Special ₹1 introductory offer applies to eligible new bookings as confirmed by dispatch.</li><li><strong>Minimum Billing:</strong> 130 km for One-Way drops; 250 km/day for Round Trips.</li><li><strong>Extra Charges:</strong> Toll, interstate permit, and parking fees are payable at actual cost.</li><li><strong>Payment:</strong> Pay directly to the driver after trip completion.</li></ul>"));
+$("btnOpenTerms").addEventListener("click",()=>openPolicy("Terms &amp; Cancellation","<ul><li><strong>Bill Discount Offer:</strong> Flat ₹1/km discount applies on your total bill as confirmed by dispatch.</li><li><strong>Minimum Billing:</strong> 130 km for One-Way drops; 250 km/day for Round Trips.</li><li><strong>Extra Charges:</strong> Toll, interstate permit, and parking fees are payable at actual cost.</li><li><strong>Payment:</strong> Pay directly to the driver after trip completion.</li></ul>"));
 $("policyCloseBtn").addEventListener("click",closePolicy);
 $("policyModal").addEventListener("click",e=>{if(e.target===$("policyModal"))closePolicy();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeOffer();closePolicy();}});
