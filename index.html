@@ -727,9 +727,9 @@ function gtag_report_conversion(url, extraParams) {
     <img
       class="offer-poster-img"
       id="offerPosterImg"
-      src="images/1000033308.png"
+      src="images/1000033336.jpg"
       alt="Trip One Way Cabs Rs 1/km Discount Offer and Rates"
-      onerror="this.replaceWith(Object.assign(document.createElement('p'),{textContent:'Poster image not found at images/1000033308.png',style:'padding:16px;color:#b91c1c;font-weight:700'}))"
+      onerror="this.replaceWith(Object.assign(document.createElement('p'),{textContent:'Poster image not found at images/1000033336.jpg',style:'padding:16px;color:#b91c1c;font-weight:700'}))"
     >
     <div class="offer-actions">
       <a class="btn btn-green" href="tel:+919585951177" onclick="gtag_report_conversion(this.href,{contact_channel:'offer_call'})">Call Now</a>
@@ -856,13 +856,13 @@ const tariffData={
   oneway:[
     {key:"sedan",title:"SEDAN",models:"Swift Dzire, Zest, Xcent, Indigo",img:"images/Swift dzire.jpg",fallbackImg:"images/Swift dzire.jpg",rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"BOOK SEDAN →"},
     {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"images/etios.jpg",fallbackImg:"images/etios.jpg",rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.gif",fallbackImg:"images/innova.jpg",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
+    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.jpg",fallbackImg:"images/innova.jpg",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
     {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"images/crysta.jpg",fallbackImg:"images/crysta.jpg",rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK CRYSTA →"}
   ],
   round:[
     {key:"sedan",title:"SEDAN",models:"Xcent, Swift, Zest",img:"images/Swift dzire.jpg",fallbackImg:"images/Swift dzire.jpg",rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"BOOK SEDAN →"},
     {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"images/etios.jpg",fallbackImg:"images/etios.jpg",rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.gif",fallbackImg:"images/innova.jpg",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
+    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.jpg",fallbackImg:"images/innova.jpg",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
     {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"images/crysta.jpg",fallbackImg:"images/crysta.jpg",rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK CRYSTA →"}
   ]
 };
@@ -971,7 +971,7 @@ function renderTariffs(mode){
         </div>
       </div>
       <div class="tariff-art">
-        <img src="${item.img}" alt="${item.title} - ${item.models}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${item.fallbackImg}';}else{this.onerror=null;this.src=fallbackCarSvg('${item.title}');}">
+        <img src="${item.img}" alt="${item.title} - ${item.models}" loading="lazy" data-fb="0" data-fallback="${item.fallbackImg}" onerror="var fb=this.getAttribute('data-fallback');if(this.dataset.fb==='0'&&fb){this.dataset.fb='1';this.src=fb;}else{this.onerror=null;this.src=fallbackCarSvg('${item.title}');}">
       </div>
       <div class="tariff-body">
         <ul class="tariff-rows">
