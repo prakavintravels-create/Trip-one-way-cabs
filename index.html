@@ -660,8 +660,13 @@ function gtag_report_conversion(url, extraParams) {
 <div class="offer-modal-backdrop hidden" id="offerModal" role="dialog" aria-modal="true" aria-label="Special Offer Poster">
   <div class="offer-modal">
     <button type="button" class="offer-close-x" id="offerCloseIcon" aria-label="Close offer popup">×</button>
-    <!-- Save your generated poster image to images/trip-one-way-offer.jpg -->
-    <img class="offer-poster-img" src="images/trip-one-way-offer.jpg" alt="Trip One Way Cabs Rs 1/km Discount Offer and Rates" onerror="this.style.display='none'">
+    <img
+      class="offer-poster-img"
+      id="offerPosterImg"
+      src="images/1000033308.png"
+      alt="Trip One Way Cabs Rs 1/km Discount Offer and Rates"
+      onerror="this.replaceWith(Object.assign(document.createElement('p'),{textContent:'Poster image not found at images/1000033308.png',style:'padding:16px;color:#b91c1c;font-weight:700'}))"
+    >
     <div class="offer-actions">
       <a class="btn btn-green" href="tel:+919585951177" onclick="gtag_report_conversion(this.href,{contact_channel:'offer_call'})">Call Now</a>
       <button type="button" class="btn btn-gold" id="offerBookBtn">Book Now →</button>
