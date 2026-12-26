@@ -767,6 +767,7 @@ function gtag_report_conversion(url, extraParams) {
 (()=>{
 "use strict";
 const WEBHOOK_URL="https://script.google.com/macros/s/AKfycbzPZ3YcZxJ8bOjpa10vZKwRdKqEDwt71bSKVMnU-b1vMyJ98w40eT2kH2UPbcqGWcJfUw/exec";
+const RAW_IMG_BASE="https://raw.githubusercontent.com/prakavintravels-create/Trip-one-way-cabs/main/images/";
 const $=id=>document.getElementById(id);
 
 const fallbackCarSvg = label =>
@@ -780,6 +781,7 @@ const fallbackCarSvg = label =>
     `<text x="120" y="102" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#071029">${label}</text>` +
     `</svg>`
   );
+window.fallbackCarSvg = fallbackCarSvg;
 
 const cities=[
   "Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Hosur","Kallakurichi","Kanchipuram","Kanyakumari","Karaikudi","Karur","Kodaikanal","Krishnagiri","Kumbakonam","Madurai","Mayiladuthurai","Nagapattinam","Nagercoil","Namakkal","Ooty","Palani","Perambalur","Pollachi","Pudukkottai","Ramanathapuram","Rameswaram","Salem","Sivaganga","Thanjavur","Theni","Thoothukudi","Tiruchirappalli (Trichy)","Tirunelveli","Tiruppur","Tiruvannamalai","Vedasandur","Vellore",
@@ -855,16 +857,16 @@ const haversineKm=(c1,c2)=>{
 
 const tariffData={
   oneway:[
-    {key:"sedan",title:"SEDAN",models:"Swift Dzire, Zest, Xcent, Indigo",img:"images/sedan.jpg",fallbackImg:"",rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"BOOK SEDAN →"},
-    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"images/etios.jpg",fallbackImg:"",rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.jpg",fallbackImg:"",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
-    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"images/crysta.jpg",fallbackImg:"",rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK CRYSTA →"}
+    {key:"sedan",title:"SEDAN",models:"Swift Dzire, Zest, Xcent, Indigo",img:"images/sedan.jpg",rawImg:RAW_IMG_BASE+"sedan.jpg",rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"BOOK SEDAN →"},
+    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"images/etios.jpg",rawImg:RAW_IMG_BASE+"etios.jpg",rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK LUXURY SEDAN →"},
+    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.jpg",rawImg:RAW_IMG_BASE+"innova.jpg",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
+    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"images/crysta.jpg",rawImg:RAW_IMG_BASE+"crysta.jpg",rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK CRYSTA →"}
   ],
   round:[
-    {key:"sedan",title:"SEDAN",models:"Xcent, Swift, Zest",img:"images/sedan.jpg",fallbackImg:"",rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"BOOK SEDAN →"},
-    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"images/etios.jpg",fallbackImg:"",rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.jpg",fallbackImg:"",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
-    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"images/crysta.jpg",fallbackImg:"",rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK CRYSTA →"}
+    {key:"sedan",title:"SEDAN",models:"Xcent, Swift, Zest",img:"images/sedan.jpg",rawImg:RAW_IMG_BASE+"sedan.jpg",rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"BOOK SEDAN →"},
+    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"images/etios.jpg",rawImg:RAW_IMG_BASE+"etios.jpg",rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK LUXURY SEDAN →"},
+    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.jpg",rawImg:RAW_IMG_BASE+"innova.jpg",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
+    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"images/crysta.jpg",rawImg:RAW_IMG_BASE+"crysta.jpg",rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK CRYSTA →"}
   ]
 };
 
@@ -972,7 +974,7 @@ function renderTariffs(mode){
         </div>
       </div>
       <div class="tariff-art">
-        <img src="${item.img}" alt="${item.title} - ${item.models}" loading="lazy" data-fb="0" data-fallback="${item.fallbackImg}" onerror="var fb=this.getAttribute('data-fallback');if(this.dataset.fb==='0'&&fb){this.dataset.fb='1';this.src=fb;}else{this.onerror=null;this.src=fallbackCarSvg('${item.title}');}">
+        <img src="${item.img}" alt="${item.title} - ${item.models}" loading="lazy">
       </div>
       <div class="tariff-body">
         <ul class="tariff-rows">
@@ -984,6 +986,18 @@ function renderTariffs(mode){
       </div>
     </article>
   `).join("");
+
+  grid.querySelectorAll(".tariff-art img").forEach((img,i)=>{
+    const item=tariffData[mode][i];
+    img.addEventListener("error",()=>{
+      if(!img.dataset.rawTried&&item.rawImg){
+        img.dataset.rawTried="1";
+        img.src=item.rawImg;
+        return;
+      }
+      img.src=fallbackCarSvg(item.title);
+    });
+  });
 
   grid.querySelectorAll(".tariff-book-btn").forEach(btn=>{
     btn.addEventListener("click",()=>{
