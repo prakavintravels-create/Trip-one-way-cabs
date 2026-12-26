@@ -727,9 +727,10 @@ function gtag_report_conversion(url, extraParams) {
     <img
       class="offer-poster-img"
       id="offerPosterImg"
-      src="images/1000033336.jpg"
+      src="images/poster.png"
+      data-raw="https://raw.githubusercontent.com/prakavintravels-create/Trip-one-way-cabs/main/images/poster.png"
       alt="Trip One Way Cabs Rs 1/km Discount Offer and Rates"
-      onerror="this.replaceWith(Object.assign(document.createElement('p'),{textContent:'Poster image not found at images/1000033336.jpg',style:'padding:16px;color:#b91c1c;font-weight:700'}))"
+      onerror="if(!this.dataset.rawTried){this.dataset.rawTried='1';this.src=this.dataset.raw;}else{this.replaceWith(Object.assign(document.createElement('p'),{textContent:'Poster image not found at images/poster.png',style:'padding:16px;color:#b91c1c;font-weight:700'}));}"
     >
     <div class="offer-actions">
       <a class="btn btn-green" href="tel:+919585951177" onclick="gtag_report_conversion(this.href,{contact_channel:'offer_call'})">Call Now</a>
@@ -854,16 +855,16 @@ const haversineKm=(c1,c2)=>{
 
 const tariffData={
   oneway:[
-    {key:"sedan",title:"SEDAN",models:"Swift Dzire, Zest, Xcent, Indigo",img:"images/Swift dzire.jpg",fallbackImg:"images/Swift dzire.jpg",rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"BOOK SEDAN →"},
-    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"images/etios.jpg",fallbackImg:"images/etios.jpg",rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.jpg",fallbackImg:"images/innova.jpg",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
-    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"images/crysta.jpg",fallbackImg:"images/crysta.jpg",rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK CRYSTA →"}
+    {key:"sedan",title:"SEDAN",models:"Swift Dzire, Zest, Xcent, Indigo",img:"images/sedan.jpg",fallbackImg:"",rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"BOOK SEDAN →"},
+    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"images/etios.jpg",fallbackImg:"",rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK LUXURY SEDAN →"},
+    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.jpg",fallbackImg:"",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
+    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"images/crysta.jpg",fallbackImg:"",rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK CRYSTA →"}
   ],
   round:[
-    {key:"sedan",title:"SEDAN",models:"Xcent, Swift, Zest",img:"images/Swift dzire.jpg",fallbackImg:"images/Swift dzire.jpg",rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"BOOK SEDAN →"},
-    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"images/etios.jpg",fallbackImg:"images/etios.jpg",rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.jpg",fallbackImg:"images/innova.jpg",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
-    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"images/crysta.jpg",fallbackImg:"images/crysta.jpg",rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK CRYSTA →"}
+    {key:"sedan",title:"SEDAN",models:"Xcent, Swift, Zest",img:"images/sedan.jpg",fallbackImg:"",rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"BOOK SEDAN →"},
+    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"images/etios.jpg",fallbackImg:"",rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK LUXURY SEDAN →"},
+    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"images/innova.jpg",fallbackImg:"",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
+    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"images/crysta.jpg",fallbackImg:"",rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK CRYSTA →"}
   ]
 };
 
