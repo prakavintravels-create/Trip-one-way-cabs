@@ -55,7 +55,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--surface);color:var(--ink);font-size:16px;line-height:1.6;font-variant-numeric:tabular-nums;overflow-x:clip}
-section,[id]{scroll-margin-top:96px}
+section,[id]{scroll-margin-top:112px}
 
 a,button,.btn,.btn-book-pill,.hero-call-bar,.tariff,summary,.trip-toggle button,.swap-btn,.floatbar a,.offer-pill-red,.veh-card,.veh-toggle-btn,.btn-confirm-booking,.slider-btn,.slider-dot,.social-circle,.back-to-top,.tariff-tab,.tariff-book-btn,.tawk-launcher{
   -webkit-tap-highlight-color:transparent;
@@ -85,13 +85,19 @@ header{position:sticky;top:0;z-index:30;background:#071029;border-bottom:2px sol
 .mobile-subnav{display:none;background:#050b1c;border-top:1px solid rgba(251,191,36,.22);padding:7px 10px;overflow-x:auto;white-space:nowrap;gap:8px;justify-content:center}
 .mobile-subnav a{color:#e2e8f0;text-decoration:none;font-size:12px;font-weight:700;padding:4px 7px}
 
-.hero{background:radial-gradient(circle at 86% 14%,rgba(29,78,216,.48) 0%,transparent 46%),linear-gradient(155deg,#0c1d46 0%,var(--navy) 52%,#040918 100%);color:#fff;padding:24px 16px 40px}
+.hero{
+  background:
+    radial-gradient(circle at 18% 18%,rgba(251,191,36,.14) 0%,transparent 38%),
+    radial-gradient(circle at 86% 14%,rgba(56,189,248,.22) 0%,transparent 46%),
+    linear-gradient(155deg,#0b1b42 0%,#071029 55%,#030712 100%);
+  color:#fff;padding:24px 16px 44px
+}
 .hero-stack{max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:24px}
 .hero-content{order:1;text-align:left;padding:10px 2px 0}
 .booking{order:2;background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1.5px solid rgba(251,191,36,.5);min-width:0;width:100%}
 
 @media(min-width:961px){
-  .hero{padding:56px 24px 48px}
+  .hero{padding:56px 24px 52px}
   .hero-stack{display:flex;flex-direction:column;gap:40px;max-width:920px}
   .hero-content{order:1;text-align:left;padding:18px 0 0}
   .booking{order:2;max-width:660px;margin:0 auto}
@@ -300,7 +306,7 @@ iframe[title*="chat widget"],.tawk-min-container,[class*="tawk-bubble"]{display:
 body.tawk-chat-open iframe[title*="chat widget"],body.tawk-chat-open .tawk-min-container{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 
 .tawk-launcher{
-  position:fixed;right:16px;bottom:92px;z-index:55;display:inline-flex;align-items:center;gap:9px;
+  position:fixed;right:12px;bottom:88px;z-index:40;display:inline-flex;align-items:center;gap:9px;
   padding:6px 14px 6px 6px;border-radius:999px;border:1.5px solid var(--gold);
   background:linear-gradient(145deg,#0e1d44,#071029);color:#fff;box-shadow:0 10px 26px rgba(4,9,24,.55);
   cursor:pointer;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:.02em;
@@ -313,7 +319,10 @@ body.tawk-chat-open iframe[title*="chat widget"],body.tawk-chat-open .tawk-min-c
 .tawk-unread{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font-size:10.5px;font-weight:900}
 @keyframes tawkDotPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,.8)}50%{transform:scale(1.18);box-shadow:0 0 0 7px rgba(34,197,94,0)}}
 @keyframes tawkLabelBlink{0%,100%{opacity:1}50%{opacity:.35}}
-@media(min-width:769px){.tawk-launcher{right:20px;bottom:96px;padding:7px 16px 7px 7px;font-size:12.5px}}
+@media(min-width:961px){
+  .floatbar{display:none}
+  .tawk-launcher{bottom:24px;right:24px;padding:7px 16px 7px 7px;font-size:12.5px}
+}
 @media(prefers-reduced-motion:reduce){.hero-call-bar,.floatbar .float-call,.btn-book-pill::after,.btn-book-now::after,.offer-pill-red,.tawk-blink-dot,.tawk-blink-text{animation:none!important}}
 
 .offer-modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,9,24,.78);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
@@ -333,11 +342,12 @@ body.tawk-chat-open iframe[title*="chat widget"],body.tawk-chat-open .tawk-min-c
 @media(max-width:1100px){.navlinks{display:none}.mobile-subnav{display:flex}}
 @media(max-width:960px){.tariffs{grid-template-columns:repeat(2,minmax(0,1fr))}.reviews-track{grid-auto-columns:calc((100% - 16px) / 2)}}
 @media(max-width:768px){
-  .hero{padding:14px 12px 98px}.booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
+  .hero{padding:14px 12px 98px}.booking{margin-bottom:84px}.booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
   .city-row .swap-btn{margin-bottom:8px}.route-preview{padding:7px 10px;margin-bottom:8px;font-size:12px}
   .veh-cards{margin-bottom:8px}.btn-book-now{padding:12px;font-size:14px}.note{margin-top:6px;font-size:11.5px}
   .reviews-track{grid-auto-columns:100%}.expert-banner{flex-direction:column;align-items:stretch;text-align:center;padding:18px 16px}
   .confirm-box{padding:12px 12px 18px}.booking-body.confirm-open{padding-bottom:98px}
+  .tawk-launcher{bottom:86px;transform:scale(.92);transform-origin:right bottom}
 }
 @media(max-width:640px){
   .nav{padding:8px 12px}.brand{gap:9px}.brand-wing-logo{width:46px;height:32px}.brand-title{font-size:13px}.nav-call{padding:7px 11px;font-size:12.5px}
