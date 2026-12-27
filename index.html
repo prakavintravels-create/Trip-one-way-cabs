@@ -92,15 +92,15 @@ header{position:sticky;top:0;z-index:30;background:#071029;border-bottom:2px sol
     linear-gradient(155deg,#0b1b42 0%,#071029 55%,#030712 100%);
   color:#fff;padding:24px 16px 44px
 }
-.hero-stack{max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:24px}
-.hero-content{order:1;text-align:left;padding:10px 2px 0}
+.hero-stack{max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:22px}
+.hero-content{order:1;text-align:left;padding:6px 2px 0;min-width:0}
 .booking{order:2;background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1.5px solid rgba(251,191,36,.5);min-width:0;width:100%}
 
 @media(min-width:961px){
-  .hero{padding:56px 24px 52px}
-  .hero-stack{display:flex;flex-direction:column;gap:40px;max-width:920px}
-  .hero-content{order:1;text-align:left;padding:18px 0 0}
-  .booking{order:2;max-width:660px;margin:0 auto}
+  .hero{padding:44px 24px 52px}
+  .hero-stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:40px;align-items:center}
+  .hero-content{order:1;padding:0}
+  .booking{order:2}
 }
 
 .trip-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#f1f5f9;border-bottom:1px solid var(--line)}
@@ -181,8 +181,8 @@ h1 span{color:var(--accent)}
   100%{box-shadow:0 0 0 0 rgba(251,191,36,0),0 10px 24px rgba(217,119,6,.35)}
 }
 .hero-call-bar,.floatbar .float-call{animation:callPulseGlow 2s ease-in-out infinite}
-.hero-call-bar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:linear-gradient(145deg,#fef08a,#fbbf24 52%,#d97706);color:var(--navy);border-radius:14px;text-decoration:none;font-weight:900;font-size:17px}
-.btn-book-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:54px;background:rgba(9,19,49,.95);color:var(--accent-mint);border:1.5px solid var(--accent);border-radius:14px;text-decoration:none;font-weight:900}
+.hero-call-bar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:linear-gradient(145deg,#fef08a,#fbbf24 52%,#d97706);color:var(--navy);border-radius:14px;text-decoration:none;font-weight:900;font-size:16px;white-space:nowrap;padding:0 12px}
+.btn-book-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:54px;background:rgba(9,19,49,.95);color:var(--accent-mint);border:1.5px solid var(--accent);border-radius:14px;text-decoration:none;font-weight:900;white-space:nowrap;padding:0 12px}
 .btn-book-pill::after,.btn-book-now::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,rgba(255,255,255,0),rgba(94,234,212,.38),rgba(255,255,255,0));transform:skewX(-22deg);animation:shimmerSwipe 3s ease-in-out infinite;pointer-events:none}
 @keyframes shimmerSwipe{0%{left:-75%}45%,100%{left:135%}}
 
@@ -352,11 +352,11 @@ body.tawk-chat-open iframe[title*="chat widget"],body.tawk-chat-open .tawk-min-c
 @media(max-width:640px){
   .nav{padding:8px 12px}.brand{gap:9px}.brand-wing-logo{width:46px;height:32px}.brand-title{font-size:13px}.nav-call{padding:7px 11px;font-size:12.5px}
   .tariffs{grid-template-columns:1fr}.city-row{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:6px}
-  .swap-btn{height:36px;width:36px}.city-row select{padding:9px 6px;font-size:12.5px}
+  .swap-btn{height:36px;width:36px}.city-row input{padding:9px 8px;font-size:12.5px}
   .form-row,.veh-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .floatbar{gap:8px;padding:7px 10px;width:min(344px,calc(100vw - 16px))}.floatbar a{width:50px;height:50px}.floatbar a svg{width:22px;height:22px}
 }
-@media(max-width:520px){.rating-bar{gap:10px}.rating-card{padding:12px}.customers-heading,.google-score{font-size:13px}.avatar-stack span{width:28px;height:28px;font-size:10px;margin-left:-8px}}
+@media(max-width:520px){.hero-call-bar,.btn-book-pill{font-size:14px}.rating-bar{gap:10px}.rating-card{padding:12px}.customers-heading,.google-score{font-size:13px}.avatar-stack span{width:28px;height:28px;font-size:10px;margin-left:-8px}}
 </style>
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-P7Z2PTERWG"></script>
@@ -459,7 +459,7 @@ function gtag_report_conversion(url, extraParams) {
         <div class="hi-item"><span class="hi-ring" aria-hidden="true">₹</span><span>Zero Return<br>Fare</span></div>
       </div>
       <div class="hero-cta-block">
-        <a class="hero-call-bar" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'hero_call'})">Call Now</a>
+        <a class="hero-call-bar" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'hero_call'})">Call +91 9585951177</a>
         <a class="btn-book-pill" href="#book">BOOK NOW →</a>
       </div>
     </div>
@@ -477,10 +477,11 @@ function gtag_report_conversion(url, extraParams) {
             <input type="hidden" id="cabType" value="SEDAN (Swift, Aura, Tigor, Zest)">
             <div class="section-kicker">Where are you going?</div>
             <div class="city-row">
-              <div class="field"><label for="pickup">Pickup location *</label><select id="pickup" required></select></div>
+              <div class="field"><label for="pickup">Pickup location *</label><input id="pickup" name="pickup" type="text" list="cityList" autocomplete="off" placeholder="Type Vedasandur..." required></div>
               <button type="button" id="btnSwapCities" class="swap-btn" aria-label="Swap cities">⇅</button>
-              <div class="field"><label for="drop">Drop location *</label><select id="drop" required></select></div>
+              <div class="field"><label for="drop">Drop location *</label><input id="drop" name="drop" type="text" list="cityList" autocomplete="off" placeholder="Type drop city..." required></div>
             </div>
+            <datalist id="cityList"></datalist>
             <div id="routePreview" class="route-preview hidden"><span id="routePreviewText"></span><span id="routePreviewNote">Zero Return Fare</span></div>
             <div class="form-row">
               <div class="field"><label for="date">Pickup date *</label><input id="date" type="date" required></div>
@@ -674,10 +675,15 @@ const fallbackCarSvg = label =>
   );
 
 const cities=[
-  "Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Hosur","Kallakurichi","Kanchipuram","Kanyakumari","Karaikudi","Karur","Kodaikanal","Krishnagiri","Kumbakonam","Madurai","Mayiladuthurai","Nagapattinam","Nagercoil","Namakkal","Ooty","Palani","Perambalur","Pollachi","Pudukkottai","Ramanathapuram","Rameswaram","Salem","Sivaganga","Thanjavur","Theni","Thoothukudi","Tiruchirappalli (Trichy)","Tirunelveli","Tiruppur","Tiruvannamalai","Vedasandur","Vellore",
+  // Tamil Nadu (all 38 districts + major outstation towns)
+  "Ambur","Arakkonam","Ariyalur","Avinashi","Bhavani","Chengalpattu","Chennai","Chidambaram","Coimbatore","Coonoor","Cuddalore","Dharmapuri","Dindigul","Erode","Gobichettipalayam","Gudiyatham","Hosur","Jayankondam","Kallakurichi","Kanchipuram","Kanyakumari","Karaikudi","Karur","Kodaikanal","Krishnagiri","Kumbakonam","Madurai","Mahabalipuram","Mannargudi","Mayiladuthurai","Mettupalayam","Mettur","Nagapattinam","Nagercoil","Namakkal","Neyveli","Oddanchatram","Ooty","Palani","Panruti","Paramakudi","Pattukkottai","Perambalur","Periyakulam","Pollachi","Pudukkottai","Rajapalayam","Ramanathapuram","Rameswaram","Ranipet","Salem","Sankarankovil","Sirkazhi","Sivaganga","Sivakasi","Tambaram","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchendur","Tiruchengode","Tiruchirappalli (Trichy)","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Ulundurpet","Vaniyambadi","Vedasandur","Velankanni","Vellore","Viluppuram","Virudhunagar","Vriddhachalam","Yercaud",
+  // Puducherry UT
   "Puducherry","Karaikal",
+  // Kerala
   "Kochi","Thiruvananthapuram","Kozhikode","Thrissur","Munnar","Alappuzha","Kannur","Palakkad","Kollam","Wayanad",
+  // Karnataka
   "Bengaluru","Mysuru","Mangaluru","Hubballi","Dharwad","Belagavi","Manipal","Udupi","Chikkamagaluru","Tumakuru",
+  // Andhra Pradesh
   "Tirupati","Vijayawada","Visakhapatnam","Nellore","Guntur","Kurnool","Rajahmundry","Anantapur"
 ];
 
@@ -761,30 +767,31 @@ const kmMap={
 };
 
 const cityCoords={
-  "Ariyalur":[11.1397,79.0757],"Chengalpattu":[12.6918,79.9756],"Chennai":[13.0827,80.2707],
-  "Coimbatore":[11.0168,76.9558],"Cuddalore":[11.7480,79.7714],"Dharmapuri":[12.1211,78.1582],
-  "Dindigul":[10.3673,77.9803],"Erode":[11.3410,77.7172],"Hosur":[12.7409,77.8253],
-  "Kallakurichi":[11.7384,78.9639],"Kanchipuram":[12.8342,79.7036],"Kanyakumari":[8.0883,77.5385],
-  "Karaikudi":[10.0731,78.7802],"Karur":[10.9601,78.0766],"Kodaikanal":[10.2381,77.4892],
-  "Krishnagiri":[12.5186,78.2137],"Kumbakonam":[10.9602,79.3845],"Madurai":[9.9252,78.1198],
-  "Mayiladuthurai":[11.1018,79.6524],"Nagapattinam":[10.7672,79.8449],"Nagercoil":[8.1833,77.4119],
-  "Namakkal":[11.2189,78.1674],"Ooty":[11.4102,76.6950],"Palani":[10.4500,77.5200],
-  "Perambalur":[11.2342,78.8820],"Pollachi":[10.6589,77.0085],"Pudukkottai":[10.3797,78.8208],
-  "Ramanathapuram":[9.3639,78.8395],"Rameswaram":[9.2876,79.3129],"Salem":[11.6643,78.1460],
-  "Sivaganga":[9.8433,78.4809],"Thanjavur":[10.7870,79.1378],"Theni":[10.0104,77.4768],
-  "Thoothukudi":[8.7642,78.1348],"Tiruchirappalli (Trichy)":[10.7905,78.7047],"Tirunelveli":[8.7139,77.7567],
-  "Tiruppur":[11.1085,77.3411],"Tiruvannamalai":[12.2253,79.0747],"Vedasandur":[10.5280,77.9498],
-  "Vellore":[12.9165,79.1325],"Puducherry":[11.9416,79.8083],"Karaikal":[10.9254,79.8380],
+  "Ambur":[12.7904,78.7166],"Arakkonam":[13.0837,79.6704],"Ariyalur":[11.1397,79.0757],"Avinashi":[11.1924,77.2683],"Bhavani":[11.4454,77.6844],
+  "Chengalpattu":[12.6918,79.9756],"Chennai":[13.0827,80.2707],"Chidambaram":[11.3992,79.6935],"Coimbatore":[11.0168,76.9558],"Coonoor":[11.3530,76.7959],
+  "Cuddalore":[11.7480,79.7714],"Dharmapuri":[12.1211,78.1582],"Dindigul":[10.3673,77.9803],"Erode":[11.3410,77.7172],"Gobichettipalayam":[11.4547,77.4422],
+  "Gudiyatham":[12.9447,78.8732],"Hosur":[12.7409,77.8253],"Jayankondam":[11.2131,79.3578],"Kallakurichi":[11.7384,78.9639],"Kanchipuram":[12.8342,79.7036],
+  "Kanyakumari":[8.0883,77.5385],"Karaikudi":[10.0731,78.7802],"Karur":[10.9601,78.0766],"Kodaikanal":[10.2381,77.4892],"Krishnagiri":[12.5186,78.2137],
+  "Kumbakonam":[10.9602,79.3845],"Madurai":[9.9252,78.1198],"Mahabalipuram":[12.6208,80.1945],"Mannargudi":[10.6660,79.4506],"Mayiladuthurai":[11.1018,79.6524],
+  "Mettupalayam":[11.2990,76.9350],"Mettur":[11.7863,77.8008],"Nagapattinam":[10.7672,79.8449],"Nagercoil":[8.1833,77.4119],"Namakkal":[11.2189,78.1674],
+  "Neyveli":[11.5389,79.4800],"Oddanchatram":[10.4833,77.7500],"Ooty":[11.4102,76.6950],"Palani":[10.4500,77.5200],"Panruti":[11.7736,79.5535],
+  "Paramakudi":[9.5469,78.5906],"Pattukkottai":[10.4252,79.3193],"Perambalur":[11.2342,78.8820],"Periyakulam":[10.1235,77.5476],"Pollachi":[10.6589,77.0085],
+  "Pudukkottai":[10.3797,78.8208],"Rajapalayam":[9.4516,77.5543],"Ramanathapuram":[9.3639,78.8395],"Rameswaram":[9.2876,79.3129],"Ranipet":[12.9275,79.3330],
+  "Salem":[11.6643,78.1460],"Sankarankovil":[9.1704,77.5422],"Sirkazhi":[11.2392,79.7361],"Sivaganga":[9.8433,78.4809],"Sivakasi":[9.4533,77.8024],
+  "Tambaram":[12.9249,80.1000],"Tenkasi":[8.9594,77.3161],"Thanjavur":[10.7870,79.1378],"Theni":[10.0104,77.4768],"Thoothukudi":[8.7642,78.1348],
+  "Tiruchendur":[8.4946,78.1219],"Tiruchengode":[11.3802,77.8944],"Tiruchirappalli (Trichy)":[10.7905,78.7047],"Tirunelveli":[8.7139,77.7567],"Tirupathur":[12.4950,78.5678],
+  "Tiruppur":[11.1085,77.3411],"Tiruvallur":[13.1432,79.9082],"Tiruvannamalai":[12.2253,79.0747],"Tiruvarur":[10.7661,79.6344],"Ulundurpet":[11.6908,79.2914],
+  "Vaniyambadi":[12.6819,78.6209],"Vedasandur":[10.5280,77.9498],"Velankanni":[10.6819,79.8437],"Vellore":[12.9165,79.1325],"Viluppuram":[11.9401,79.4861],
+  "Virudhunagar":[9.5680,77.9624],"Vriddhachalam":[11.5190,79.3257],"Yercaud":[11.7753,78.2093],
+  "Puducherry":[11.9416,79.8083],"Karaikal":[10.9254,79.8380],
   "Kochi":[9.9312,76.2673],"Thiruvananthapuram":[8.5241,76.9366],"Kozhikode":[11.2588,75.7804],
   "Thrissur":[10.5276,76.2144],"Munnar":[10.0889,77.0595],"Alappuzha":[9.4981,76.3388],
-  "Kannur":[11.8745,75.3704],"Palakkad":[10.7867,76.6548],"Kollam":[8.8932,76.6141],
-  "Wayanad":[11.6854,76.1320],"Bengaluru":[12.9716,77.5946],"Mysuru":[12.2958,76.6394],
-  "Mangaluru":[12.9141,74.8560],"Hubballi":[15.3647,75.1240],"Dharwad":[15.4589,75.0078],
-  "Belagavi":[15.8497,74.4977],"Manipal":[13.3524,74.7928],"Udupi":[13.3409,74.7421],
-  "Chikkamagaluru":[13.3161,75.7720],"Tumakuru":[13.3392,77.1140],"Tirupati":[13.6288,79.4192],
-  "Vijayawada":[16.5062,80.6480],"Visakhapatnam":[17.6868,83.2185],"Nellore":[14.4426,79.9865],
-  "Guntur":[16.3067,80.4365],"Kurnool":[15.8281,78.0373],"Rajahmundry":[17.0005,81.8040],
-  "Anantapur":[14.6819,77.6006]
+  "Kannur":[11.8745,75.3704],"Palakkad":[10.7867,76.6548],"Kollam":[8.8932,76.6141],"Wayanad":[11.6854,76.1320],
+  "Bengaluru":[12.9716,77.5946],"Mysuru":[12.2958,76.6394],"Mangaluru":[12.9141,74.8560],"Hubballi":[15.3647,75.1240],
+  "Dharwad":[15.4589,75.0078],"Belagavi":[15.8497,74.4977],"Manipal":[13.3524,74.7928],"Udupi":[13.3409,74.7421],
+  "Chikkamagaluru":[13.3161,75.7720],"Tumakuru":[13.3392,77.1140],
+  "Tirupati":[13.6288,79.4192],"Vijayawada":[16.5062,80.6480],"Visakhapatnam":[17.6868,83.2185],"Nellore":[14.4426,79.9865],
+  "Guntur":[16.3067,80.4365],"Kurnool":[15.8281,78.0373],"Rajahmundry":[17.0005,81.8040],"Anantapur":[14.6819,77.6006]
 };
 
 const haversineKm=(c1,c2)=>{
@@ -809,12 +816,19 @@ const tariffData={
   ]
 };
 
-const populate=(el,ph)=>{
-  const d=document.createElement("option");d.value="";d.disabled=true;d.selected=true;d.textContent=ph;el.appendChild(d);
-  cities.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;el.appendChild(o);});
-};
-populate($("pickup"),"Select Pickup City");
-populate($("drop"),"Select Drop City");
+const cityListEl=$("cityList");
+cityListEl.innerHTML=cities.map(c=>`<option value="${c}"></option>`).join("");
+
+function resolveCity(raw){
+  const q=String(raw||"").trim().toLowerCase();
+  if(!q)return"";
+  const exact=cities.find(c=>c.toLowerCase()===q);
+  if(exact)return exact;
+  const starts=cities.find(c=>c.toLowerCase().startsWith(q));
+  if(starts)return starts;
+  const partial=cities.find(c=>c.toLowerCase().includes(q));
+  return partial||raw.trim();
+}
 
 const now=new Date();
 const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
@@ -826,7 +840,8 @@ let vehCardsExpanded=false;
 
 const getDays=(s,e)=>{if(!s||!e)return 1;const a=new Date(s+"T00:00:00"),b=new Date(e+"T00:00:00");return Math.max(1,Math.round((b-a)/86400000)+1);};
 
-const getEst=(p,d,trip,start,end)=>{
+const getEst=(rawP,rawD,trip,start,end)=>{
+  const p=resolveCity(rawP),d=resolveCity(rawD);
   const isRound=trip==="Two-Way Round Trip";
   const list=tariffData[isRound?"round":"oneway"];
   const car=list.find(x=>x.key===selectedKey)||list[0];
@@ -839,13 +854,13 @@ const getEst=(p,d,trip,start,end)=>{
   const billed=Math.max(rawKm,car.minKm*days);
   const kmFare=billed*car.rate;
   const bata=isRound?ROUND_TRIP_BATA_PER_DAY*days:ONE_WAY_BATA;
-  return{car,days,billed,rate:car.rate,kmFare,bata,total:kmFare+bata,approx,isRound};
+  return{p,d,car,days,billed,rate:car.rate,kmFare,bata,total:kmFare+bata,approx,isRound};
 };
 
 function showError(msg){const el=$("bookingError");if(!msg){el.textContent="";el.classList.add("hidden");return;}el.textContent=msg;el.classList.remove("hidden");}
 
 function updatePreview(){
-  const p=$("pickup").value,d=$("drop").value;
+  const p=resolveCity($("pickup").value),d=resolveCity($("drop").value);
   if(!p||!d||p===d){$("routePreview").classList.add("hidden");return;}
   const est=getEst(p,d,$("tripType").value,$("date").value,$("returnDate").value);
   $("routePreviewText").textContent=`${est.approx?"~":""}${est.billed} km (${est.days}d) + ₹${est.bata} bata · Est. ₹${est.total.toLocaleString("en-IN")}`;
@@ -963,20 +978,34 @@ $("tariffTabOneWay").addEventListener("click",()=>renderTariffs("oneway"));
 $("tariffTabRound").addEventListener("click",()=>renderTariffs("round"));
 
 $("btnSwapCities").addEventListener("click",()=>{const a=$("pickup").value,b=$("drop").value;if(!a&&!b)return;$("pickup").value=b;$("drop").value=a;showError("");updatePreview();});
-["pickup","drop","date","returnDate"].forEach(id=>$(id).addEventListener("change",()=>{if($("date").value)$("returnDate").min=$("date").value;showError("");updatePreview();}));
+["pickup","drop"].forEach(id=>{
+  const el=$(id);
+  const sync=()=>{
+    const matched=resolveCity(el.value);
+    if(matched&&matched.toLowerCase()===el.value.trim().toLowerCase()&&el.value!==matched){
+      el.value=matched;
+    }
+    showError("");
+    updatePreview();
+  };
+  el.addEventListener("input",sync);
+  el.addEventListener("change",sync);
+});
+["date","returnDate"].forEach(id=>$(id).addEventListener("change",()=>{if($("date").value)$("returnDate").min=$("date").value;showError("");updatePreview();}));
 
 const showFormWrap=()=>{showError("");$("tripToggle").classList.remove("hidden");$("bookingBody").classList.remove("confirm-open");$("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");};
 
 $("bookingForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const p=$("pickup").value,d=$("drop").value,ph=$("phone").value.trim();
+  const p=resolveCity($("pickup").value),d=resolveCity($("drop").value),ph=$("phone").value.trim();
   const nm=$("customerName").value.trim(),trip=$("tripType").value;
   const dt=$("date").value,ret=$("returnDate").value;
   const tm=`${$("timeHour").value}:${$("timeMinute").value} ${$("timePeriod").value}`;
-  if(!p||!d){showError("Please select both Pickup and Drop cities.");return;}
+  if(!p||!d){showError("Please enter both Pickup and Drop cities.");return;}
   if(p===d){showError("Drop city must be different from pickup city.");return;}
   if(trip==="Two-Way Round Trip"&&(!ret||ret<dt)){showError("Please select a valid return date.");return;}
   if(!/^[6-9]\d{9}$/.test(ph)){showError("Enter a valid 10-digit Indian mobile number.");return;}
+  $("pickup").value=p;$("drop").value=d;
   showError("");
   const est=getEst(p,d,trip,dt,ret);
   const payload={Booking_Stage:"ESTIMATE",name:nm||"Not provided",from:p,to:d,date:dt,returnDate:ret||"N/A",time:tm,tripType:trip,vehicle:`${est.car.title} (${est.car.models})`,ratePerKm:est.rate,driverBata:est.bata,phone:ph,estimatedFare:est.total};
