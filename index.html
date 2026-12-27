@@ -57,7 +57,7 @@ html{scroll-behavior:smooth;overflow-x:clip}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--surface);color:var(--ink);font-size:16px;line-height:1.6;font-variant-numeric:tabular-nums;overflow-x:clip}
 section,[id]{scroll-margin-top:96px}
 
-a,button,.btn,.btn-book-pill,.hero-call-bar,.tariff,summary,.trip-toggle button,.swap-btn,.floatbar a,.offer-pill-flicker,.veh-card,.veh-toggle-btn,.btn-confirm-booking,.slider-btn,.slider-dot,.social-circle,.back-to-top,.tariff-tab,.tariff-book-btn,.tawk-launcher{
+a,button,.btn,.btn-book-pill,.hero-call-bar,.tariff,summary,.trip-toggle button,.swap-btn,.floatbar a,.offer-pill-red,.veh-card,.veh-toggle-btn,.btn-confirm-booking,.slider-btn,.slider-dot,.social-circle,.back-to-top,.tariff-tab,.tariff-book-btn,.tawk-launcher{
   -webkit-tap-highlight-color:transparent;
   -webkit-touch-callout:none;
   touch-action:manipulation;
@@ -85,16 +85,16 @@ header{position:sticky;top:0;z-index:30;background:#071029;border-bottom:2px sol
 .mobile-subnav{display:none;background:#050b1c;border-top:1px solid rgba(251,191,36,.22);padding:7px 10px;overflow-x:auto;white-space:nowrap;gap:8px;justify-content:center}
 .mobile-subnav a{color:#e2e8f0;text-decoration:none;font-size:12px;font-weight:700;padding:4px 7px}
 
-.hero{background:radial-gradient(circle at 86% 14%,rgba(29,78,216,.48) 0%,transparent 46%),linear-gradient(155deg,#0c1d46 0%,var(--navy) 52%,#040918 100%);color:#fff;padding:20px 16px 36px}
-.hero-stack{max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:22px}
-.booking{order:1;background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1.5px solid rgba(251,191,36,.5);min-width:0;width:100%}
-.hero-content{order:2;text-align:left;padding:6px 2px 0}
+.hero{background:radial-gradient(circle at 86% 14%,rgba(29,78,216,.48) 0%,transparent 46%),linear-gradient(155deg,#0c1d46 0%,var(--navy) 52%,#040918 100%);color:#fff;padding:24px 16px 40px}
+.hero-stack{max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:24px}
+.hero-content{order:1;text-align:left;padding:10px 2px 0}
+.booking{order:2;background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1.5px solid rgba(251,191,36,.5);min-width:0;width:100%}
 
 @media(min-width:961px){
-  .hero{padding:44px 24px}
-  .hero-stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:40px;align-items:center}
-  .hero-content{order:1;padding:0}
-  .booking{order:2}
+  .hero{padding:56px 24px 48px}
+  .hero-stack{display:flex;flex-direction:column;gap:40px;max-width:920px}
+  .hero-content{order:1;text-align:left;padding:18px 0 0}
+  .booking{order:2;max-width:660px;margin:0 auto}
 }
 
 .trip-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#f1f5f9;border-bottom:1px solid var(--line)}
@@ -117,7 +117,7 @@ input:focus,select:focus{border-color:var(--gold2);background:#fff;outline:none}
 .veh-toggle-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;margin-bottom:10px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;color:var(--navy);font-size:12.5px;font-weight:900;cursor:pointer;text-align:left}
 .veh-toggle-btn:hover,.veh-toggle-btn[aria-expanded="true"]{border-color:var(--gold2);background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 100%)}
 .veh-toggle-right{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
-.veh-toggle-pill{background:linear-gradient(135deg,#fef08a 0%,#fbbf24 55%,#d97706 100%);color:var(--navy);border:1px solid #b45309;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900}
+.veh-toggle-pill{background:linear-gradient(135deg,#fef08a 0%,#fbbf24 55%,#d97706 100%);color:var(--navy);border:1px solid #b45309;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap}
 .veh-toggle-arrow{font-size:12px;color:var(--navy)}
 
 .veh-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
@@ -147,8 +147,17 @@ input:focus,select:focus{border-color:var(--gold2);background:#fff;outline:none}
 .btn-confirm-booking{width:100%;padding:12px;border-radius:11px;background:linear-gradient(145deg,#facc15,#fbbf24);color:var(--navy);font-weight:900;border:0;cursor:pointer}
 
 .hero-offer-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.offer-pill-flicker{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;background:linear-gradient(135deg,#0284c7,#0f766e);color:#fff;border:1.5px solid var(--accent-mint);font-size:12px;font-weight:900;letter-spacing:.4px;cursor:pointer;animation:roundOfferFlicker 1.35s ease-in-out infinite}
-@keyframes roundOfferFlicker{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(56,189,248,.75)}45%{opacity:.48;box-shadow:0 0 0 8px rgba(56,189,248,0)}70%{opacity:1;box-shadow:0 0 14px rgba(94,234,212,.8)}}
+.offer-pill-red{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;
+  background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;border:1.5px solid #fca5a5;
+  font-size:12px;font-weight:900;letter-spacing:.4px;cursor:pointer;
+  animation:redOfferBlink 1.15s ease-in-out infinite;
+}
+@keyframes redOfferBlink{
+  0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(239,68,68,.85)}
+  45%{opacity:.32;box-shadow:0 0 0 9px rgba(239,68,68,0)}
+  70%{opacity:1;box-shadow:0 0 16px rgba(248,113,113,.9)}
+}
 h1{font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.15;margin-bottom:10px;color:#fff}
 h1 span{color:var(--accent)}
 .hero-copy{color:#e2e8f0;font-size:15px;margin-bottom:16px}
@@ -189,12 +198,14 @@ section{padding:44px 20px}
 .tariff:hover{transform:translateY(-3px);border-color:var(--gold)}
 .tariff.featured{border:2px solid var(--gold2)}
 .tariff-head{background:linear-gradient(135deg,#0c1d46 0%,var(--navy) 100%);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid var(--gold)}
-.tariff-head-left{min-width:0}
-.tariff-head h3{font-size:15px;font-weight:900;color:#fff;line-height:1.15;text-transform:uppercase}
+.tariff-head-left{min-width:0;flex:1 1 auto}
+.tariff-head h3{font-size:14.5px;font-weight:900;color:#fff;line-height:1.15;text-transform:uppercase}
 .tariff-head .models{color:#cbd5e1;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tariff-rate-pill{text-align:right;flex-shrink:0}
-.tariff-rate-pill .rate-main{font-size:21px;font-weight:900;color:var(--gold);line-height:1}
-.tariff-rate-pill .rate-sub{font-size:10px;color:var(--gold-light);font-weight:700}
+.tariff-rate-pill{
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  background:rgba(251,191,36,.16);border:1px solid var(--gold);border-radius:999px;
+  padding:4px 10px;font-size:13px;font-weight:900;color:var(--gold);white-space:nowrap;line-height:1
+}
 
 .tariff-art{background:#f1f5f9;padding:12px 10px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);position:relative;min-height:132px}
 .tariff-art img{width:100%;max-width:228px;height:112px;object-fit:contain;border-radius:8px;display:block}
@@ -204,7 +215,7 @@ section{padding:44px 20px}
 .tariff-rows li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .tariff-rows li:last-child{border-bottom:0}
 .tariff-rows span{color:var(--muted);font-weight:700}
-.tariff-rows strong{color:var(--navy);font-weight:900;text-align:right}
+.tariff-rows strong{color:var(--navy);font-weight:900;text-align:right;white-space:nowrap}
 .tariff-book-btn{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--gold2);background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));color:var(--navy);font-weight:900;font-size:13px;cursor:pointer;text-transform:uppercase;box-shadow:0 4px 12px rgba(217,119,6,.22)}
 
 .promo-section{background:#f8fafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 20px}
@@ -303,7 +314,7 @@ body.tawk-chat-open iframe[title*="chat widget"],body.tawk-chat-open .tawk-min-c
 @keyframes tawkDotPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,.8)}50%{transform:scale(1.18);box-shadow:0 0 0 7px rgba(34,197,94,0)}}
 @keyframes tawkLabelBlink{0%,100%{opacity:1}50%{opacity:.35}}
 @media(min-width:769px){.tawk-launcher{right:20px;bottom:96px;padding:7px 16px 7px 7px;font-size:12.5px}}
-@media(prefers-reduced-motion:reduce){.hero-call-bar,.floatbar .float-call,.btn-book-pill::after,.btn-book-now::after,.offer-pill-flicker,.tawk-blink-dot,.tawk-blink-text{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-call-bar,.floatbar .float-call,.btn-book-pill::after,.btn-book-now::after,.offer-pill-red,.tawk-blink-dot,.tawk-blink-text{animation:none!important}}
 
 .offer-modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,9,24,.78);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
 .offer-modal{position:relative;background:#fff;color:var(--ink);border-top:5px solid var(--gold);border-radius:20px;max-width:480px;width:100%;padding:18px;text-align:center;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(4,9,24,.45)}
@@ -425,6 +436,24 @@ function gtag_report_conversion(url, extraParams) {
 <main>
 <section class="hero" id="home">
   <div class="hero-stack">
+    <div class="hero-content">
+      <div class="hero-offer-row">
+        <button type="button" class="offer-pill-red" id="floatingOfferBtn">₹1/km Discount Offer</button>
+      </div>
+      <h1>Pay Only For One Way.<br>Travel With <span>Comfort.</span></h1>
+      <p class="hero-copy">Tamil Nadu, Puducherry, Kerala, Karnataka &amp; Andhra Pradesh · <strong>Flat ₹1/km discount on your bill</strong></p>
+      <div class="highlights-icons">
+        <div class="hi-item"><span class="hi-ring" aria-hidden="true">🎧</span><span>24/7<br>Support</span></div>
+        <div class="hi-item"><span class="hi-ring" aria-hidden="true">📍</span><span>Doorstep<br>Pickups</span></div>
+        <div class="hi-item"><span class="hi-ring" aria-hidden="true">🛡️</span><span>Verified<br>Drivers</span></div>
+        <div class="hi-item"><span class="hi-ring" aria-hidden="true">₹</span><span>Zero Return<br>Fare</span></div>
+      </div>
+      <div class="hero-cta-block">
+        <a class="hero-call-bar" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'hero_call'})">Call Now</a>
+        <a class="btn-book-pill" href="#book">BOOK NOW →</a>
+      </div>
+    </div>
+
     <div class="booking" id="book">
       <div class="trip-toggle" id="tripToggle">
         <button type="button" id="btnOneWay" class="active">→ One Way</button>
@@ -435,7 +464,7 @@ function gtag_report_conversion(url, extraParams) {
           <form id="bookingForm">
             <input type="hidden" id="tripType" value="One-Way Drop">
             <input type="hidden" id="cabKey" value="sedan">
-            <input type="hidden" id="cabType" value="SEDAN (Swift Dzire, Zest, Xcent, Indigo)">
+            <input type="hidden" id="cabType" value="SEDAN (Swift, Aura, Tigor, Zest)">
             <div class="section-kicker">Where are you going?</div>
             <div class="city-row">
               <div class="field"><label for="pickup">Pickup location *</label><select id="pickup" required></select></div>
@@ -457,7 +486,7 @@ function gtag_report_conversion(url, extraParams) {
             <div class="field hidden" id="returnDateWrap"><label for="returnDate">Return date *</label><input id="returnDate" type="date"></div>
 
             <button type="button" class="veh-toggle-btn" id="btnToggleVehCards" aria-expanded="false" aria-controls="bookingVehCards">
-              <span id="selectedVehSummary">SEDAN · Swift Dzire, Zest, Xcent, Indigo</span>
+              <span id="selectedVehSummary">SEDAN · Swift, Aura, Tigor, Zest</span>
               <span class="veh-toggle-right">
                 <span class="veh-toggle-pill" id="selectedVehRatePill">₹15/km</span>
                 <span class="veh-toggle-arrow" id="vehToggleArrow">▼</span>
@@ -479,24 +508,6 @@ function gtag_report_conversion(url, extraParams) {
           <div id="confirmSummary"></div>
           <button type="button" id="btnNewBooking" class="btn" style="width:100%;border:1px solid #cbd5e1;background:#fff;color:var(--navy)">Book Another Trip</button>
         </div>
-      </div>
-    </div>
-
-    <div class="hero-content">
-      <div class="hero-offer-row">
-        <button type="button" class="offer-pill-flicker" id="floatingOfferBtn">Special Offer · ₹1/km Discount</button>
-      </div>
-      <h1>Pay Only For One Way.<br>Travel With <span>Comfort.</span></h1>
-      <p class="hero-copy">Tamil Nadu, Puducherry, Kerala, Karnataka &amp; Andhra Pradesh · <strong>Flat ₹1/km discount on your bill</strong></p>
-      <div class="highlights-icons">
-        <div class="hi-item"><span class="hi-ring" aria-hidden="true">🎧</span><span>24/7<br>Support</span></div>
-        <div class="hi-item"><span class="hi-ring" aria-hidden="true">📍</span><span>Doorstep<br>Pickups</span></div>
-        <div class="hi-item"><span class="hi-ring" aria-hidden="true">🛡️</span><span>Verified<br>Drivers</span></div>
-        <div class="hi-item"><span class="hi-ring" aria-hidden="true">₹</span><span>Zero Return<br>Fare</span></div>
-      </div>
-      <div class="hero-cta-block">
-        <a class="hero-call-bar" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'hero_call'})">Call Now</a>
-        <a class="btn-book-pill" href="#book">BOOK NOW →</a>
       </div>
     </div>
   </div>
@@ -634,8 +645,10 @@ function gtag_report_conversion(url, extraParams) {
 "use strict";
 const WEBHOOK_URL="https://script.google.com/macros/s/AKfycbzPZ3YcZxJ8bOjpa10vZKwRdKqEDwt71bSKVMnU-b1vMyJ98w40eT2kH2UPbcqGWcJfUw/exec";
 const RAW_IMG_BASE="https://raw.githubusercontent.com/prakavintravels-create/Trip-one-way-cabs/main/images/";
-const ONE_WAY_BATA = 400;
-const ROUND_TRIP_BATA_PER_DAY = 500;
+const CALL_NUMBER_HREF="tel:+919585951177";
+const TARIFF_DIRECT_CALL=true;
+const ONE_WAY_BATA=400;
+const ROUND_TRIP_BATA_PER_DAY=500;
 const $=id=>document.getElementById(id);
 
 const fallbackCarSvg = label =>
@@ -773,15 +786,15 @@ const haversineKm=(c1,c2)=>{
 
 const tariffData={
   oneway:[
-    {key:"sedan",title:"SEDAN",models:"Swift Dzire, Zest, Xcent, Indigo",img:"/images/sedan.png",rawImg:RAW_IMG_BASE+"sedan.png",rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"BOOK SEDAN →"},
+    {key:"sedan",title:"SEDAN",models:"Swift, Aura, Tigor, Zest",img:"/images/sedan.png",rawImg:RAW_IMG_BASE+"sedan.png",rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"BOOK SEDAN →"},
     {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"/images/etios.png",rawImg:RAW_IMG_BASE+"etios.png",rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"/images/innova.png",rawImg:RAW_IMG_BASE+"innova.png",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
+    {key:"suv",title:"SUV",models:"Innova, Ertiga, Rumania, Xylo",img:"/images/innova.png",rawImg:RAW_IMG_BASE+"innova.png",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
     {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"/images/crysta.png",rawImg:RAW_IMG_BASE+"crysta.png",rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK CRYSTA →"}
   ],
   round:[
-    {key:"sedan",title:"SEDAN",models:"Xcent, Swift, Zest",img:"/images/sedan.png",rawImg:RAW_IMG_BASE+"sedan.png",rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"BOOK SEDAN →"},
+    {key:"sedan",title:"SEDAN",models:"Swift, Aura, Tigor, Zest",img:"/images/sedan.png",rawImg:RAW_IMG_BASE+"sedan.png",rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"BOOK SEDAN →"},
     {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"/images/etios.png",rawImg:RAW_IMG_BASE+"etios.png",rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Xylo, Marazzo",img:"/images/innova.png",rawImg:RAW_IMG_BASE+"innova.png",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
+    {key:"suv",title:"SUV",models:"Innova, Ertiga, Rumania, Xylo",img:"/images/innova.png",rawImg:RAW_IMG_BASE+"innova.png",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
     {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"/images/crysta.png",rawImg:RAW_IMG_BASE+"crysta.png",rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK CRYSTA →"}
   ]
 };
@@ -886,10 +899,7 @@ function renderTariffs(mode){
           <h3>${item.title}</h3>
           <p class="models">${item.models}</p>
         </div>
-        <div class="tariff-rate-pill">
-          <div class="rate-main">₹${item.rate}</div>
-          <div class="rate-sub">/ km</div>
-        </div>
+        <span class="tariff-rate-pill">₹${item.rate}/km</span>
       </div>
       <div class="tariff-art">
         <img src="${item.img}" alt="${item.title} - ${item.models}" loading="lazy">
@@ -920,10 +930,15 @@ function renderTariffs(mode){
   grid.querySelectorAll(".tariff-book-btn").forEach(btn=>{
     btn.addEventListener("click",()=>{
       selectedKey=btn.dataset.key;
-      showFormWrap();
       renderBookingCards();
-      setVehCardsOpen(false);
       updatePreview();
+      if (TARIFF_DIRECT_CALL) {
+        gtag_report_conversion(CALL_NUMBER_HREF,{contact_channel:"tariff_"+selectedKey+"_call"});
+        window.location.href=CALL_NUMBER_HREF;
+        return;
+      }
+      showFormWrap();
+      setVehCardsOpen(false);
       $("book").scrollIntoView({behavior:"smooth"});
     });
   });
@@ -957,7 +972,7 @@ $("bookingForm").addEventListener("submit",e=>{
   const payload={Booking_Stage:"ESTIMATE",name:nm||"Not provided",from:p,to:d,date:dt,returnDate:ret||"N/A",time:tm,tripType:trip,vehicle:`${est.car.title} (${est.car.models})`,ratePerKm:est.rate,driverBata:est.bata,phone:ph,estimatedFare:est.total};
   if(typeof gtag_report_conversion==="function"){gtag_report_conversion(null,{contact_channel:"form_estimate",value:est.total});}
   if(WEBHOOK_URL)fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).catch(()=>{});
-  $("confirmSummary").innerHTML=`<div class="simple-est-card"><h4>${p} → ${d}</h4><p style="font-size:12.5px;color:#475569">${trip} · ${dt}${ret?" to "+ret:""} · ${tm}</p><div style="font-size:20px;font-weight:900;margin:6px 0">Estimate: <span style="color:#dc2626">₹${est.total.toLocaleString("en-IN")}</span></div><table class="simple-est-table"><tbody><tr><td>Car Type</td><td>${est.car.title} (${est.car.models})</td></tr><tr><td>Billed Distance</td><td>${est.approx?"~":""}${est.billed} KM (${est.days}d)</td></tr><tr><td>Rate / Km</td><td>₹${est.rate} (KM Fare: ₹${est.kmFare.toLocaleString("en-IN")})</td></tr><tr><td>Driver Bata</td><td>₹${est.bata.toLocaleString("en-IN")}</td></tr><tr><td>Toll / Permit / Parking</td><td>Extra at actuals</td></tr></tbody></table>${est.approx?'<p style="font-size:11.5px;color:#b45309;margin-bottom:8px">*Approximate highway KM; final fare as per actual km reading.</p>':""}<button type="button" id="btnConfirmFinal" class="btn-confirm-booking">CONFIRM BOOKING</button></div>`;
+  $("confirmSummary").innerHTML=`<div class="simple-est-card"><h4>${p} → ${d}</h4><p style="font-size:12.5px;color:#475569">${trip} · ${dt}${ret?" to "+ret:""} · ${tm}</p><div style="font-size:20px;font-weight:900;margin:6px 0">Estimate: <span style="color:#dc2626">₹${est.total.toLocaleString("en-IN")}</span></div><table class="simple-est-table"><tbody><tr><td>Car Type</td><td>${est.car.title} (${est.car.models})</td></tr><tr><td>Billed Distance</td><td>${est.approx?"~":""}${est.billed} KM (${est.days}d)</td></tr><tr><td>Rate / Km</td><td>₹${est.rate}/km (KM Fare: ₹${est.kmFare.toLocaleString("en-IN")})</td></tr><tr><td>Driver Bata</td><td>₹${est.bata.toLocaleString("en-IN")}</td></tr><tr><td>Toll / Permit / Parking</td><td>Extra at actuals</td></tr></tbody></table>${est.approx?'<p style="font-size:11.5px;color:#b45309;margin-bottom:8px">*Approximate highway KM; final fare as per actual km reading.</p>':""}<button type="button" id="btnConfirmFinal" class="btn-confirm-booking">CONFIRM BOOKING</button></div>`;
   $("tripToggle").classList.add("hidden");$("bookingFormWrap").classList.add("hidden");$("bookingConfirm").classList.remove("hidden");$("bookingBody").classList.add("confirm-open");
   $("book").scrollIntoView({behavior:"smooth",block:"start"});
   $("btnConfirmFinal").addEventListener("click",()=>{
