@@ -15,6 +15,9 @@
 <meta property="og:description" content="Flat ₹1/km discount on your bill! Pay only for one way: SEDAN ₹15/km, LUXURY SEDAN ₹16/km, SUV ₹20/km, CRYSTA ₹24/km.">
 <meta property="og:locale" content="en_IN">
 
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://embed.tawk.to" crossorigin>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -656,31 +659,82 @@ const cities=[
 ];
 
 const kmMap={
-  "Palani|Dindigul":62,"Palani|Tiruchirappalli (Trichy)":165,"Palani|Madurai":115,"Palani|Coimbatore":110,
-  "Chennai|Madurai":460,"Chennai|Coimbatore":505,"Chennai|Tiruchirappalli (Trichy)":330,
-  "Chennai|Salem":345,"Chennai|Kanyakumari":700,"Chennai|Vellore":140,
-  "Tiruchirappalli (Trichy)|Chennai":330,"Tiruchirappalli (Trichy)|Madurai":135,
-  "Tiruchirappalli (Trichy)|Coimbatore":215,"Tiruchirappalli (Trichy)|Salem":140,
-  "Tiruchirappalli (Trichy)|Thanjavur":60,"Tiruchirappalli (Trichy)|Dindigul":100,
-  "Tiruchirappalli (Trichy)|Rameswaram":230,"Madurai|Rameswaram":175,
-  "Madurai|Kodaikanal":115,"Madurai|Coimbatore":215,"Madurai|Kanyakumari":245,
-  "Coimbatore|Ooty":85,"Coimbatore|Salem":165,"Coimbatore|Cuddalore":355,
-  "Nagercoil|Ramanathapuram":320,"Chennai|Puducherry":155,"Tiruchirappalli (Trichy)|Puducherry":205,
-  "Madurai|Puducherry":330,"Coimbatore|Puducherry":390,"Salem|Puducherry":220,
-  "Bengaluru|Puducherry":315,"Puducherry|Karaikal":135,"Chennai|Kochi":690,
-  "Chennai|Thiruvananthapuram":765,"Coimbatore|Kochi":190,"Coimbatore|Thrissur":115,
-  "Coimbatore|Kozhikode":195,"Coimbatore|Palakkad":55,"Coimbatore|Munnar":160,
-  "Madurai|Kochi":265,"Madurai|Thiruvananthapuram":265,"Tiruchirappalli (Trichy)|Kochi":335,
-  "Tiruchirappalli (Trichy)|Thiruvananthapuram":390,"Bengaluru|Kochi":545,
-  "Bengaluru|Kozhikode":355,"Bengaluru|Mysuru":145,"Kanyakumari|Thiruvananthapuram":90,
-  "Chennai|Bengaluru":350,"Tiruchirappalli (Trichy)|Bengaluru":340,"Madurai|Bengaluru":435,
-  "Coimbatore|Bengaluru":365,"Salem|Bengaluru":200,"Hosur|Bengaluru":45,
-  "Vellore|Bengaluru":215,"Bengaluru|Mangaluru":355,"Bengaluru|Hubballi":410,
-  "Bengaluru|Udupi":405,"Bengaluru|Chikkamagaluru":245,"Mysuru|Ooty":125,
-  "Chennai|Tirupati":135,"Chennai|Nellore":175,"Chennai|Vijayawada":450,
-  "Bengaluru|Tirupati":250,"Bengaluru|Vijayawada":540,"Bengaluru|Anantapur":215,
-  "Tiruchirappalli (Trichy)|Tirupati":405,"Tirupati|Nellore":130,
-  "Vijayawada|Visakhapatnam":350,"Vijayawada|Guntur":35,"Vijayawada|Rajahmundry":175
+  "Chennai|Dindigul":430,
+  "Dindigul|Coimbatore":155,
+  "Palani|Dindigul":62,
+  "Palani|Tiruchirappalli (Trichy)":165,
+  "Palani|Madurai":115,
+  "Palani|Coimbatore":110,
+  "Vedasandur|Tiruchirappalli (Trichy)":105,
+  "Vedasandur|Dindigul":22,
+  "Vedasandur|Chennai":410,
+  "Vedasandur|Madurai":85,
+  "Vedasandur|Coimbatore":145,
+  "Chennai|Madurai":460,
+  "Chennai|Coimbatore":505,
+  "Chennai|Tiruchirappalli (Trichy)":330,
+  "Chennai|Salem":345,
+  "Chennai|Kanyakumari":700,
+  "Chennai|Vellore":140,
+  "Tiruchirappalli (Trichy)|Madurai":135,
+  "Tiruchirappalli (Trichy)|Coimbatore":215,
+  "Tiruchirappalli (Trichy)|Salem":140,
+  "Tiruchirappalli (Trichy)|Thanjavur":60,
+  "Tiruchirappalli (Trichy)|Dindigul":100,
+  "Tiruchirappalli (Trichy)|Rameswaram":230,
+  "Madurai|Rameswaram":175,
+  "Madurai|Kodaikanal":115,
+  "Madurai|Coimbatore":215,
+  "Madurai|Kanyakumari":245,
+  "Coimbatore|Ooty":85,
+  "Coimbatore|Salem":165,
+  "Coimbatore|Cuddalore":355,
+  "Nagercoil|Ramanathapuram":320,
+  "Chennai|Puducherry":155,
+  "Tiruchirappalli (Trichy)|Puducherry":205,
+  "Madurai|Puducherry":330,
+  "Coimbatore|Puducherry":390,
+  "Salem|Puducherry":220,
+  "Bengaluru|Puducherry":315,
+  "Puducherry|Karaikal":135,
+  "Chennai|Kochi":690,
+  "Chennai|Thiruvananthapuram":765,
+  "Coimbatore|Kochi":190,
+  "Coimbatore|Thrissur":115,
+  "Coimbatore|Kozhikode":195,
+  "Coimbatore|Palakkad":55,
+  "Coimbatore|Munnar":160,
+  "Madurai|Kochi":265,
+  "Madurai|Thiruvananthapuram":265,
+  "Tiruchirappalli (Trichy)|Kochi":335,
+  "Tiruchirappalli (Trichy)|Thiruvananthapuram":390,
+  "Bengaluru|Kochi":545,
+  "Bengaluru|Kozhikode":355,
+  "Bengaluru|Mysuru":145,
+  "Kanyakumari|Thiruvananthapuram":90,
+  "Chennai|Bengaluru":350,
+  "Tiruchirappalli (Trichy)|Bengaluru":340,
+  "Madurai|Bengaluru":435,
+  "Coimbatore|Bengaluru":365,
+  "Salem|Bengaluru":200,
+  "Hosur|Bengaluru":45,
+  "Vellore|Bengaluru":215,
+  "Bengaluru|Mangaluru":355,
+  "Bengaluru|Hubballi":410,
+  "Bengaluru|Udupi":405,
+  "Bengaluru|Chikkamagaluru":245,
+  "Mysuru|Ooty":125,
+  "Chennai|Tirupati":135,
+  "Chennai|Nellore":175,
+  "Chennai|Vijayawada":450,
+  "Bengaluru|Tirupati":250,
+  "Bengaluru|Vijayawada":540,
+  "Bengaluru|Anantapur":215,
+  "Tiruchirappalli (Trichy)|Tirupati":405,
+  "Tirupati|Nellore":130,
+  "Vijayawada|Visakhapatnam":350,
+  "Vijayawada|Guntur":35,
+  "Vijayawada|Rajahmundry":175
 };
 
 const cityCoords={
@@ -756,7 +810,7 @@ const getEst=(p,d,trip,start,end)=>{
   const days=isRound?getDays(start,end):1;
   const knownKm=kmMap[`${p}|${d}`]||kmMap[`${d}|${p}`]||null;
   let baseKm=knownKm,approx=false;
-  if(!baseKm&&cityCoords[p]&&cityCoords[d]){baseKm=Math.max(20,Math.round((haversineKm(cityCoords[p],cityCoords[d])*1.32)/5)*5);approx=true;}
+  if(!baseKm&&cityCoords[p]&&cityCoords[d]){baseKm=Math.max(20,Math.round((haversineKm(cityCoords[p],cityCoords[d])*1.18)/5)*5);approx=true;}
   if(!baseKm){baseKm=150;approx=true;}
   const rawKm=isRound?baseKm*2:baseKm;
   const billed=Math.max(rawKm,car.minKm*days);
