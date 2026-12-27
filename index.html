@@ -477,9 +477,9 @@ function gtag_report_conversion(url, extraParams) {
             <input type="hidden" id="cabType" value="SEDAN (Swift, Aura, Tigor, Zest)">
             <div class="section-kicker">Where are you going?</div>
             <div class="city-row">
-              <div class="field"><label for="pickup">Pickup location *</label><input id="pickup" name="pickup" type="text" list="cityList" autocomplete="off" placeholder="Type Vedasandur..." required></div>
+              <div class="field"><label for="pickup">Pickup location *</label><input id="pickup" name="pickup" type="text" list="cityList" autocomplete="off" placeholder="Type pickup city" required></div>
               <button type="button" id="btnSwapCities" class="swap-btn" aria-label="Swap cities">⇅</button>
-              <div class="field"><label for="drop">Drop location *</label><input id="drop" name="drop" type="text" list="cityList" autocomplete="off" placeholder="Type drop city..." required></div>
+              <div class="field"><label for="drop">Drop location *</label><input id="drop" name="drop" type="text" list="cityList" autocomplete="off" placeholder="Type drop city" required></div>
             </div>
             <datalist id="cityList"></datalist>
             <div id="routePreview" class="route-preview hidden"><span id="routePreviewText"></span><span id="routePreviewNote">Zero Return Fare</span></div>
@@ -675,17 +675,18 @@ const fallbackCarSvg = label =>
   );
 
 const cities=[
-  // Tamil Nadu (all 38 districts + major outstation towns)
   "Ambur","Arakkonam","Ariyalur","Avinashi","Bhavani","Chengalpattu","Chennai","Chidambaram","Coimbatore","Coonoor","Cuddalore","Dharmapuri","Dindigul","Erode","Gobichettipalayam","Gudiyatham","Hosur","Jayankondam","Kallakurichi","Kanchipuram","Kanyakumari","Karaikudi","Karur","Kodaikanal","Krishnagiri","Kumbakonam","Madurai","Mahabalipuram","Mannargudi","Mayiladuthurai","Mettupalayam","Mettur","Nagapattinam","Nagercoil","Namakkal","Neyveli","Oddanchatram","Ooty","Palani","Panruti","Paramakudi","Pattukkottai","Perambalur","Periyakulam","Pollachi","Pudukkottai","Rajapalayam","Ramanathapuram","Rameswaram","Ranipet","Salem","Sankarankovil","Sirkazhi","Sivaganga","Sivakasi","Tambaram","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchendur","Tiruchengode","Tiruchirappalli (Trichy)","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Ulundurpet","Vaniyambadi","Vedasandur","Velankanni","Vellore","Viluppuram","Virudhunagar","Vriddhachalam","Yercaud",
-  // Puducherry UT
   "Puducherry","Karaikal",
-  // Kerala
   "Kochi","Thiruvananthapuram","Kozhikode","Thrissur","Munnar","Alappuzha","Kannur","Palakkad","Kollam","Wayanad",
-  // Karnataka
   "Bengaluru","Mysuru","Mangaluru","Hubballi","Dharwad","Belagavi","Manipal","Udupi","Chikkamagaluru","Tumakuru",
-  // Andhra Pradesh
   "Tirupati","Vijayawada","Visakhapatnam","Nellore","Guntur","Kurnool","Rajahmundry","Anantapur"
 ];
+
+const extraTnCities=[
+  "Adirampattinam","Alangudi","Ambasamudram","Annamalai Nagar","Aranthangi","Arcot","Arni","Aruppukkottai","Attur","Avadi","Ayakudi","Ayyalur","Batlagundu","Bhavanisagar","Bodinayakkanur","Boothalur","Chengam","Chetpet","Cheyyar","Chinnalapatti","Chinnamanur","Colachel","Cumbum","Devakottai","Dharapuram","Edaganasalai","Edappadi","Eral","Eriodu","Ettayapuram","Gingee","Gudalur (Theni)","Gudalur (Nilgiris)","Harur","Ilayankudi","Kadayanallur","Kalakkad","Kalasapakkam","Kamuthi","Kangeyam","Karamadai","Karumathampatti","Katpadi","Kattumannarkoil","Kayathar","Keelakarai","Kilpennathur","Kodavasal","Kodumudi","Kolachel","Komarapalayam","Koothanallur","Kotagiri","Kovilpatti","Kulathur","Kulithalai","Kumarapalayam","Kundrathur","Kuzhithurai","Lalgudi","Maduranthakam","Manamadurai","Manapparai","Maraimalai Nagar","Melur","Melvisharam","Mohanur","Mudukulathur","Musiri","Nanguneri","Natham","Needamangalam","Nellikuppam","Nilakkottai","Omalur","Orathanadu","Ottapidaram","Padmanabhapuram","Palacode","Palayamkottai","Palladam","Pallipalayam","Papanasam","Paramathi Velur","Parangipettai","Pennagaram","Pernambut","Peravurani","Perundurai","Polur","Ponneri","Poonamallee","Pugalur","Puliyankudi","Punjai Puliampatti","Radhapuram","Rasipuram","Sathankulam","Sathyamangalam","Sattur","Sengottai","Senthamangalam","Sholinghur","Singampunari","Srimushnam","Sriperumbudur","Srivilliputhur","Sulur","Surandai","Tharamangalam","Thirukkuvalai","Thirumangalam","Thiruthani","Thiruthuraipoondi","Thiruvaiyaru","Thiruvidaimaruthur","Thisayanvilai","Thittakudi","Thuraiyur","Thuvakudi","Udumalaipettai","Uthamapalayam","Uthukottai","Usilampatti","Vadalur","Vadipatti","Valangaiman","Valparai","Vandavasi","Vedaranyam","Vellakoil","Vikramasingapuram","Viralimalai","Walajapet"
+];
+extraTnCities.forEach(c=>{if(!cities.includes(c))cities.push(c);});
+cities.sort((a,b)=>a.localeCompare(b));
 
 const kmMap={
   "Chennai|Dindigul":430,
