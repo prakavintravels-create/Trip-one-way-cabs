@@ -310,13 +310,15 @@ body.tawk-chat-open iframe[title*="chat widget"],body.tawk-chat-open .tawk-min-c
   padding:6px 14px 6px 6px;border-radius:999px;border:1.5px solid var(--gold);
   background:linear-gradient(145deg,#0e1d44,#071029);color:#fff;box-shadow:0 10px 26px rgba(4,9,24,.55);
   cursor:pointer;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:.02em;
-  max-width:calc(100vw - 32px);transform:translateZ(0);backface-visibility:hidden
+  max-width:calc(100vw - 32px);transform:translateZ(0);backface-visibility:hidden;
+  transition:opacity .15s ease
 }
 .tawk-logo-svg{width:36px;height:28px;flex-shrink:0;display:block}
 .tawk-launcher-label{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .tawk-blink-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0;animation:tawkDotPulse 1.3s ease-in-out infinite}
 .tawk-blink-text{color:var(--gold-light);animation:tawkLabelBlink 1.5s ease-in-out infinite}
 .tawk-unread{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font-size:10.5px;font-weight:900}
+body.input-focused .tawk-launcher{opacity:.15;pointer-events:none}
 @keyframes tawkDotPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,.8)}50%{transform:scale(1.18);box-shadow:0 0 0 7px rgba(34,197,94,0)}}
 @keyframes tawkLabelBlink{0%,100%{opacity:1}50%{opacity:.35}}
 @media(min-width:961px){
@@ -342,20 +344,34 @@ body.tawk-chat-open iframe[title*="chat widget"],body.tawk-chat-open .tawk-min-c
 @media(max-width:1100px){.navlinks{display:none}.mobile-subnav{display:flex}}
 @media(max-width:960px){.tariffs{grid-template-columns:repeat(2,minmax(0,1fr))}.reviews-track{grid-auto-columns:calc((100% - 16px) / 2)}}
 @media(max-width:768px){
-  .hero{padding:14px 12px 98px}.booking{margin-bottom:84px}.booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
+  .hero{padding:14px 12px 92px}.booking{margin-bottom:16px}.booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
   .city-row .swap-btn{margin-bottom:8px}.route-preview{padding:7px 10px;margin-bottom:8px;font-size:12px}
   .veh-cards{margin-bottom:8px}.btn-book-now{padding:12px;font-size:14px}.note{margin-top:6px;font-size:11.5px}
   .reviews-track{grid-auto-columns:100%}.expert-banner{flex-direction:column;align-items:stretch;text-align:center;padding:18px 16px}
-  .confirm-box{padding:12px 12px 18px}.booking-body.confirm-open{padding-bottom:98px}
-  .tawk-launcher{bottom:108px;transform:scale(.92);transform-origin:right bottom}
-  .back-to-top{bottom:168px}
+  .confirm-box{padding:12px 12px 18px}.booking-body.confirm-open{padding-bottom:92px}
+  .floatbar{
+    left:12px;right:78px;bottom:14px;transform:none;width:auto;
+    justify-content:space-between;padding:7px 10px;gap:6px;z-index:46
+  }
+  .floatbar a{width:48px;height:48px}.floatbar a svg{width:22px;height:22px}
+  .tawk-launcher{
+    right:12px;bottom:14px;width:58px;height:58px;padding:0;
+    border-radius:50%;justify-content:center;gap:0;transform:none;z-index:46
+  }
+  .tawk-logo-svg{width:40px;height:30px}
+  .tawk-launcher-label{display:none}
+  .tawk-unread{
+    position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;
+    font-size:11px;border:2px solid #071029
+  }
+  .back-to-top{bottom:86px;right:14px}
 }
 @media(max-width:640px){
   .nav{padding:8px 12px}.brand{gap:9px}.brand-wing-logo{width:46px;height:32px}.brand-title{font-size:13px}.nav-call{padding:7px 11px;font-size:12.5px}
   .tariffs{grid-template-columns:1fr}.city-row{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:6px}
   .swap-btn{height:36px;width:36px}.city-row input{padding:9px 8px;font-size:12.5px}
   .form-row,.veh-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  .floatbar{gap:8px;padding:7px 10px;width:min(344px,calc(100vw - 16px))}.floatbar a{width:50px;height:50px}.floatbar a svg{width:22px;height:22px}
+  .floatbar{gap:5px;padding:7px 8px;right:74px}.floatbar a{width:44px;height:44px}.floatbar a svg{width:20px;height:20px}
 }
 @media(max-width:520px){.hero-call-bar,.btn-book-pill{font-size:14px}.rating-bar{gap:10px}.rating-card{padding:12px}.customers-heading,.google-score{font-size:13px}.avatar-stack span{width:28px;height:28px;font-size:10px;margin-left:-8px}}
 </style>
@@ -795,7 +811,6 @@ const cityCoords={
   "Chikkamagaluru":[13.3161,75.7720],"Tumakuru":[13.3392,77.1140],
   "Tirupati":[13.6288,79.4192],"Vijayawada":[16.5062,80.6480],"Visakhapatnam":[17.6868,83.2185],"Nellore":[14.4426,79.9865],
   "Guntur":[16.3067,80.4365],"Kurnool":[15.8281,78.0373],"Rajahmundry":[17.0005,81.8040],"Anantapur":[14.6819,77.6006],
-  // Approximate coordinates for extra Tamil Nadu towns so distance estimation avoids 150 km fallback
   "Adirampattinam":[10.3385,79.3831],"Alangudi":[10.3627,78.9736],"Ambasamudram":[8.7042,77.4494],"Annamalai Nagar":[11.3910,79.7130],
   "Aranthangi":[10.1726,78.9958],"Arcot":[12.9056,79.3189],"Arni":[12.6752,79.2869],"Aruppukkottai":[9.5122,78.0956],"Attur":[11.5966,78.6003],
   "Avadi":[13.1143,80.1018],"Ayakudi":[10.4270,77.5600],"Ayyalur":[10.4830,78.0830],"Batlagundu":[10.1695,77.7611],"Bhavanisagar":[11.4660,77.1330],
@@ -1023,6 +1038,12 @@ $("btnSwapCities").addEventListener("click",()=>{const a=$("pickup").value,b=$("
   el.addEventListener("change",sync);
 });
 ["date","returnDate"].forEach(id=>$(id).addEventListener("change",()=>{if($("date").value)$("returnDate").min=$("date").value;showError("");updatePreview();}));
+
+const bookingInputs=document.querySelectorAll("#bookingForm input, #bookingForm select");
+bookingInputs.forEach(el=>{
+  el.addEventListener("focus",()=>{if(window.innerWidth<=768)document.body.classList.add("input-focused");});
+  el.addEventListener("blur",()=>{setTimeout(()=>document.body.classList.remove("input-focused"),120);});
+});
 
 const showFormWrap=()=>{showError("");$("tripToggle").classList.remove("hidden");$("bookingBody").classList.remove("confirm-open");$("bookingConfirm").classList.add("hidden");$("bookingFormWrap").classList.remove("hidden");};
 
