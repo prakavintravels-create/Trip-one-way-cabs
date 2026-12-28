@@ -347,7 +347,8 @@ body.tawk-chat-open iframe[title*="chat widget"],body.tawk-chat-open .tawk-min-c
   .veh-cards{margin-bottom:8px}.btn-book-now{padding:12px;font-size:14px}.note{margin-top:6px;font-size:11.5px}
   .reviews-track{grid-auto-columns:100%}.expert-banner{flex-direction:column;align-items:stretch;text-align:center;padding:18px 16px}
   .confirm-box{padding:12px 12px 18px}.booking-body.confirm-open{padding-bottom:98px}
-  .tawk-launcher{bottom:86px;transform:scale(.92);transform-origin:right bottom}
+  .tawk-launcher{bottom:108px;transform:scale(.92);transform-origin:right bottom}
+  .back-to-top{bottom:168px}
 }
 @media(max-width:640px){
   .nav{padding:8px 12px}.brand{gap:9px}.brand-wing-logo{width:46px;height:32px}.brand-title{font-size:13px}.nav-call{padding:7px 11px;font-size:12.5px}
@@ -620,14 +621,15 @@ function gtag_report_conversion(url, extraParams) {
 <div class="offer-modal-backdrop hidden" id="offerModal" role="dialog" aria-modal="true" aria-label="Special Offer Poster">
   <div class="offer-modal">
     <button type="button" class="offer-close-x" id="offerCloseIcon" aria-label="Close offer popup">×</button>
-    <img
-      class="offer-poster-img"
-      id="offerPosterImg"
-      src="/images/poster.png"
-      data-raw="https://raw.githubusercontent.com/prakavintravels-create/Trip-one-way-cabs/main/images/poster.png"
-      alt="Trip One Way Cabs Rs 1/km Discount Offer and Rates"
-      onerror="if(!this.dataset.rawTried){this.dataset.rawTried='1';this.src=this.dataset.raw;}else{this.replaceWith(Object.assign(document.createElement('p'),{textContent:'Poster image not found at /images/poster.png',style:'padding:16px;color:#b91c1c;font-weight:700'}));}"
-    >
+    <div id="offerPosterSlot">
+      <img
+        class="offer-poster-img"
+        id="offerPosterImg"
+        src="/images/poster.png"
+        data-raw="https://raw.githubusercontent.com/prakavintravels-create/Trip-one-way-cabs/main/images/poster.png"
+        alt="Trip One Way Cabs Rs 1/km Discount Offer and Rates"
+      >
+    </div>
     <div class="offer-actions">
       <a class="btn btn-green" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'offer_call'})">Call Now</a>
       <button type="button" class="btn btn-gold" id="offerBookBtn">Book Now →</button>
@@ -683,7 +685,7 @@ const cities=[
 ];
 
 const extraTnCities=[
-  "Adirampattinam","Alangudi","Ambasamudram","Annamalai Nagar","Aranthangi","Arcot","Arni","Aruppukkottai","Attur","Avadi","Ayakudi","Ayyalur","Batlagundu","Bhavanisagar","Bodinayakkanur","Boothalur","Chengam","Chetpet","Cheyyar","Chinnalapatti","Chinnamanur","Colachel","Cumbum","Devakottai","Dharapuram","Edaganasalai","Edappadi","Eral","Eriodu","Ettayapuram","Gingee","Gudalur (Theni)","Gudalur (Nilgiris)","Harur","Ilayankudi","Kadayanallur","Kalakkad","Kalasapakkam","Kamuthi","Kangeyam","Karamadai","Karumathampatti","Katpadi","Kattumannarkoil","Kayathar","Keelakarai","Kilpennathur","Kodavasal","Kodumudi","Kolachel","Komarapalayam","Koothanallur","Kotagiri","Kovilpatti","Kulathur","Kulithalai","Kumarapalayam","Kundrathur","Kuzhithurai","Lalgudi","Maduranthakam","Manamadurai","Manapparai","Maraimalai Nagar","Melur","Melvisharam","Mohanur","Mudukulathur","Musiri","Nanguneri","Natham","Needamangalam","Nellikuppam","Nilakkottai","Omalur","Orathanadu","Ottapidaram","Padmanabhapuram","Palacode","Palayamkottai","Palladam","Pallipalayam","Papanasam","Paramathi Velur","Parangipettai","Pennagaram","Pernambut","Peravurani","Perundurai","Polur","Ponneri","Poonamallee","Pugalur","Puliyankudi","Punjai Puliampatti","Radhapuram","Rasipuram","Sathankulam","Sathyamangalam","Sattur","Sengottai","Senthamangalam","Sholinghur","Singampunari","Srimushnam","Sriperumbudur","Srivilliputhur","Sulur","Surandai","Tharamangalam","Thirukkuvalai","Thirumangalam","Thiruthani","Thiruthuraipoondi","Thiruvaiyaru","Thiruvidaimaruthur","Thisayanvilai","Thittakudi","Thuraiyur","Thuvakudi","Udumalaipettai","Uthamapalayam","Uthukottai","Usilampatti","Vadalur","Vadipatti","Valangaiman","Valparai","Vandavasi","Vedaranyam","Vellakoil","Vikramasingapuram","Viralimalai","Walajapet"
+  "Adirampattinam","Alangudi","Ambasamudram","Annamalai Nagar","Aranthangi","Arcot","Arni","Aruppukkottai","Attur","Avadi","Ayakudi","Ayyalur","Batlagundu","Bhavanisagar","Bodinayakkanur","Boothalur","Chengam","Chetpet","Cheyyar","Chinnalapatti","Chinnamanur","Colachel","Cumbum","Devakottai","Dharapuram","Edaganasalai","Edappadi","Eral","Eriodu","Ettayapuram","Gingee","Gudalur (Theni)","Gudalur (Nilgiris)","Harur","Ilayankudi","Kadayanallur","Kalakkad","Kalasapakkam","Kamuthi","Kangeyam","Karamadai","Karumathampatti","Katpadi","Kattumannarkoil","Kayathar","Keelakarai","Kilpennathur","Kodavasal","Kodumudi","Komarapalayam","Koothanallur","Kotagiri","Kovilpatti","Kulathur","Kulithalai","Kundrathur","Kuzhithurai","Lalgudi","Maduranthakam","Manamadurai","Manapparai","Maraimalai Nagar","Melur","Melvisharam","Mohanur","Mudukulathur","Musiri","Nanguneri","Natham","Needamangalam","Nellikuppam","Nilakkottai","Omalur","Orathanadu","Ottapidaram","Padmanabhapuram","Palacode","Palayamkottai","Palladam","Pallipalayam","Papanasam","Paramathi Velur","Parangipettai","Pennagaram","Pernambut","Peravurani","Perundurai","Polur","Ponneri","Poonamallee","Pugalur","Puliyankudi","Punjai Puliampatti","Radhapuram","Rasipuram","Sathankulam","Sathyamangalam","Sattur","Sengottai","Senthamangalam","Sholinghur","Singampunari","Srimushnam","Sriperumbudur","Srivilliputhur","Sulur","Surandai","Tharamangalam","Thirukkuvalai","Thirumangalam","Thiruthani","Thiruthuraipoondi","Thiruvaiyaru","Thiruvidaimaruthur","Thisayanvilai","Thittakudi","Thuraiyur","Thuvakudi","Udumalaipettai","Uthamapalayam","Uthukottai","Usilampatti","Vadalur","Vadipatti","Valangaiman","Valparai","Vandavasi","Vedaranyam","Vellakoil","Vikramasingapuram","Viralimalai","Walajapet"
 ];
 extraTnCities.forEach(c=>{if(!cities.includes(c))cities.push(c);});
 cities.sort((a,b)=>a.localeCompare(b));
@@ -792,7 +794,35 @@ const cityCoords={
   "Dharwad":[15.4589,75.0078],"Belagavi":[15.8497,74.4977],"Manipal":[13.3524,74.7928],"Udupi":[13.3409,74.7421],
   "Chikkamagaluru":[13.3161,75.7720],"Tumakuru":[13.3392,77.1140],
   "Tirupati":[13.6288,79.4192],"Vijayawada":[16.5062,80.6480],"Visakhapatnam":[17.6868,83.2185],"Nellore":[14.4426,79.9865],
-  "Guntur":[16.3067,80.4365],"Kurnool":[15.8281,78.0373],"Rajahmundry":[17.0005,81.8040],"Anantapur":[14.6819,77.6006]
+  "Guntur":[16.3067,80.4365],"Kurnool":[15.8281,78.0373],"Rajahmundry":[17.0005,81.8040],"Anantapur":[14.6819,77.6006],
+  // Approximate coordinates for extra Tamil Nadu towns so distance estimation avoids 150 km fallback
+  "Adirampattinam":[10.3385,79.3831],"Alangudi":[10.3627,78.9736],"Ambasamudram":[8.7042,77.4494],"Annamalai Nagar":[11.3910,79.7130],
+  "Aranthangi":[10.1726,78.9958],"Arcot":[12.9056,79.3189],"Arni":[12.6752,79.2869],"Aruppukkottai":[9.5122,78.0956],"Attur":[11.5966,78.6003],
+  "Avadi":[13.1143,80.1018],"Ayakudi":[10.4270,77.5600],"Ayyalur":[10.4830,78.0830],"Batlagundu":[10.1695,77.7611],"Bhavanisagar":[11.4660,77.1330],
+  "Bodinayakkanur":[10.0110,77.3490],"Boothalur":[10.8160,79.0000],"Chengam":[12.3070,78.7980],"Chetpet":[12.4670,79.2220],"Cheyyar":[12.6580,79.5460],
+  "Chinnalapatti":[10.2960,77.9010],"Chinnamanur":[9.8400,77.3760],"Colachel":[8.1740,77.2530],"Cumbum":[9.7350,77.2850],"Devakottai":[9.9460,78.8230],
+  "Dharapuram":[10.7350,77.5230],"Edaganasalai":[11.6170,77.8170],"Edappadi":[11.5840,77.8440],"Eral":[8.6130,78.0060],"Eriodu":[10.4400,77.9300],
+  "Ettayapuram":[9.1460,77.9960],"Gingee":[12.2530,79.4170],"Gudalur (Theni)":[9.6750,77.2550],"Gudalur (Nilgiris)":[11.5000,76.4950],"Harur":[12.0540,78.4740],
+  "Ilayankudi":[9.5550,78.6340],"Kadayanallur":[9.0690,77.3450],"Kalakkad":[8.5140,77.5560],"Kalasapakkam":[12.3450,78.9690],"Kamuthi":[9.4060,78.3740],
+  "Kangeyam":[11.0050,77.5620],"Karamadai":[11.2730,76.9600],"Karumathampatti":[11.0970,77.2020],"Katpadi":[12.9690,79.1360],"Kattumannarkoil":[11.2770,79.5460],
+  "Kayathar":[8.9580,77.7750],"Keelakarai":[9.2330,78.7830],"Kilpennathur":[12.2440,79.2220],"Kodavasal":[10.8750,79.4830],"Kodumudi":[11.0770,77.8870],
+  "Komarapalayam":[11.4340,77.7020],"Koothanallur":[10.7420,79.5150],"Kotagiri":[11.4250,76.8670],"Kovilpatti":[9.1720,77.8700],"Kulathur":[10.4220,78.7200],
+  "Kulithalai":[10.9350,78.4140],"Kundrathur":[12.9990,80.0970],"Kuzhithurai":[8.3160,77.2110],"Lalgudi":[10.8730,78.8260],"Maduranthakam":[12.5120,79.8880],
+  "Manamadurai":[9.6960,78.4770],"Manapparai":[10.6060,78.4230],"Maraimalai Nagar":[12.7930,80.0250],"Melur":[10.0320,78.3380],"Melvisharam":[12.9360,79.2420],
+  "Mohanur":[11.0640,78.1410],"Mudukulathur":[9.3420,78.5160],"Musiri":[10.9530,78.4480],"Nanguneri":[8.4860,77.6610],"Natham":[10.2280,78.2340],
+  "Needamangalam":[10.7790,79.4060],"Nellikuppam":[11.7660,79.6830],"Nilakkottai":[10.1650,77.8570],"Omalur":[11.7410,78.0460],"Orathanadu":[10.6250,79.2470],
+  "Ottapidaram":[8.9020,78.0180],"Padmanabhapuram":[8.2480,77.3260],"Palacode":[12.2990,78.0740],"Palayamkottai":[8.7100,77.7400],"Palladam":[10.9930,77.2870],
+  "Pallipalayam":[11.3560,77.7480],"Papanasam":[10.9270,79.2770],"Paramathi Velur":[11.0840,78.0050],"Parangipettai":[11.4950,79.7630],"Pennagaram":[12.1330,77.8830],
+  "Pernambut":[12.9340,78.7190],"Peravurani":[10.3110,79.2050],"Perundurai":[11.2750,77.5860],"Polur":[12.5070,79.1260],"Ponneri":[13.3330,80.1930],
+  "Poonamallee":[13.0470,80.0940],"Pugalur":[10.8380,78.0070],"Puliyankudi":[9.1760,77.3940],"Punjai Puliampatti":[11.3740,77.1850],"Radhapuram":[8.2730,77.7020],
+  "Rasipuram":[11.4610,78.1800],"Sathankulam":[8.4420,77.9160],"Sathyamangalam":[11.5050,77.2410],"Sattur":[9.3570,77.9210],"Sengottai":[8.9760,77.2530],
+  "Senthamangalam":[11.3450,78.2490],"Sholinghur":[13.1120,79.4230],"Singampunari":[10.1890,78.4630],"Srimushnam":[11.3960,79.4060],"Sriperumbudur":[12.9680,79.9440],
+  "Srivilliputhur":[9.5120,77.6330],"Sulur":[11.0330,77.1250],"Surandai":[8.9750,77.4160],"Tharamangalam":[11.6980,77.9680],"Thirukkuvalai":[10.6540,79.7760],
+  "Thirumangalam":[9.8240,77.9910],"Thiruthani":[13.1750,79.6130],"Thiruthuraipoondi":[10.5330,79.6330],"Thiruvaiyaru":[10.8810,79.1020],"Thiruvidaimaruthur":[11.0070,79.4540],
+  "Thisayanvilai":[8.3380,77.8660],"Thittakudi":[11.3840,79.1240],"Thuraiyur":[11.1430,78.6600],"Thuvakudi":[10.7530,78.7950],"Udumalaipettai":[10.5830,77.2480],
+  "Uthamapalayam":[9.8080,77.3260],"Uthukottai":[13.3370,79.9080],"Usilampatti":[9.9690,77.7910],"Vadalur":[11.5530,79.5550],"Vadipatti":[10.0950,77.9540],
+  "Valangaiman":[10.8860,79.3830],"Valparai":[10.3260,76.9550],"Vandavasi":[12.5070,79.6070],"Vedaranyam":[10.3730,79.8520],"Vellakoil":[10.9550,77.7170],
+  "Vikramasingapuram":[8.6850,77.3610],"Viralimalai":[10.5940,78.6980],"Walajapet":[12.9270,79.3640]
 };
 
 const haversineKm=(c1,c2)=>{
@@ -806,13 +836,13 @@ const tariffData={
   oneway:[
     {key:"sedan",title:"SEDAN",models:"Swift, Aura, Tigor, Zest",img:"/images/sedan.png",rawImg:RAW_IMG_BASE+"sedan.png",rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"BOOK SEDAN →"},
     {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"/images/etios.png",rawImg:RAW_IMG_BASE+"etios.png",rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Ertiga, Rumania, Xylo",img:"/images/innova.png",rawImg:RAW_IMG_BASE+"innova.png",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
+    {key:"suv",title:"SUV",models:"Innova, Ertiga, Rumion, Xylo",img:"/images/innova.png",rawImg:RAW_IMG_BASE+"innova.png",rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
     {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"/images/crysta.png",rawImg:RAW_IMG_BASE+"crysta.png",rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK CRYSTA →"}
   ],
   round:[
     {key:"sedan",title:"SEDAN",models:"Swift, Aura, Tigor, Zest",img:"/images/sedan.png",rawImg:RAW_IMG_BASE+"sedan.png",rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"BOOK SEDAN →"},
     {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"/images/etios.png",rawImg:RAW_IMG_BASE+"etios.png",rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Ertiga, Rumania, Xylo",img:"/images/innova.png",rawImg:RAW_IMG_BASE+"innova.png",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
+    {key:"suv",title:"SUV",models:"Innova, Ertiga, Rumion, Xylo",img:"/images/innova.png",rawImg:RAW_IMG_BASE+"innova.png",rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
     {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"/images/crysta.png",rawImg:RAW_IMG_BASE+"crysta.png",rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK CRYSTA →"}
   ]
 };
@@ -1022,6 +1052,19 @@ $("bookingForm").addEventListener("submit",e=>{
   });
 });
 $("btnNewBooking").addEventListener("click",showFormWrap);
+
+const posterImg=$("offerPosterImg");
+const posterSlot=$("offerPosterSlot");
+if(posterImg&&posterSlot){
+  posterImg.addEventListener("error",()=>{
+    if(!posterImg.dataset.rawTried&&posterImg.dataset.raw){
+      posterImg.dataset.rawTried="1";
+      posterImg.src=posterImg.dataset.raw;
+      return;
+    }
+    posterSlot.innerHTML="<p style='padding:16px;color:#b91c1c;font-weight:700'>Poster image not found at /images/poster.png</p>";
+  });
+}
 
 const closeOffer=()=>$("offerModal").classList.add("hidden");
 $("floatingOfferBtn").addEventListener("click",()=>$("offerModal").classList.remove("hidden"));
