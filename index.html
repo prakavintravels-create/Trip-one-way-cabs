@@ -180,9 +180,9 @@ input:focus,select:focus{border-color:var(--gold2);background:#fff;outline:none}
   font-size:12px;font-weight:900;letter-spacing:.3px;cursor:pointer;
   box-shadow:0 4px 14px rgba(251,191,36,.35);
 }
-h1{font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.12;margin-bottom:8px;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.75)}
+h1{font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.12;margin-bottom:8px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 h1 span{color:var(--gold)}
-.hero-copy{color:#f1f5f9;font-size:14.5px;margin-bottom:12px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.hero-copy{color:#f1f5f9;font-size:14.5px;margin-bottom:12px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 
 .highlights-icons{
   display:grid;
@@ -223,7 +223,7 @@ h1 span{color:var(--gold)}
   position:absolute;left:12px;right:12px;bottom:18px;
   max-width:1200px;margin:0 auto;text-align:center;z-index:2;
 }
-.popular-routes-title{font-size:13px;font-weight:900;color:#fff;margin-bottom:6px;display:inline-flex;align-items:center;gap:10px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.popular-routes-title{font-size:13px;font-weight:900;color:#fff;margin-bottom:6px;display:inline-flex;align-items:center;gap:10px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 .popular-routes-title::before,.popular-routes-title::after{content:"";width:32px;height:2px;background:var(--gold);border-radius:999px}
 .popular-routes-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .route-chip{
@@ -398,7 +398,14 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
 @media(max-width:1100px){.navlinks{display:none}.mobile-subnav{display:flex}}
 @media(max-width:960px){.tariffs{grid-template-columns:repeat(2,minmax(0,1fr))}.reviews-track{grid-auto-columns:calc((100% - 16px) / 2)}}
 @media(max-width:768px){
-  .hero{padding:14px 12px 116px}.booking-section{padding:18px 12px 132px}.booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
+  .hero{
+    background:
+      linear-gradient(180deg,rgba(4,10,28,.36) 0%,rgba(4,10,28,.14) 55%,rgba(4,10,28,.62) 100%),
+      var(--hero-bg,#071029) 76% center / cover no-repeat;
+    padding:14px 12px 116px;
+  }
+  .booking-section{padding:18px 12px 148px;}
+  .booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
   .city-row .swap-btn{margin-bottom:8px}.route-preview{padding:7px 10px;margin-bottom:8px;font-size:12px}
   .veh-cards{margin-bottom:8px}.btn-book-now{padding:12px;font-size:14px}.note{margin-top:6px;font-size:11.5px}
   .reviews-track{grid-auto-columns:100%}.expert-banner{flex-direction:column;align-items:stretch;text-align:center;padding:18px 16px}
@@ -406,7 +413,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
   .floatbar{left:10px;right:10px;bottom:12px;transform:none;width:auto;justify-content:space-between;padding:6px 10px;gap:8px;z-index:45}
   .floatbar a{width:46px;height:46px}.floatbar a svg{width:21px;height:21px}
   .tawk-launcher{
-    right:10px;bottom:76px;width:auto;height:auto;
+    right:10px;bottom:84px;width:auto;height:auto;
     padding:5px 11px 5px 5px;border-radius:999px;gap:6px;z-index:46;
   }
   .tawk-launcher::after{display:none}
@@ -415,7 +422,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
   .tawk-blink-dot{width:7px;height:7px}
   .tawk-launcher-arrow{font-size:12px}
   .tawk-unread{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;font-size:11px;border:2px solid #071029}
-  .back-to-top{bottom:132px;right:12px}
+  .back-to-top{bottom:140px;right:12px}
 }
 @media(max-width:640px){
   .nav{padding:8px 12px}.brand{gap:9px}.brand-wing-logo{width:46px;height:32px}.brand-title{font-size:13px}.nav-call{padding:7px 11px;font-size:12.5px}
