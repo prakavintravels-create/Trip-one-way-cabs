@@ -86,25 +86,27 @@ header{position:sticky;top:0;z-index:30;background:#071029;border-bottom:2px sol
 .mobile-subnav a{color:#e2e8f0;text-decoration:none;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
 
 .hero{
-  background:
-    radial-gradient(circle at 18% 18%,rgba(251,191,36,.16) 0%,transparent 38%),
-    radial-gradient(circle at 86% 14%,rgba(56,189,248,.20) 0%,transparent 46%),
-    linear-gradient(155deg,rgba(7,16,41,.82) 0%,rgba(7,16,41,.70) 55%,rgba(3,7,18,.88) 100%),
-    var(--hero-bg,linear-gradient(155deg,#0b1b42 0%,#071029 55%,#030712 100%));
-  background-position:center;
-  background-size:cover;
-  background-repeat:no-repeat;
+  background:var(--hero-bg,#071029) center/cover no-repeat;
   color:#fff;padding:22px 14px 44px
 }
 .hero-stack{max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:16px}
-.hero-content{order:1;text-align:left;padding:4px 2px 0;min-width:0}
-.booking{order:2;background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1.5px solid rgba(251,191,36,.65);min-width:0;width:100%}
+.hero-content{text-align:left;padding:4px 2px 0;min-width:0}
+.booking{background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1.5px solid rgba(251,191,36,.65);min-width:0;width:100%}
 
 @media(min-width:961px){
   .hero{padding:44px 24px 52px}
-  .hero-stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:40px;align-items:center}
-  .hero-content{order:1;padding:0}
-  .booking{order:2}
+  .hero-stack{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
+    grid-template-areas:
+      "content booking"
+      "cta booking";
+    gap:24px 40px;
+    align-items:start;
+  }
+  .hero-content{grid-area:content;padding:0}
+  .booking{grid-area:booking}
+  .hero-cta-block{grid-area:cta}
 }
 
 .trip-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#f1f5f9;border-bottom:1px solid var(--line)}
@@ -163,9 +165,9 @@ input:focus,select:focus{border-color:var(--gold2);background:#fff;outline:none}
   font-size:12px;font-weight:900;letter-spacing:.3px;cursor:pointer;
   box-shadow:0 4px 14px rgba(251,191,36,.35);
 }
-h1{font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.12;margin-bottom:8px;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.55)}
+h1{font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.12;margin-bottom:8px;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.75)}
 h1 span{color:var(--gold)}
-.hero-copy{color:#e2e8f0;font-size:14.5px;margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.hero-copy{color:#f1f5f9;font-size:14.5px;margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
 
 .highlights-icons{
   display:grid;
@@ -174,7 +176,6 @@ h1 span{color:var(--gold)}
   border:1.5px solid rgba(251,191,36,.52);
   border-radius:16px;
   padding:12px 4px;
-  margin-bottom:14px;
   gap:0;
   box-shadow:0 8px 22px rgba(0,0,0,.38);
 }
@@ -200,8 +201,8 @@ h1 span{color:var(--gold)}
 .hero-call-bar{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:linear-gradient(145deg,#fef08a,#fbbf24 52%,#d97706);color:var(--navy);border-radius:14px;text-decoration:none;font-weight:900;font-size:14.5px;white-space:nowrap;padding:0 10px}
 .btn-book-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:rgba(9,19,49,.95);color:var(--accent-mint);border:1.5px solid var(--accent);border-radius:14px;text-decoration:none;font-weight:900;white-space:nowrap;padding:0 10px}
 
-.popular-routes-wrap{max-width:1200px;margin:14px auto 0;text-align:center}
-.popular-routes-title{font-size:15px;font-weight:900;color:#fff;margin-bottom:10px;display:inline-flex;align-items:center;gap:10px}
+.popular-routes-wrap{max-width:1200px;margin:18px auto 0;text-align:center}
+.popular-routes-title{font-size:15px;font-weight:900;color:#fff;margin-bottom:10px;display:inline-flex;align-items:center;gap:10px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
 .popular-routes-title::before,.popular-routes-title::after{content:"";width:36px;height:2px;background:var(--gold);border-radius:999px}
 .popular-routes-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .route-chip{
@@ -515,11 +516,6 @@ function gtag_report_conversion(url, extraParams) {
           <span>Zero Return<br>Fare</span>
         </div>
       </div>
-
-      <div class="hero-cta-block">
-        <a class="hero-call-bar" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'hero_call'})">Call +91 9585951177</a>
-        <a class="btn-book-pill" href="#book">BOOK NOW →</a>
-      </div>
     </div>
 
     <div class="booking" id="book">
@@ -578,6 +574,11 @@ function gtag_report_conversion(url, extraParams) {
           <button type="button" id="btnNewBooking" class="btn" style="width:100%;border:1px solid #cbd5e1;background:#fff;color:var(--navy)">Book Another Trip</button>
         </div>
       </div>
+    </div>
+
+    <div class="hero-cta-block">
+      <a class="hero-call-bar" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'hero_call'})">Call +91 9585951177</a>
+      <a class="btn-book-pill" href="#book">BOOK NOW →</a>
     </div>
   </div>
 
