@@ -90,13 +90,13 @@ header{position:sticky;top:0;z-index:30;background:#071029;border-bottom:2px sol
   background:
     linear-gradient(90deg,rgba(4,10,28,.72) 0%,rgba(4,10,28,.38) 52%,rgba(4,10,28,.18) 100%),
     var(--hero-bg,#071029) center/cover no-repeat;
-  color:#fff;padding:22px 16px 88px;
+  color:#fff;padding:22px 16px 36px;
 }
 .hero-stack{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .hero-content{text-align:left;padding:4px 2px 0;min-width:0}
 
 @media(min-width:961px){
-  .hero{padding:38px 24px 96px;}
+  .hero{padding:38px 24px 48px;}
   .hero-stack{
     display:grid;
     grid-template-columns:minmax(0,1fr);
@@ -219,19 +219,27 @@ h1 span{color:var(--gold)}
 .hero-call-bar{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;background:linear-gradient(145deg,#fef08a,#fbbf24 52%,#d97706);color:var(--navy);border-radius:14px;text-decoration:none;font-weight:900;font-size:14px;white-space:nowrap;padding:0 10px}
 .btn-book-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:rgba(9,19,49,.95);color:var(--accent-mint);border:1.5px solid var(--accent);border-radius:14px;text-decoration:none;font-weight:900;font-size:14px;white-space:nowrap;padding:0 10px}
 
-.popular-routes-wrap{
-  position:absolute;left:12px;right:12px;bottom:18px;
-  max-width:1200px;margin:0 auto;text-align:center;z-index:2;
+.popular-routes-section{
+  background:linear-gradient(135deg,#071029 0%,#0e1d44 100%);
+  border-top:2px solid rgba(251,191,36,.45);
+  border-bottom:2px solid rgba(251,191,36,.45);
+  padding:24px 20px;
 }
-.popular-routes-title{font-size:13px;font-weight:900;color:#fff;margin-bottom:6px;display:inline-flex;align-items:center;gap:10px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
-.popular-routes-title::before,.popular-routes-title::after{content:"";width:32px;height:2px;background:var(--gold);border-radius:999px}
-.popular-routes-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.popular-routes-wrap{max-width:1200px;margin:0 auto;text-align:center;}
+.popular-routes-title{
+  font-size:15px;font-weight:900;color:#fff;margin-bottom:10px;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.popular-routes-title::before,.popular-routes-title::after{
+  content:"";width:34px;height:2px;background:var(--gold);border-radius:999px;
+}
+.popular-routes-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
 .route-chip{
-  background:rgba(7,16,41,.88);color:#fff;border:1.5px solid var(--gold);
-  border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;
-  transition:transform .12s,background .12s
+  background:rgba(7,16,41,.92);color:#fff;border:1.5px solid var(--gold);
+  border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;
+  cursor:pointer;white-space:nowrap;transition:transform .12s,background .12s;
 }
-.route-chip:hover{background:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.route-chip:hover{background:var(--gold);color:var(--navy);transform:translateY(-1px);}
 
 section{padding:44px 20px}
 .container{max-width:1200px;margin:auto}
@@ -260,8 +268,27 @@ section{padding:44px 20px}
   padding:4px 10px;font-size:13px;font-weight:900;color:var(--gold);white-space:nowrap;line-height:1
 }
 
-.tariff-art{background:#f1f5f9;padding:10px;height:136px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.tariff-art img{width:100%;max-width:220px;height:116px;object-fit:contain;object-position:center;border-radius:8px;display:block}
+.tariff-art{
+  background:radial-gradient(circle at 50% 65%,#ffffff 0%,#eef3fa 100%);
+  padding:12px;
+  height:144px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.tariff-art img{
+  width:216px;
+  max-width:100%;
+  height:118px;
+  object-fit:contain;
+  object-position:center;
+  border-radius:8px;
+  display:block;
+  filter:drop-shadow(0 6px 10px rgba(7,16,41,.14));
+}
 
 .tariff-body{padding:12px 14px 14px;display:flex;flex-direction:column;flex-grow:1}
 .tariff-rows{list-style:none;font-size:12.5px;margin-bottom:12px;flex-grow:1}
@@ -402,7 +429,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
     background:
       linear-gradient(180deg,rgba(4,10,28,.36) 0%,rgba(4,10,28,.14) 55%,rgba(4,10,28,.62) 100%),
       var(--hero-bg,#071029) 76% center / cover no-repeat;
-    padding:14px 12px 116px;
+    padding:16px 12px 26px;
   }
   .booking-section{padding:18px 12px 148px;}
   .booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
@@ -431,7 +458,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
   .hi-icon{width:22px;height:22px}.hi-icon svg{width:17px;height:17px}
   .hi-rupee{width:20px;height:20px;font-size:11.5px}
   .hero-cta-block{max-width:100%}
-  .route-chip{padding:4px 9px;font-size:10.5px}
+  .route-chip{padding:5px 11px;font-size:11px}
   .tariffs{grid-template-columns:1fr}.city-row{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:6px}
   .swap-btn{height:34px;width:34px}.city-row input{padding:9px 8px;font-size:12.5px}
   .form-row,.veh-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -570,16 +597,6 @@ function gtag_report_conversion(url, extraParams) {
       <a class="btn-book-pill" href="#book">BOOK NOW →</a>
     </div>
   </div>
-
-  <div class="popular-routes-wrap">
-    <div class="popular-routes-title">Our Popular Routes</div>
-    <div class="popular-routes-list" id="popularRoutes">
-      <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Chennai">📍 Trichy → Chennai</button>
-      <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Madurai">📍 Trichy → Madurai</button>
-      <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Coimbatore">📍 Trichy → Coimbatore</button>
-      <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru">📍 Trichy → Bengaluru</button>
-    </div>
-  </div>
 </section>
 
 <section class="booking-section" aria-label="Book your cab">
@@ -668,6 +685,20 @@ function gtag_report_conversion(url, extraParams) {
     </a>
   </div>
 </div></section>
+
+<section class="popular-routes-section" aria-label="Popular cab routes">
+  <div class="container">
+    <div class="popular-routes-wrap">
+      <div class="popular-routes-title">Our Popular Routes</div>
+      <div class="popular-routes-list" id="popularRoutes">
+        <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Chennai">📍 Trichy → Chennai</button>
+        <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Madurai">📍 Trichy → Madurai</button>
+        <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Coimbatore">📍 Trichy → Coimbatore</button>
+        <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru">📍 Trichy → Bengaluru</button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="reviews-section" id="reviews"><div class="container">
   <div class="section-head">
