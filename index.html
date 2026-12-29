@@ -270,8 +270,8 @@ section{padding:44px 20px}
 
 .tariff-art{
   background:radial-gradient(circle at 50% 65%,#ffffff 0%,#eef3fa 100%);
-  padding:12px;
-  height:144px;
+  padding:10px;
+  height:140px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -280,9 +280,9 @@ section{padding:44px 20px}
   overflow:hidden;
 }
 .tariff-art img{
-  width:216px;
+  width:210px;
+  height:116px;
   max-width:100%;
-  height:118px;
   object-fit:contain;
   object-position:center;
   border-radius:8px;
@@ -453,10 +453,28 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
 }
 @media(max-width:640px){
   .nav{padding:8px 12px}.brand{gap:9px}.brand-wing-logo{width:46px;height:32px}.brand-title{font-size:13px}.nav-call{padding:7px 11px;font-size:12.5px}
-  .highlights-icons{width:100%;max-width:340px;padding:6px 2px}
-  .hi-item{padding:2px 4px;font-size:9.5px}
-  .hi-icon{width:22px;height:22px}.hi-icon svg{width:17px;height:17px}
-  .hi-rupee{width:20px;height:20px;font-size:11.5px}
+  .highlights-icons{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:fit-content;
+    max-width:210px;
+    padding:5px 4px;
+    gap:4px 2px;
+    margin:0 0 10px 0;
+  }
+  .hi-item{
+    flex-direction:row;
+    justify-content:flex-start;
+    text-align:left;
+    gap:5px;
+    padding:2px 6px;
+    font-size:9px;
+    line-height:1.15;
+  }
+  .hi-item::after{display:none;}
+  .hi-icon{width:18px;height:18px;}
+  .hi-icon svg{width:15px;height:15px;}
+  .hi-rupee{width:17px;height:17px;font-size:10px;}
   .hero-cta-block{max-width:100%}
   .route-chip{padding:5px 11px;font-size:11px}
   .tariffs{grid-template-columns:1fr}.city-row{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:6px}
