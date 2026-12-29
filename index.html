@@ -91,22 +91,30 @@ header{position:sticky;top:0;z-index:30;background:#071029;border-bottom:2px sol
 }
 .hero-stack{max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:16px}
 .hero-content{text-align:left;padding:4px 2px 0;min-width:0}
-.booking{background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1.5px solid rgba(251,191,36,.65);min-width:0;width:100%}
 
 @media(min-width:961px){
   .hero{padding:44px 24px 52px}
   .hero-stack{
     display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
+    grid-template-columns:minmax(0,1fr);
     grid-template-areas:
-      "content booking"
-      "cta booking";
-    gap:24px 40px;
+      "content"
+      "cta";
+    gap:20px;
     align-items:start;
   }
   .hero-content{grid-area:content;padding:0}
-  .booking{grid-area:booking}
-  .hero-cta-block{grid-area:cta}
+  .hero-cta-block{grid-area:cta;max-width:520px}
+}
+
+.booking-section{
+  background:linear-gradient(180deg,#071029 0%,#0e1d44 55%,var(--surface) 55%,var(--surface) 100%);
+  padding:24px 16px 34px;
+}
+.booking{
+  max-width:780px;margin:0 auto;
+  background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;
+  box-shadow:var(--shadow-lg);border:1.5px solid rgba(251,191,36,.65);min-width:0;width:100%
 }
 
 .trip-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#f1f5f9;border-bottom:1px solid var(--line)}
@@ -370,7 +378,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
 @media(max-width:1100px){.navlinks{display:none}.mobile-subnav{display:flex}}
 @media(max-width:960px){.tariffs{grid-template-columns:repeat(2,minmax(0,1fr))}.reviews-track{grid-auto-columns:calc((100% - 16px) / 2)}}
 @media(max-width:768px){
-  .hero{padding:14px 12px 92px}.booking{margin-bottom:10px}.booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
+  .hero{padding:14px 12px 32px}.booking-section{padding:18px 12px 28px}.booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
   .city-row .swap-btn{margin-bottom:8px}.route-preview{padding:7px 10px;margin-bottom:8px;font-size:12px}
   .veh-cards{margin-bottom:8px}.btn-book-now{padding:12px;font-size:14px}.note{margin-top:6px;font-size:11.5px}
   .reviews-track{grid-auto-columns:100%}.expert-banner{flex-direction:column;align-items:stretch;text-align:center;padding:18px 16px}
@@ -518,64 +526,6 @@ function gtag_report_conversion(url, extraParams) {
       </div>
     </div>
 
-    <div class="booking" id="book">
-      <div class="trip-toggle" id="tripToggle">
-        <button type="button" id="btnOneWay" class="active">🚕 One Way</button>
-        <button type="button" id="btnTwoWay">⇄ Round Trip</button>
-      </div>
-      <div class="booking-body" id="bookingBody">
-        <div id="bookingFormWrap">
-          <form id="bookingForm">
-            <input type="hidden" id="tripType" value="One-Way Drop">
-            <input type="hidden" id="cabKey" value="sedan">
-            <input type="hidden" id="cabType" value="SEDAN (Swift, Aura, Tigor, Zest)">
-            <div class="section-kicker">Where are you going?</div>
-            <div class="city-row">
-              <div class="field"><label for="pickup">Pickup location *</label><input id="pickup" name="pickup" type="text" list="cityList" autocomplete="off" placeholder="Type pickup city" required></div>
-              <button type="button" id="btnSwapCities" class="swap-btn" aria-label="Swap cities">⇅</button>
-              <div class="field"><label for="drop">Drop location *</label><input id="drop" name="drop" type="text" list="cityList" autocomplete="off" placeholder="Type drop city" required></div>
-            </div>
-            <datalist id="cityList"></datalist>
-            <div id="routePreview" class="route-preview hidden"><span id="routePreviewText"></span><span id="routePreviewNote">Zero Return Fare</span></div>
-            <div class="form-row">
-              <div class="field"><label for="date">Pickup date *</label><input id="date" type="date" required></div>
-              <div class="field">
-                <label for="timeHour">Pickup time *</label>
-                <div class="ampm-row">
-                  <select id="timeHour"><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option></select>
-                  <select id="timeMinute"><option>00</option><option>15</option><option>30</option><option>45</option></select>
-                  <select id="timePeriod"><option>AM</option><option>PM</option></select>
-                </div>
-              </div>
-            </div>
-            <div class="field hidden" id="returnDateWrap"><label for="returnDate">Return date *</label><input id="returnDate" type="date"></div>
-
-            <button type="button" class="veh-toggle-btn" id="btnToggleVehCards" aria-expanded="false" aria-controls="bookingVehCards">
-              <span id="selectedVehSummary">SEDAN · Swift, Aura, Tigor, Zest</span>
-              <span class="veh-toggle-right">
-                <span class="veh-toggle-pill" id="selectedVehRatePill">₹15/km</span>
-                <span class="veh-toggle-arrow" id="vehToggleArrow">▼</span>
-              </span>
-            </button>
-            <div class="veh-cards hidden" id="bookingVehCards"></div>
-
-            <div class="form-row">
-              <div class="field"><label for="customerName">Your name</label><input id="customerName" type="text" placeholder="Optional"></div>
-              <div class="field"><label for="phone">Mobile number *</label><div class="phone-group"><span class="phone-prefix">+91</span><input id="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="9876543210"></div></div>
-            </div>
-            <div id="bookingError" class="error-msg hidden"></div>
-            <button class="btn btn-book-now" type="submit">📅 BOOK NOW →</button>
-            <p class="note">Includes driver bata. Pay directly to driver. Toll, permit &amp; parking extra.</p>
-          </form>
-        </div>
-        <div id="bookingConfirm" class="confirm-box hidden">
-          <h3>Booking Request Ready</h3>
-          <div id="confirmSummary"></div>
-          <button type="button" id="btnNewBooking" class="btn" style="width:100%;border:1px solid #cbd5e1;background:#fff;color:var(--navy)">Book Another Trip</button>
-        </div>
-      </div>
-    </div>
-
     <div class="hero-cta-block">
       <a class="hero-call-bar" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'hero_call'})">Call +91 9585951177</a>
       <a class="btn-book-pill" href="#book">BOOK NOW →</a>
@@ -589,6 +539,66 @@ function gtag_report_conversion(url, extraParams) {
       <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Madurai">📍 Trichy → Madurai</button>
       <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Coimbatore">📍 Trichy → Coimbatore</button>
       <button type="button" class="route-chip" data-from="Tiruchirappalli (Trichy)" data-to="Bengaluru">📍 Trichy → Bengaluru</button>
+    </div>
+  </div>
+</section>
+
+<section class="booking-section" aria-label="Book your cab">
+  <div class="booking" id="book">
+    <div class="trip-toggle" id="tripToggle">
+      <button type="button" id="btnOneWay" class="active">🚕 One Way</button>
+      <button type="button" id="btnTwoWay">⇄ Round Trip</button>
+    </div>
+    <div class="booking-body" id="bookingBody">
+      <div id="bookingFormWrap">
+        <form id="bookingForm">
+          <input type="hidden" id="tripType" value="One-Way Drop">
+          <input type="hidden" id="cabKey" value="sedan">
+          <input type="hidden" id="cabType" value="SEDAN (Swift, Aura, Tigor, Zest)">
+          <div class="section-kicker">Where are you going?</div>
+          <div class="city-row">
+            <div class="field"><label for="pickup">Pickup location *</label><input id="pickup" name="pickup" type="text" list="cityList" autocomplete="off" placeholder="Type pickup city" required></div>
+            <button type="button" id="btnSwapCities" class="swap-btn" aria-label="Swap cities">⇅</button>
+            <div class="field"><label for="drop">Drop location *</label><input id="drop" name="drop" type="text" list="cityList" autocomplete="off" placeholder="Type drop city" required></div>
+          </div>
+          <datalist id="cityList"></datalist>
+          <div id="routePreview" class="route-preview hidden"><span id="routePreviewText"></span><span id="routePreviewNote">Zero Return Fare</span></div>
+          <div class="form-row">
+            <div class="field"><label for="date">Pickup date *</label><input id="date" type="date" required></div>
+            <div class="field">
+              <label for="timeHour">Pickup time *</label>
+              <div class="ampm-row">
+                <select id="timeHour"><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option></select>
+                <select id="timeMinute"><option>00</option><option>15</option><option>30</option><option>45</option></select>
+                <select id="timePeriod"><option>AM</option><option>PM</option></select>
+              </div>
+            </div>
+          </div>
+          <div class="field hidden" id="returnDateWrap"><label for="returnDate">Return date *</label><input id="returnDate" type="date"></div>
+
+          <button type="button" class="veh-toggle-btn" id="btnToggleVehCards" aria-expanded="false" aria-controls="bookingVehCards">
+            <span id="selectedVehSummary">SEDAN · Swift, Aura, Tigor, Zest</span>
+            <span class="veh-toggle-right">
+              <span class="veh-toggle-pill" id="selectedVehRatePill">₹15/km</span>
+              <span class="veh-toggle-arrow" id="vehToggleArrow">▼</span>
+            </span>
+          </button>
+          <div class="veh-cards hidden" id="bookingVehCards"></div>
+
+          <div class="form-row">
+            <div class="field"><label for="customerName">Your name</label><input id="customerName" type="text" placeholder="Optional"></div>
+            <div class="field"><label for="phone">Mobile number *</label><div class="phone-group"><span class="phone-prefix">+91</span><input id="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="9876543210"></div></div>
+          </div>
+          <div id="bookingError" class="error-msg hidden"></div>
+          <button class="btn btn-book-now" type="submit">📅 BOOK NOW →</button>
+          <p class="note">Includes driver bata. Pay directly to driver. Toll, permit &amp; parking extra.</p>
+        </form>
+      </div>
+      <div id="bookingConfirm" class="confirm-box hidden">
+        <h3>Booking Request Ready</h3>
+        <div id="confirmSummary"></div>
+        <button type="button" id="btnNewBooking" class="btn" style="width:100%;border:1px solid #cbd5e1;background:#fff;color:var(--navy)">Book Another Trip</button>
+      </div>
     </div>
   </div>
 </section>
