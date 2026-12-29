@@ -895,10 +895,10 @@ extraTnCities.forEach(c=>{if(!cities.includes(c))cities.push(c);});
 cities.sort((a,b)=>a.localeCompare(b));
 
 const kmMap={
-  "Chennai|Dindigul":430,"Dindigul|Coimbatore":155,"Palani|Dindigul":62,"Palani|Tiruchirappalli (Trichy)":165,
+  "Aruppukkottai|Chennai":505,"Chennai|Dindigul":430,"Dindigul|Coimbatore":155,"Palani|Dindigul":62,"Palani|Tiruchirappalli (Trichy)":165,
   "Palani|Madurai":115,"Palani|Coimbatore":110,"Vedasandur|Tiruchirappalli (Trichy)":105,"Vedasandur|Dindigul":22,
   "Vedasandur|Chennai":410,"Vedasandur|Madurai":85,"Vedasandur|Coimbatore":145,"Chennai|Madurai":460,
-  "Chennai|Coimbatore":510,"Chennai|Tiruchirappalli (Trichy)":330,"Chennai|Salem":345,"Chennai|Kanyakumari":700,
+  "Chennai|Coimbatore":510,"Chennai|Tiruchirappalli (Trichy)":330,"Chennai|Salem":342,"Chennai|Kanyakumari":710,
   "Chennai|Vellore":140,"Tiruchirappalli (Trichy)|Madurai":135,"Tiruchirappalli (Trichy)|Coimbatore":217,
   "Tiruchirappalli (Trichy)|Salem":140,"Tiruchirappalli (Trichy)|Thanjavur":60,"Tiruchirappalli (Trichy)|Dindigul":100,
   "Tiruchirappalli (Trichy)|Rameswaram":230,"Madurai|Rameswaram":173,"Madurai|Kodaikanal":115,"Madurai|Coimbatore":215,
@@ -909,7 +909,7 @@ const kmMap={
   "Coimbatore|Thrissur":115,"Coimbatore|Kozhikode":195,"Coimbatore|Palakkad":55,"Coimbatore|Munnar":160,
   "Madurai|Kochi":265,"Madurai|Thiruvananthapuram":265,"Tiruchirappalli (Trichy)|Kochi":335,
   "Tiruchirappalli (Trichy)|Thiruvananthapuram":390,"Bengaluru|Kochi":545,"Bengaluru|Kozhikode":355,
-  "Bengaluru|Mysuru":145,"Kanyakumari|Thiruvananthapuram":90,"Chennai|Bengaluru":350,
+  "Bengaluru|Mysuru":145,"Kanyakumari|Thiruvananthapuram":90,"Chennai|Bengaluru":348,
   "Tiruchirappalli (Trichy)|Bengaluru":340,"Madurai|Bengaluru":435,"Coimbatore|Bengaluru":365,
   "Salem|Bengaluru":200,"Hosur|Bengaluru":45,"Vellore|Bengaluru":215,"Bengaluru|Mangaluru":355,
   "Bengaluru|Hubballi":410,"Bengaluru|Udupi":405,"Bengaluru|Chikkamagaluru":245,"Mysuru|Ooty":125,
@@ -945,6 +945,55 @@ const cityCoords={
   "Tirupati":[13.6288,79.4192],"Vijayawada":[16.5062,80.6480],"Visakhapatnam":[17.6868,83.2185],"Nellore":[14.4426,79.9865],
   "Guntur":[16.3067,80.4365],"Kurnool":[15.8281,78.0373],"Rajahmundry":[17.0005,81.8040],"Anantapur":[14.6819,77.6006]
 };
+
+Object.assign(cityCoords,{
+  "Adirampattinam":[10.3357,79.3831],"Alangudi":[10.3636,78.9722],"Ambasamudram":[8.7089,77.4526],
+  "Annamalai Nagar":[11.3917,79.7139],"Aranthangi":[10.1714,78.9956],"Arcot":[12.9056,79.3192],
+  "Arni":[12.6699,79.2856],"Aruppukkottai":[9.5084,78.0961],"Attur":[11.5947,78.6003],
+  "Avadi":[13.1147,80.0982],"Ayakudi":[10.4533,77.5614],"Ayyalur":[10.4917,78.1833],
+  "Batlagundu":[10.1583,77.7606],"Bhavanisagar":[11.4714,77.1167],"Bodinayakkanur":[10.0106,77.3497],
+  "Boothalur":[10.7858,78.9667],"Chengam":[12.3133,78.7917],"Chetpet":[12.4633,79.3500],
+  "Cheyyar":[12.6606,79.5411],"Chinnalapatti":[10.2731,77.9219],"Chinnamanur":[9.8406,77.3811],
+  "Colachel":[8.1794,77.2561],"Cumbum":[9.7364,77.2836],"Devakottai":[9.9469,78.8211],
+  "Dharapuram":[10.7383,77.5322],"Edaganasalai":[11.6167,78.0000],"Edappadi":[11.5819,77.8389],
+  "Eral":[8.6333,78.0167],"Eriodu":[10.5833,78.0167],"Ettayapuram":[9.1469,77.9917],
+  "Gingee":[12.2533,79.4178],"Gudalur (Theni)":[9.6761,77.2547],"Gudalur (Nilgiris)":[11.5033,76.4917],
+  "Harur":[12.0542,78.4819],"Ilayankudi":[9.6283,78.6256],"Kadayanallur":[9.0764,77.3494],
+  "Kalakkad":[8.5142,77.5528],"Kalasapakkam":[12.4167,79.1000],"Kamuthi":[9.4069,78.3742],
+  "Kangeyam":[11.0061,77.5614],"Karamadai":[11.2422,76.9597],"Karumathampatti":[11.1167,77.1833],
+  "Katpadi":[12.9694,79.1378],"Kattumannarkoil":[11.2750,79.5556],"Kayathar":[8.9472,77.7708],
+  "Keelakarai":[9.2319,78.7831],"Kilpennathur":[12.2486,79.2300],"Kodavasal":[10.8750,79.5208],
+  "Kodumudi":[11.0769,77.8842],"Komarapalayam":[11.4417,77.7056],"Koothanallur":[10.7208,79.5264],
+  "Kotagiri":[11.4219,76.8619],"Kovilpatti":[9.1731,77.8689],"Kulathur":[10.4250,78.7000],
+  "Kulithalai":[10.9333,78.4167],"Kundrathur":[12.9978,80.0972],"Kuzhithurai":[8.3167,77.2167],
+  "Lalgudi":[10.8750,78.8167],"Maduranthakam":[12.5083,79.8850],"Manamadurai":[9.6961,78.4561],
+  "Manapparai":[10.6061,78.4239],"Maraimalai Nagar":[12.7931,80.0250],"Melur":[10.0319,78.3389],
+  "Melvisharam":[12.9278,79.2778],"Mohanur":[11.0597,78.1417],"Mudukulathur":[9.3383,78.5150],
+  "Musiri":[10.9533,78.4442],"Nanguneri":[8.4933,77.6561],"Natham":[10.2283,78.2342],
+  "Needamangalam":[10.7744,79.4194],"Nellikuppam":[11.7736,79.6750],"Nilakkottai":[10.1650,77.8550],
+  "Omalur":[11.7417,78.0417],"Orathanadu":[10.6250,79.2500],"Ottapidaram":[8.9022,78.0156],
+  "Padmanabhapuram":[8.2500,77.3267],"Palacode":[12.3017,78.0750],"Palayamkottai":[8.7139,77.7567],
+  "Palladam":[10.9917,77.2833],"Pallipalayam":[11.3583,77.7500],"Papanasam":[10.9283,79.2708],
+  "Paramathi Velur":[11.1167,78.0000],"Parangipettai":[11.4917,79.7583],"Pennagaram":[12.1319,77.8969],
+  "Pernambut":[12.9369,78.7167],"Peravurani":[10.2950,79.1900],"Perundurai":[11.2750,77.5833],
+  "Polur":[12.5125,79.1264],"Ponneri":[13.3372,80.1939],"Poonamallee":[13.0472,80.0945],
+  "Pugalur":[11.0667,77.9833],"Puliyankudi":[9.1764,77.3983],"Punjai Puliampatti":[11.3522,77.1714],
+  "Radhapuram":[8.2667,77.6833],"Rasipuram":[11.4608,78.1833],"Sathankulam":[8.4419,77.9119],
+  "Sathyamangalam":[11.5050,77.2383],"Sattur":[9.3547,77.9219],"Sengottai":[8.9733,77.2467],
+  "Senthamangalam":[11.3000,78.2333],"Sholinghur":[13.1167,79.4167],"Singampunari":[10.2000,78.4333],
+  "Srimushnam":[11.4000,79.4000],"Sriperumbudur":[12.9675,79.9417],"Srivilliputhur":[9.5125,77.6336],
+  "Sulur":[11.0289,77.1258],"Surandai":[8.9783,77.4200],"Tharamangalam":[11.6967,77.9717],
+  "Thirukkuvalai":[10.6750,79.7167],"Thirumangalam":[9.8222,77.9875],"Thiruthani":[13.1750,79.6117],
+  "Thiruthuraipoondi":[10.5283,79.6333],"Thiruvaiyaru":[10.8808,79.1042],"Thiruvidaimaruthur":[10.9964,79.4500],
+  "Thisayanvilai":[8.3389,77.8611],"Thittakudi":[11.4167,79.1167],"Thuraiyur":[11.1400,78.5950],
+  "Thuvakudi":[10.7492,78.8022],"Udumalaipettai":[10.5881,77.2478],"Uthamapalayam":[9.8056,77.3306],
+  "Uthukottai":[13.3375,79.9042],"Usilampatti":[9.9667,77.7833],"Vadalur":[11.5517,79.5467],
+  "Vadipatti":[10.0858,77.9617],"Valangaiman":[10.8867,79.3833],"Valparai":[10.3269,76.9511],
+  "Vandavasi":[12.5050,79.6050],"Vedaranyam":[10.3714,79.8506],"Vellakoil":[10.9333,77.7167],
+  "Vikramasingapuram":[8.7033,77.3267],"Viralimalai":[10.6019,78.5519],"Walajapet":[12.9275,79.3667]
+});
+
+const hillCities = new Set(["Ooty","Coonoor","Kotagiri","Kodaikanal","Munnar","Yercaud","Valparai","Wayanad","Chikkamagaluru","Gudalur (Nilgiris)"]);
 
 const haversineKm=(c1,c2)=>{
   const R=6371,toRad=d=>d*Math.PI/180;
@@ -1000,7 +1049,12 @@ const getEst=(rawP,rawD,trip,start,end)=>{
   const days=isRound?getDays(start,end):1;
   const knownKm=kmMap[`${p}|${d}`]||kmMap[`${d}|${p}`]||null;
   let baseKm=knownKm,approx=false;
-  if(!baseKm&&cityCoords[p]&&cityCoords[d]){baseKm=Math.max(20,Math.round((haversineKm(cityCoords[p],cityCoords[d])*1.18)/5)*5);approx=true;}
+  if(!baseKm&&cityCoords[p]&&cityCoords[d]){
+    const isHill=hillCities.has(p)||hillCities.has(d);
+    const factor=isHill?1.32:1.22;
+    baseKm=Math.max(20,Math.round((haversineKm(cityCoords[p],cityCoords[d])*factor)/5)*5);
+    approx=true;
+  }
   if(!baseKm){baseKm=150;approx=true;}
   const rawKm=isRound?baseKm*2:baseKm;
   const billed=Math.max(rawKm,car.minKm*days);
