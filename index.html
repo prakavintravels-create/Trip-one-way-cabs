@@ -88,9 +88,12 @@ header{position:sticky;top:0;z-index:30;background:#071029;border-bottom:2px sol
 .hero{
   background:
     radial-gradient(circle at 18% 18%,rgba(251,191,36,.16) 0%,transparent 38%),
-    radial-gradient(circle at 86% 14%,rgba(56,189,248,.22) 0%,transparent 46%),
-    linear-gradient(155deg,rgba(11,27,66,.92) 0%,rgba(7,16,41,.90) 55%,rgba(3,7,18,.96) 100%),
-    var(--hero-bg,url("/images/hero-mobile.jpg")) center/cover no-repeat;
+    radial-gradient(circle at 86% 14%,rgba(56,189,248,.20) 0%,transparent 46%),
+    linear-gradient(155deg,rgba(7,16,41,.82) 0%,rgba(7,16,41,.70) 55%,rgba(3,7,18,.88) 100%),
+    var(--hero-bg,linear-gradient(155deg,#0b1b42 0%,#071029 55%,#030712 100%));
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
   color:#fff;padding:22px 14px 44px
 }
 .hero-stack{max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:16px}
@@ -160,19 +163,38 @@ input:focus,select:focus{border-color:var(--gold2);background:#fff;outline:none}
   font-size:12px;font-weight:900;letter-spacing:.3px;cursor:pointer;
   box-shadow:0 4px 14px rgba(251,191,36,.35);
 }
-h1{font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.12;margin-bottom:8px;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+h1{font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.12;margin-bottom:8px;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.55)}
 h1 span{color:var(--gold)}
-.hero-copy{color:#e2e8f0;font-size:14.5px;margin-bottom:12px}
-.hero-discount-banner{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(7,16,41,.82);border:1.5px solid rgba(251,191,36,.75);
-  color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;margin-bottom:14px
-}
-.hero-discount-banner strong{color:var(--gold)}
+.hero-copy{color:#e2e8f0;font-size:14.5px;margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 
-.highlights-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(7,16,41,.78);border:1px solid rgba(251,191,36,.42);border-radius:16px;padding:12px 6px;margin-bottom:14px;gap:4px}
-.hi-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;font-size:11px;font-weight:700;color:#fff;min-width:0}
-.hi-ring{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(251,191,36,.12);color:var(--gold);display:grid;place-items:center;font-size:15px;font-weight:900}
+.highlights-icons{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  background:rgba(5,12,30,.88);
+  border:1.5px solid rgba(251,191,36,.52);
+  border-radius:16px;
+  padding:12px 4px;
+  margin-bottom:14px;
+  gap:0;
+  box-shadow:0 8px 22px rgba(0,0,0,.38);
+}
+.hi-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:6px;padding:2px 6px;font-size:11.5px;font-weight:700;
+  line-height:1.2;color:#f8fafc;min-width:0;position:relative;
+}
+.hi-item:not(:last-child)::after{
+  content:"";position:absolute;right:0;top:14%;height:72%;width:1px;
+  background:rgba(251,191,36,.35);
+}
+.hi-icon{width:30px;height:30px;display:grid;place-items:center;flex-shrink:0}
+.hi-icon svg{width:24px;height:24px;display:block}
+.hi-rupee{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(145deg,#fef08a,#f59e0b);
+  color:#071029;font-size:15px;font-weight:900;
+  display:grid;place-items:center;
+}
 
 .hero-cta-block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .hero-call-bar{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:linear-gradient(145deg,#fef08a,#fbbf24 52%,#d97706);color:var(--navy);border-radius:14px;text-decoration:none;font-weight:900;font-size:14.5px;white-space:nowrap;padding:0 10px}
@@ -183,7 +205,7 @@ h1 span{color:var(--gold)}
 .popular-routes-title::before,.popular-routes-title::after{content:"";width:36px;height:2px;background:var(--gold);border-radius:999px}
 .popular-routes-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .route-chip{
-  background:rgba(7,16,41,.86);color:#fff;border:1.5px solid var(--gold);
+  background:rgba(7,16,41,.88);color:#fff;border:1.5px solid var(--gold);
   border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;cursor:pointer;
   transition:transform .12s,background .12s
 }
@@ -309,20 +331,26 @@ body.tawk-chat-open iframe[title*="chat widget"],body.tawk-chat-open .tawk-min-c
 .tawk-launcher{
   position:fixed;right:12px;bottom:88px;z-index:40;display:inline-flex;align-items:center;gap:9px;
   padding:6px 14px 6px 6px;border-radius:999px;border:1.5px solid var(--gold);
-  background:linear-gradient(145deg,#0e1d44,#071029);color:#fff;box-shadow:0 10px 26px rgba(4,9,24,.55);
+  background:linear-gradient(145deg,#0e1d44,#071029);color:#fff;
+  box-shadow:0 10px 26px rgba(4,9,24,.55);
   cursor:pointer;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:.02em;
-  max-width:calc(100vw - 32px)
+  max-width:calc(100vw - 32px);
+  animation:tawkGlow 2s ease-in-out infinite;
 }
 .tawk-logo-svg{width:36px;height:28px;flex-shrink:0;display:block}
 .tawk-launcher-label{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.tawk-blink-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0}
-.tawk-blink-text{color:var(--gold-light)}
+.tawk-blink-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;flex-shrink:0;animation:tawkDotPulse 1.25s ease-in-out infinite}
+.tawk-blink-text{color:var(--gold-light);animation:tawkLabelBlink 1.35s ease-in-out infinite}
 .tawk-unread{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font-size:10.5px;font-weight:900}
 body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;pointer-events:none}
+@keyframes tawkDotPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,.85)}50%{transform:scale(1.22);box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+@keyframes tawkLabelBlink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes tawkGlow{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.55),0 10px 26px rgba(4,9,24,.55)}50%{box-shadow:0 0 0 8px rgba(251,191,36,0),0 10px 26px rgba(4,9,24,.55)}}
 @media(min-width:961px){
   .floatbar{display:none}
   .tawk-launcher{bottom:24px;right:24px;padding:7px 16px 7px 7px;font-size:12.5px}
 }
+@media(prefers-reduced-motion:reduce){.tawk-launcher,.tawk-blink-dot,.tawk-blink-text{animation:none!important}}
 
 .offer-modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,9,24,.78);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
 .offer-modal{position:relative;background:#fff;color:var(--ink);border-top:5px solid var(--gold);border-radius:20px;max-width:480px;width:100%;padding:18px;text-align:center;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(4,9,24,.45)}
@@ -455,13 +483,39 @@ function gtag_report_conversion(url, extraParams) {
       </div>
       <h1>Pay Only For One Way.<br>Travel With <span>Comfort.</span></h1>
       <p class="hero-copy">Tamil Nadu, Puducherry, Kerala, Karnataka &amp; Andhra Pradesh</p>
-      <div class="hero-discount-banner">✓ <strong>Flat ₹1/km</strong> discount on your bill</div>
-      <div class="highlights-icons">
-        <div class="hi-item"><span class="hi-ring" aria-hidden="true">🎧</span><span>24/7<br>Support</span></div>
-        <div class="hi-item"><span class="hi-ring" aria-hidden="true">📍</span><span>Doorstep<br>Pickups</span></div>
-        <div class="hi-item"><span class="hi-ring" aria-hidden="true">🛡️</span><span>Verified<br>Drivers</span></div>
-        <div class="hi-item"><span class="hi-ring" aria-hidden="true">₹</span><span>Zero Return<br>Fare</span></div>
+
+      <div class="highlights-icons" aria-label="Service highlights">
+        <div class="hi-item">
+          <span class="hi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            </svg>
+          </span>
+          <span>24/7<br>Support</span>
+        </div>
+        <div class="hi-item">
+          <span class="hi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#ef4444">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+          </span>
+          <span>Doorstep<br>Pickups</span>
+        </div>
+        <div class="hi-item">
+          <span class="hi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#22c55e">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.2 13.8L7.5 12.5l1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4-5.7 5.7z"/>
+            </svg>
+          </span>
+          <span>Verified<br>Drivers</span>
+        </div>
+        <div class="hi-item">
+          <span class="hi-icon" aria-hidden="true"><span class="hi-rupee">₹</span></span>
+          <span>Zero Return<br>Fare</span>
+        </div>
       </div>
+
       <div class="hero-cta-block">
         <a class="hero-call-bar" href="tel:+919585951177" onclick="return gtag_report_conversion(this.href,{contact_channel:'hero_call'})">Call +91 9585951177</a>
         <a class="btn-book-pill" href="#book">BOOK NOW →</a>
@@ -638,8 +692,8 @@ function gtag_report_conversion(url, extraParams) {
       <img
         class="offer-poster-img"
         id="offerPosterImg"
-        src="/images/poster.png"
-        data-candidates="/images/poster.jpg,https://raw.githubusercontent.com/prakavintravels-create/Trip-one-way-cabs/main/images/poster.png,https://raw.githubusercontent.com/prakavintravels-create/Trip-one-way-cabs/main/images/poster.jpg"
+        src="./images/poster.png"
+        data-candidates="./images/poster.jpg,https://raw.githubusercontent.com/prakavintravels-create/Trip-one-way-cabs/main/images/poster.png,https://raw.githubusercontent.com/prakavintravels-create/Trip-one-way-cabs/main/images/poster.jpg"
         alt="Trip One Way Cabs Rs 1/km Discount Offer and Rates"
       >
     </div>
@@ -701,26 +755,30 @@ function attachImageFallbacks(img, candidates, onExhausted){
   });
 }
 
-// Probe hero background image candidates without blocking layout
 (function initHeroBg(){
   const hero = document.querySelector(".hero");
   if(!hero) return;
   const candidates = [
-    "/images/hero-mobile.jpg",
-    "/images/hero-mobile.webp",
-    "/images/hero-mobile.png",
+    "./images/hero-mobile",
+    "./images/hero-mobile.jpg",
+    "./images/hero-mobile.png",
+    "./images/hero-mobile.webp",
+    RAW_IMG_BASE + "hero-mobile",
     RAW_IMG_BASE + "hero-mobile.jpg",
     RAW_IMG_BASE + "hero-mobile.png"
   ];
   let idx = 0;
-  const probe = new Image();
-  probe.onload = ()=>{
-    hero.style.setProperty("--hero-bg", `url("${probe.src}")`);
+  const tryNext = ()=>{
+    if(idx >= candidates.length) return;
+    const url = candidates[idx++];
+    const probe = new Image();
+    probe.onload = ()=>{
+      hero.style.setProperty("--hero-bg", `url("${url}")`);
+    };
+    probe.onerror = tryNext;
+    probe.src = url;
   };
-  probe.onerror = ()=>{
-    if(idx < candidates.length) probe.src = candidates[idx++];
-  };
-  probe.src = candidates[idx++];
+  tryNext();
 })();
 
 const cities=[
@@ -798,16 +856,16 @@ const haversineKm=(c1,c2)=>{
 
 const tariffData={
   oneway:[
-    {key:"sedan",title:"SEDAN",models:"Swift, Aura, Tigor, Zest",img:"/images/sedan.png",candidates:["/images/sedan.jpg",RAW_IMG_BASE+"sedan.png",RAW_IMG_BASE+"sedan.jpg"],rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"BOOK SEDAN →"},
-    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"/images/etios.png",candidates:["/images/etios.jpg",RAW_IMG_BASE+"etios.png",RAW_IMG_BASE+"etios.jpg"],rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Ertiga, Rumion, Xylo",img:"/images/innova.png",candidates:["/images/innova.jpg",RAW_IMG_BASE+"innova.png",RAW_IMG_BASE+"innova.jpg"],rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
-    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"/images/crysta.png",candidates:["/images/crysta.jpg",RAW_IMG_BASE+"crysta.png",RAW_IMG_BASE+"crysta.jpg"],rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK CRYSTA →"}
+    {key:"sedan",title:"SEDAN",models:"Swift, Aura, Tigor, Zest",img:"./images/sedan.png",candidates:["./images/sedan.jpg",RAW_IMG_BASE+"sedan.png",RAW_IMG_BASE+"sedan.jpg"],rate:15,minKm:130,minLabel:"130 km (One Way)",featured:true,cta:"BOOK SEDAN →"},
+    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"./images/etios.png",candidates:["./images/etios.jpg",RAW_IMG_BASE+"etios.png",RAW_IMG_BASE+"etios.jpg"],rate:16,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK LUXURY SEDAN →"},
+    {key:"suv",title:"SUV",models:"Innova, Ertiga, Rumion, Xylo",img:"./images/innova.png",candidates:["./images/innova.jpg",RAW_IMG_BASE+"innova.png",RAW_IMG_BASE+"innova.jpg"],rate:20,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK SUV →"},
+    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"./images/crysta.png",candidates:["./images/crysta.jpg",RAW_IMG_BASE+"crysta.png",RAW_IMG_BASE+"crysta.jpg"],rate:24,minKm:130,minLabel:"130 km (One Way)",featured:false,cta:"BOOK CRYSTA →"}
   ],
   round:[
-    {key:"sedan",title:"SEDAN",models:"Swift, Aura, Tigor, Zest",img:"/images/sedan.png",candidates:["/images/sedan.jpg",RAW_IMG_BASE+"sedan.png",RAW_IMG_BASE+"sedan.jpg"],rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"BOOK SEDAN →"},
-    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"/images/etios.png",candidates:["/images/etios.jpg",RAW_IMG_BASE+"etios.png",RAW_IMG_BASE+"etios.jpg"],rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK LUXURY SEDAN →"},
-    {key:"suv",title:"SUV",models:"Innova, Ertiga, Rumion, Xylo",img:"/images/innova.png",candidates:["/images/innova.jpg",RAW_IMG_BASE+"innova.png",RAW_IMG_BASE+"innova.jpg"],rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
-    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"/images/crysta.png",candidates:["/images/crysta.jpg",RAW_IMG_BASE+"crysta.png",RAW_IMG_BASE+"crysta.jpg"],rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK CRYSTA →"}
+    {key:"sedan",title:"SEDAN",models:"Swift, Aura, Tigor, Zest",img:"./images/sedan.png",candidates:["./images/sedan.jpg",RAW_IMG_BASE+"sedan.png",RAW_IMG_BASE+"sedan.jpg"],rate:13,minKm:250,minLabel:"250 km / day",featured:true,cta:"BOOK SEDAN →"},
+    {key:"etios",title:"LUXURY SEDAN",models:"Etios, Ciaz, Amaze",img:"./images/etios.png",candidates:["./images/etios.jpg",RAW_IMG_BASE+"etios.png",RAW_IMG_BASE+"etios.jpg"],rate:14,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK LUXURY SEDAN →"},
+    {key:"suv",title:"SUV",models:"Innova, Ertiga, Rumion, Xylo",img:"./images/innova.png",candidates:["./images/innova.jpg",RAW_IMG_BASE+"innova.png",RAW_IMG_BASE+"innova.jpg"],rate:19,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK SUV →"},
+    {key:"crysta",title:"CRYSTA",models:"Innova Crysta",img:"./images/crysta.png",candidates:["./images/crysta.jpg",RAW_IMG_BASE+"crysta.png",RAW_IMG_BASE+"crysta.jpg"],rate:23,minKm:250,minLabel:"250 km / day",featured:false,cta:"BOOK CRYSTA →"}
   ]
 };
 
