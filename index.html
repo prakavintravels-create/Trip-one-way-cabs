@@ -88,13 +88,13 @@ header{position:sticky;top:0;z-index:30;background:#071029;border-bottom:2px sol
 .hero{
   position:relative;
   background:var(--hero-bg,#071029) center/cover no-repeat;
-  color:#fff;padding:22px 14px 86px
+  color:#fff;padding:20px 14px 96px
 }
-.hero-stack{max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:16px}
+.hero-stack{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .hero-content{text-align:left;padding:4px 2px 0;min-width:0}
 
 @media(min-width:961px){
-  .hero{padding:44px 24px 108px}
+  .hero{padding:44px 24px 112px}
   .hero-stack{
     display:grid;
     grid-template-columns:minmax(0,1fr);
@@ -183,7 +183,7 @@ h1 span{color:var(--gold)}
   grid-template-columns:repeat(4,minmax(0,1fr));
   width:fit-content;
   max-width:100%;
-  margin:0 0 12px 0;
+  margin:0 0 10px 0;
   background:rgba(5,12,30,.88);
   border:1.5px solid rgba(251,191,36,.52);
   border-radius:12px;
@@ -209,20 +209,20 @@ h1 span{color:var(--gold)}
   display:grid;place-items:center;
 }
 
-.hero-cta-block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero-cta-block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px}
 .hero-call-bar{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;background:linear-gradient(145deg,#fef08a,#fbbf24 52%,#d97706);color:var(--navy);border-radius:14px;text-decoration:none;font-weight:900;font-size:14px;white-space:nowrap;padding:0 10px}
 .btn-book-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:rgba(9,19,49,.95);color:var(--accent-mint);border:1.5px solid var(--accent);border-radius:14px;text-decoration:none;font-weight:900;font-size:14px;white-space:nowrap;padding:0 10px}
 
 .popular-routes-wrap{
-  position:absolute;left:14px;right:14px;bottom:16px;
+  position:absolute;left:12px;right:12px;bottom:14px;
   max-width:1200px;margin:0 auto;text-align:center;z-index:2;
 }
-.popular-routes-title{font-size:13.5px;font-weight:900;color:#fff;margin-bottom:6px;display:inline-flex;align-items:center;gap:10px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.popular-routes-title{font-size:13px;font-weight:900;color:#fff;margin-bottom:6px;display:inline-flex;align-items:center;gap:10px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
 .popular-routes-title::before,.popular-routes-title::after{content:"";width:32px;height:2px;background:var(--gold);border-radius:999px}
-.popular-routes-list{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.popular-routes-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .route-chip{
   background:rgba(7,16,41,.88);color:#fff;border:1.5px solid var(--gold);
-  border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;cursor:pointer;
+  border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;
   transition:transform .12s,background .12s
 }
 .route-chip:hover{background:var(--gold);color:var(--navy);transform:translateY(-1px)}
@@ -254,8 +254,8 @@ section{padding:44px 20px}
   padding:4px 10px;font-size:13px;font-weight:900;color:var(--gold);white-space:nowrap;line-height:1
 }
 
-.tariff-art{background:#f1f5f9;padding:12px 10px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);position:relative;min-height:132px}
-.tariff-art img{width:100%;max-width:228px;height:112px;object-fit:contain;border-radius:8px;display:block}
+.tariff-art{background:#f1f5f9;padding:10px;height:136px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.tariff-art img{width:100%;max-width:220px;height:116px;object-fit:contain;object-position:center;border-radius:8px;display:block}
 
 .tariff-body{padding:12px 14px 14px;display:flex;flex-direction:column;flex-grow:1}
 .tariff-rows{list-style:none;font-size:12.5px;margin-bottom:12px;flex-grow:1}
@@ -345,28 +345,35 @@ iframe[title*="chat widget"],.tawk-min-container,[class*="tawk-bubble"]{display:
 body.tawk-chat-open iframe[title*="chat widget"],body.tawk-chat-open .tawk-min-container{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 
 .tawk-launcher{
-  position:fixed;right:12px;bottom:88px;z-index:40;display:inline-flex;align-items:center;gap:9px;
-  padding:6px 14px 6px 6px;border-radius:999px;border:1.5px solid var(--gold);
+  position:fixed;right:12px;bottom:88px;z-index:40;display:inline-flex;align-items:center;gap:8px;
+  padding:6px 13px 6px 6px;border-radius:999px;border:1.5px solid var(--gold);
   background:linear-gradient(145deg,#0e1d44,#071029);color:#fff;
   box-shadow:0 10px 26px rgba(4,9,24,.55);
   cursor:pointer;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:.02em;
   max-width:calc(100vw - 32px);
   animation:tawkGlow 2s ease-in-out infinite;
 }
+.tawk-launcher::after{
+  content:"";position:absolute;right:18px;bottom:-6px;width:10px;height:10px;
+  background:#071029;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);
+  transform:rotate(45deg);
+}
 .tawk-logo-svg{width:36px;height:28px;flex-shrink:0;display:block}
-.tawk-launcher-label{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.tawk-launcher-label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .tawk-blink-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;flex-shrink:0;animation:tawkDotPulse 1.25s ease-in-out infinite}
 .tawk-blink-text{color:var(--gold-light);animation:tawkLabelBlink 1.35s ease-in-out infinite}
+.tawk-launcher-arrow{display:inline-block;color:var(--gold);font-size:13px;font-weight:900;animation:tawkArrowNudge 1.1s ease-in-out infinite}
 .tawk-unread{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font-size:10.5px;font-weight:900}
 body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;pointer-events:none}
 @keyframes tawkDotPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,.85)}50%{transform:scale(1.22);box-shadow:0 0 0 7px rgba(34,197,94,0)}}
 @keyframes tawkLabelBlink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes tawkArrowNudge{0%,100%{transform:translateX(0);opacity:1}50%{transform:translateX(4px);opacity:.55}}
 @keyframes tawkGlow{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.55),0 10px 26px rgba(4,9,24,.55)}50%{box-shadow:0 0 0 8px rgba(251,191,36,0),0 10px 26px rgba(4,9,24,.55)}}
 @media(min-width:961px){
   .floatbar{display:none}
   .tawk-launcher{bottom:24px;right:24px;padding:7px 16px 7px 7px;font-size:12.5px}
 }
-@media(prefers-reduced-motion:reduce){.tawk-launcher,.tawk-blink-dot,.tawk-blink-text{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.tawk-launcher,.tawk-blink-dot,.tawk-blink-text,.tawk-launcher-arrow{animation:none!important}}
 
 .offer-modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,9,24,.78);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
 .offer-modal{position:relative;background:#fff;color:var(--ink);border-top:5px solid var(--gold);border-radius:20px;max-width:480px;width:100%;padding:18px;text-align:center;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(4,9,24,.45)}
@@ -385,7 +392,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
 @media(max-width:1100px){.navlinks{display:none}.mobile-subnav{display:flex}}
 @media(max-width:960px){.tariffs{grid-template-columns:repeat(2,minmax(0,1fr))}.reviews-track{grid-auto-columns:calc((100% - 16px) / 2)}}
 @media(max-width:768px){
-  .hero{padding:14px 12px 104px}.booking-section{padding:18px 12px 28px}.booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
+  .hero{padding:14px 12px 116px}.booking-section{padding:18px 12px 28px}.booking-body{padding:12px 12px 16px}.field{margin-bottom:8px}
   .city-row .swap-btn{margin-bottom:8px}.route-preview{padding:7px 10px;margin-bottom:8px;font-size:12px}
   .veh-cards{margin-bottom:8px}.btn-book-now{padding:12px;font-size:14px}.note{margin-top:6px;font-size:11.5px}
   .reviews-track{grid-auto-columns:100%}.expert-banner{flex-direction:column;align-items:stretch;text-align:center;padding:18px 16px}
@@ -393,6 +400,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
   .floatbar{left:12px;right:78px;bottom:14px;transform:none;width:auto;justify-content:space-between;padding:7px 10px;gap:6px;z-index:46}
   .floatbar a{width:46px;height:46px}.floatbar a svg{width:21px;height:21px}
   .tawk-launcher{right:12px;bottom:14px;width:56px;height:56px;padding:0;border-radius:50%;justify-content:center;gap:0;z-index:46}
+  .tawk-launcher::after{display:none}
   .tawk-logo-svg{width:38px;height:28px}
   .tawk-launcher-label{display:none}
   .tawk-unread{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;font-size:11px;border:2px solid #071029}
@@ -404,6 +412,8 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
   .hi-item{padding:2px 4px;font-size:9.5px}
   .hi-icon{width:22px;height:22px}.hi-icon svg{width:17px;height:17px}
   .hi-rupee{width:20px;height:20px;font-size:11.5px}
+  .hero-cta-block{max-width:100%}
+  .route-chip{padding:4px 9px;font-size:10.5px}
   .tariffs{grid-template-columns:1fr}.city-row{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:6px}
   .swap-btn{height:34px;width:34px}.city-row input{padding:9px 8px;font-size:12.5px}
   .form-row,.veh-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -821,10 +831,10 @@ const kmMap={
   "Chennai|Dindigul":430,"Dindigul|Coimbatore":155,"Palani|Dindigul":62,"Palani|Tiruchirappalli (Trichy)":165,
   "Palani|Madurai":115,"Palani|Coimbatore":110,"Vedasandur|Tiruchirappalli (Trichy)":105,"Vedasandur|Dindigul":22,
   "Vedasandur|Chennai":410,"Vedasandur|Madurai":85,"Vedasandur|Coimbatore":145,"Chennai|Madurai":460,
-  "Chennai|Coimbatore":505,"Chennai|Tiruchirappalli (Trichy)":330,"Chennai|Salem":345,"Chennai|Kanyakumari":700,
-  "Chennai|Vellore":140,"Tiruchirappalli (Trichy)|Madurai":135,"Tiruchirappalli (Trichy)|Coimbatore":215,
+  "Chennai|Coimbatore":510,"Chennai|Tiruchirappalli (Trichy)":330,"Chennai|Salem":345,"Chennai|Kanyakumari":700,
+  "Chennai|Vellore":140,"Tiruchirappalli (Trichy)|Madurai":135,"Tiruchirappalli (Trichy)|Coimbatore":217,
   "Tiruchirappalli (Trichy)|Salem":140,"Tiruchirappalli (Trichy)|Thanjavur":60,"Tiruchirappalli (Trichy)|Dindigul":100,
-  "Tiruchirappalli (Trichy)|Rameswaram":230,"Madurai|Rameswaram":175,"Madurai|Kodaikanal":115,"Madurai|Coimbatore":215,
+  "Tiruchirappalli (Trichy)|Rameswaram":230,"Madurai|Rameswaram":173,"Madurai|Kodaikanal":115,"Madurai|Coimbatore":215,
   "Madurai|Kanyakumari":245,"Coimbatore|Ooty":85,"Coimbatore|Salem":165,"Coimbatore|Cuddalore":355,
   "Nagercoil|Ramanathapuram":320,"Chennai|Puducherry":155,"Tiruchirappalli (Trichy)|Puducherry":205,
   "Madurai|Puducherry":330,"Coimbatore|Puducherry":390,"Salem|Puducherry":220,"Bengaluru|Puducherry":315,
@@ -896,6 +906,7 @@ $("cityList").innerHTML=cities.map(c=>`<option value="${c}"></option>`).join("")
 function resolveCity(raw){
   const q=String(raw||"").trim().toLowerCase();
   if(!q)return"";
+  if(q==="trichy"||q==="tiruchirappalli")return"Tiruchirappalli (Trichy)";
   const exact=cities.find(c=>c.toLowerCase()===q);
   if(exact)return exact;
   const starts=cities.find(c=>c.toLowerCase().startsWith(q));
@@ -1178,6 +1189,7 @@ renderTariffs("oneway");
   <span class="tawk-launcher-label">
     <span class="tawk-blink-dot" aria-hidden="true"></span>
     <span class="tawk-blink-text">chat here</span>
+    <span class="tawk-launcher-arrow" aria-hidden="true">→</span>
   </span>
   <span class="tawk-unread hidden" id="tawkUnreadBadge">0</span>
 </button>
