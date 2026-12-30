@@ -297,6 +297,19 @@ footer{background:#040918;color:#ffffff;padding:42px 22px 200px;border-top:4px s
 .float-sms .float-circle{background:linear-gradient(145deg,#38bdf8,#1d4ed8)}
 .float-mail .float-circle{background:linear-gradient(145deg,#6366f1,#312e81)}
 
+/* Wave bounce animation for all bottom buttons on both mobile & desktop */
+@keyframes floatWaveBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+.float-item .float-circle{
+  animation:floatWaveBounce 2.2s ease-in-out infinite;
+}
+.float-wa .float-circle{animation-delay:.25s}
+.float-sms .float-circle{animation-delay:.5s}
+.float-mail .float-circle{animation-delay:.75s}
+.float-item:hover .float-circle{animation-play-state:paused}
+
 body:not(.tawk-chat-open) iframe[title*="chat widget"],
 body:not(.tawk-chat-open) .tawk-min-container,
 body:not(.tawk-chat-open) [class*="tawk-bubble"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
