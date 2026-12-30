@@ -197,7 +197,7 @@ section{padding:44px 20px}
 .tariff:hover{transform:translateY(-3px);border-color:var(--gold)}
 .tariff.featured{border:2px solid var(--gold2)}
 .tariff-head{background:linear-gradient(135deg,#0c1d46 0%,var(--navy) 100%);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid var(--gold)}
-.tariff-head-left{flex:1 1 auto}
+.tariff-head-left{flex:1 1 auto;min-width:0}
 .tariff-head h3{font-size:14.5px;font-weight:900;color:#fff;line-height:1.15;text-transform:uppercase}
 .tariff-head .models{color:#cbd5e1;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tariff-rate-pill{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(251,191,36,.16);border:1px solid var(--gold);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:900;color:var(--gold);white-space:nowrap;line-height:1}
@@ -214,7 +214,7 @@ section{padding:44px 20px}
 .tariff-rows li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .tariff-rows li:last-child{border-bottom:0}
 .tariff-rows span{color:var(--muted);font-weight:700}
-.tariff-rows strong{color:var(--navy);font-weight:900;text-align:right;white-space:nowrap}
+.tariff-rows strong{color:var(--navy);font-weight:900;text-align:right;white-space:normal}
 .tariff-book-btn{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--gold2);background:linear-gradient(145deg,var(--gold-light),var(--gold) 52%,var(--gold2));color:var(--navy);font-weight:900;font-size:13px;cursor:pointer;text-transform:uppercase;box-shadow:0 4px 12px rgba(217,119,6,.22)}
 
 .promo-section{background:#f8fafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 20px}
@@ -317,7 +317,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
 @keyframes tawkDotPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,.85)}50%{transform:scale(1.22);box-shadow:0 0 0 7px rgba(34,197,94,0)}}
 @keyframes tawkLabelBlink{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes tawkArrowNudge{0%,100%{transform:translateX(0);opacity:1}50%{transform:translateX(4px);opacity:.55}}
-@keyframes tawkGlow{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.55),0 10px 26px rgba(4,9,24,.55)}50%{box-shadow:0 0 0 8px rgba(251,191,36,0),0 10px 26px rgba(4,9,24,.55)}
+@keyframes tawkGlow{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.55),0 10px 26px rgba(4,9,24,.55)}50%{box-shadow:0 0 0 8px rgba(251,191,36,0),0 10px 26px rgba(4,9,24,.55)}}
 @media(min-width:961px){.floatbar{display:none}.tawk-launcher{bottom:24px;right:24px;padding:7px 16px 7px 7px;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){.tawk-launcher,.tawk-blink-dot,.tawk-blink-text,.tawk-launcher-arrow,.floatbar,.float-circle{animation:none!important}}
 
@@ -365,7 +365,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
   .hi-item{flex-direction:row;justify-content:flex-start;text-align:left;gap:5px;padding:2px 6px;font-size:9px;line-height:1.15}
   .hi-item::after{display:none}.hi-icon{width:18px;height:18px}.hi-icon svg{width:15px;height:15px}.hi-rupee{width:17px;height:17px;font-size:10px}
   .hero-cta-block{max-width:100%}.route-chip{padding:5px 11px;font-size:11px}
-  .tariffs{grid-template-columns:1fr}.tariff-head .models{white-space:normal}
+  .tariffs{grid-template-columns:minmax(0,1fr)}.tariff-head{flex-wrap:nowrap}.tariff-head .models{white-space:normal}
   .city-row{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:6px}
   .swap-btn{height:34px;width:34px}.city-row input{padding:9px 8px;font-size:12.5px}
   .form-row,.veh-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -702,7 +702,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
   </div>
 </div>
 
-<div class="offer-modal-backdrop hidden" id="policyModal">
+<div class="offer-modal-backdrop hidden" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
   <div class="offer-modal policy-modal">
     <h3 id="policyTitle">Privacy Policy</h3>
     <div id="policyBody"></div>
@@ -768,11 +768,9 @@ function attachImageFallbacks(img, candidates, onExhausted){
   const hero = document.querySelector(".hero");
   if(!hero) return;
   const candidates = [
-    "./images/hero-mobile",
+    "./images/hero-mobile.webp",
     "./images/hero-mobile.jpg",
     "./images/hero-mobile.png",
-    "./images/hero-mobile.webp",
-    RAW_IMG_BASE + "hero-mobile",
     RAW_IMG_BASE + "hero-mobile.jpg",
     RAW_IMG_BASE + "hero-mobile.png"
   ];
@@ -1118,7 +1116,7 @@ const showFormWrap=()=>{showError("");$("tripToggle").classList.remove("hidden")
 
 $("bookingForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const p=resolveCity($("pickup").value),d=resolveCity($("drop").value),ph=$("phone").value.trim();
+  const p=resolveCity($("pickup").value),d=resolveCity($("drop").value),ph=$("phone").value.trim().replace(/\D/g,"");
   const nm=$("customerName").value.trim(),trip=$("tripType").value;
   const dt=$("date").value,ret=$("returnDate").value;
   const tm=`${$("timeHour").value}:${$("timeMinute").value} ${$("timePeriod").value}`;
@@ -1126,7 +1124,7 @@ $("bookingForm").addEventListener("submit",e=>{
   if(p===d){showError("Drop city must be different from pickup city.");return;}
   if(trip==="Two-Way Round Trip"&&(!ret||ret<dt)){showError("Please select a valid return date.");return;}
   if(!/^[6-9]\d{9}$/.test(ph)){showError("Enter a valid 10-digit Indian mobile number.");return;}
-  $("pickup").value=p;$("drop").value=d;
+  $("pickup").value=p;$("drop").value=d;$("phone").value=ph;
   showError("");
   const est=getEst(p,d,trip,dt,ret);
   const payload={Booking_Stage:"ESTIMATE",name:nm||"Not provided",from:p,to:d,date:dt,returnDate:ret||"N/A",time:tm,tripType:trip,vehicle:`${est.car.title} (${est.car.models})`,ratePerKm:est.rate,driverBata:est.bata,phone:ph,estimatedFare:est.total};
@@ -1135,11 +1133,16 @@ $("bookingForm").addEventListener("submit",e=>{
   $("confirmSummary").innerHTML=`<div class="simple-est-card"><h4>${p} → ${d}</h4><p style="font-size:12.5px;color:#475569">${trip} · ${dt}${ret?" to "+ret:""} · ${tm}</p><div style="font-size:20px;font-weight:900;margin:6px 0">Estimate: <span style="color:#dc2626">₹${est.total.toLocaleString("en-IN")}</span></div><table class="simple-est-table"><tbody><tr><td>Car Type</td><td>${est.car.title} (${est.car.models})</td></tr><tr><td>Billed Distance</td><td>${est.approx?"~":""}${est.billed} KM (${est.days}d)</td></tr><tr><td>Rate / Km</td><td>₹${est.rate}/km (KM Fare: ₹${est.kmFare.toLocaleString("en-IN")})</td></tr><tr><td>Driver Bata</td><td>₹${est.bata.toLocaleString("en-IN")}</td></tr><tr><td>Toll / Permit / Parking</td><td>Extra at actuals</td></tr></tbody></table>${est.approx?'<p style="font-size:11.5px;color:#b45309;margin-bottom:8px">*Approximate highway KM; final fare as per actual km reading.</p>':""}<button type="button" id="btnConfirmFinal" class="btn-confirm-booking">CONFIRM BOOKING</button></div>`;
   $("tripToggle").classList.add("hidden");$("bookingFormWrap").classList.add("hidden");$("bookingConfirm").classList.remove("hidden");$("bookingBody").classList.add("confirm-open");
   $("book").scrollIntoView({behavior:"smooth",block:"start"});
-  $("btnConfirmFinal").addEventListener("click",()=>{
-    tocTrackAds("form_confirm",est.total);
-    if(WEBHOOK_URL)fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,Booking_Stage:"CONFIRMED"})}).catch(()=>{});
-    $("btnConfirmFinal").textContent="BOOKING CONFIRMED ✓";$("btnConfirmFinal").disabled=true;
-  });
+  const confirmBtn=$("btnConfirmFinal");
+  if(confirmBtn){
+    confirmBtn.addEventListener("click",()=>{
+      confirmBtn.disabled=true;
+      confirmBtn.textContent="CONFIRMING...";
+      tocTrackAds("form_confirm",est.total);
+      if(WEBHOOK_URL)fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,Booking_Stage:"CONFIRMED"})}).catch(()=>{});
+      confirmBtn.textContent="BOOKING CONFIRMED ✓";
+    },{once:true});
+  }
 });
 $("btnNewBooking").addEventListener("click",showFormWrap);
 
