@@ -194,7 +194,6 @@ section{padding:44px 20px}
 
 .tariffs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
 .tariff{background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-/* Uniform borders and no touch-blink across all tariff cards */
 .tariff.featured{border:1.5px solid var(--line)}
 .tariff:hover{border-color:var(--line)}
 .tariff:active,.tariff-book-btn:active{opacity:1}
@@ -297,7 +296,6 @@ footer{background:#040918;color:#ffffff;padding:42px 22px 200px;border-top:4px s
 .float-sms .float-circle{background:linear-gradient(145deg,#38bdf8,#1d4ed8)}
 .float-mail .float-circle{background:linear-gradient(145deg,#6366f1,#312e81)}
 
-/* Wave bounce animation for all bottom buttons on both mobile & desktop */
 @keyframes floatWaveBounce{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-6px)}
@@ -688,7 +686,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
       <a class="footer-row" href="mailto:triponewaycabs@gmail.com"><span class="footer-ico" aria-hidden="true">✉️</span><span>triponewaycabs@gmail.com</span></a>
     </div>
     <hr class="footer-divider">
-    <div class="footer-meta-row"><div>© 2026 <strong>TRIP ONE WAY CABS</strong>. All rights reserved.</div></div>
+    <div class="footer-meta-row"><div>© 2027 <strong>TRIP ONE WAY CABS</strong>. All rights reserved.</div></div>
     <div class="social-row" aria-label="Social media links">
       <a class="social-circle" href="https://wa.me/919585951177?text=Hi%2C%20I%20need%20a%20one-way%20drop%20taxi." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" onclick="tocTrackAds('footer_wa',1.0)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.7zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.3 0-.4.1-.6l.5-.6c.1-.2.1-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1 2.8 1.2 3a11.3 11.3 0 0 0 4.4 3.9c1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"/></svg></a>
       <a class="social-circle" href="https://www.google.com/search?q=TRIP+ONE+WAY+CABS+Trichy" target="_blank" rel="noopener noreferrer" aria-label="Google Reviews"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg></a>
@@ -821,6 +819,30 @@ const extraTnCities=[
 extraTnCities.forEach(c=>{if(!cities.includes(c))cities.push(c);});
 cities.sort((a,b)=>a.localeCompare(b));
 
+const cityAliases={
+  "bangalore":"Bengaluru",
+  "blr":"Bengaluru",
+  "trichy":"Tiruchirappalli (Trichy)",
+  "tiruchirappalli":"Tiruchirappalli (Trichy)",
+  "pondicherry":"Puducherry",
+  "pondy":"Puducherry",
+  "mysore":"Mysuru",
+  "mangalore":"Mangaluru",
+  "calicut":"Kozhikode",
+  "trivandrum":"Thiruvananthapuram",
+  "cochin":"Kochi",
+  "alleppey":"Alappuzha",
+  "tuticorin":"Thoothukudi",
+  "tanjore":"Thanjavur",
+  "kovai":"Coimbatore",
+  "madras":"Chennai",
+  "nellai":"Tirunelveli",
+  "hubli":"Hubballi",
+  "belgaum":"Belagavi",
+  "vizag":"Visakhapatnam",
+  "tumkur":"Tumakuru"
+};
+
 const kmMap={
   "Aruppukkottai|Chennai":505,"Chennai|Dindigul":430,"Dindigul|Coimbatore":155,"Palani|Dindigul":62,"Palani|Tiruchirappalli (Trichy)":165,
   "Palani|Madurai":115,"Palani|Coimbatore":110,"Vedasandur|Tiruchirappalli (Trichy)":105,"Vedasandur|Dindigul":22,
@@ -949,7 +971,7 @@ $("cityList").innerHTML=cities.map(c=>`<option value="${c}"></option>`).join("")
 function resolveCity(raw){
   const q=String(raw||"").trim().toLowerCase();
   if(!q)return"";
-  if(q==="trichy"||q==="tiruchirappalli")return"Tiruchirappalli (Trichy)";
+  if(cityAliases[q])return cityAliases[q];
   const exact=cities.find(c=>c.toLowerCase()===q);
   if(exact)return exact;
   const starts=cities.find(c=>c.toLowerCase().startsWith(q));
@@ -975,7 +997,7 @@ const getEst=(rawP,rawD,trip,start,end)=>{
   const car=list.find(x=>x.key===selectedKey)||list[0];
   const days=isRound?getDays(start,end):1;
   const knownKm=kmMap[`${p}|${d}`]||kmMap[`${d}|${p}`]||null;
-  let baseKm=knownKm,approx=false;
+  let baseKm=knownKm,approx=false,unknown=false;
   if(!baseKm&&cityCoords[p]&&cityCoords[d]){
     const isHill=hillCities.has(p)||hillCities.has(d);
     const straight=haversineKm(cityCoords[p],cityCoords[d]);
@@ -983,12 +1005,15 @@ const getEst=(rawP,rawD,trip,start,end)=>{
     baseKm=Math.max(25,Math.round((straight*factor)/5)*5);
     approx=true;
   }
-  if(!baseKm){baseKm=150;approx=true;}
+  if(!baseKm){
+    unknown=true;
+    return{p,d,car,days,billed:0,rate:car.rate,kmFare:0,bata:isRound?ROUND_TRIP_BATA_PER_DAY*days:ONE_WAY_BATA,total:0,approx:false,unknown,isRound};
+  }
   const rawKm=isRound?baseKm*2:baseKm;
   const billed=Math.max(rawKm,car.minKm*days);
   const kmFare=billed*car.rate;
   const bata=isRound?ROUND_TRIP_BATA_PER_DAY*days:ONE_WAY_BATA;
-  return{p,d,car,days,billed,rate:car.rate,kmFare,bata,total:kmFare+bata,approx,isRound};
+  return{p,d,car,days,billed,rate:car.rate,kmFare,bata,total:kmFare+bata,approx,unknown,isRound};
 };
 
 function showError(msg){const el=$("bookingError");if(!msg){el.textContent="";el.classList.add("hidden");return;}el.textContent=msg;el.classList.remove("hidden");}
@@ -997,8 +1022,13 @@ function updatePreview(){
   const p=resolveCity($("pickup").value),d=resolveCity($("drop").value);
   if(!p||!d||p===d){$("routePreview").classList.add("hidden");return;}
   const est=getEst(p,d,$("tripType").value,$("date").value,$("returnDate").value);
-  $("routePreviewText").textContent=`${est.approx?"~":""}${est.billed} km (${est.days}d) + ₹${est.bata} bata · Est. ₹${est.total.toLocaleString("en-IN")}`;
-  $("routePreviewNote").textContent=est.isRound?"Round Trip":"Zero Return Fare";
+  if(est.unknown){
+    $("routePreviewText").textContent="Distance & fare confirmed on call";
+    $("routePreviewNote").textContent=`₹${est.rate}/km + ₹${est.bata} bata`;
+  }else{
+    $("routePreviewText").textContent=`${est.approx?"~":""}${est.billed} km (${est.days}d) + ₹${est.bata} bata · Est. ₹${est.total.toLocaleString("en-IN")}`;
+    $("routePreviewNote").textContent=est.isRound?"Round Trip":"Zero Return Fare";
+  }
   $("routePreview").classList.remove("hidden");
 }
 
@@ -1148,10 +1178,13 @@ $("bookingForm").addEventListener("submit",e=>{
   $("pickup").value=p;$("drop").value=d;$("phone").value=ph;
   showError("");
   const est=getEst(p,d,trip,dt,ret);
-  const payload={Booking_Stage:"ESTIMATE",name:nm||"Not provided",from:p,to:d,date:dt,returnDate:ret||"N/A",time:tm,tripType:trip,vehicle:`${est.car.title} (${est.car.models})`,ratePerKm:est.rate,driverBata:est.bata,phone:ph,estimatedFare:est.total};
-  tocTrackAds("form_estimate",est.total);
+  const payload={Booking_Stage:"ESTIMATE",name:nm||"Not provided",from:p,to:d,date:dt,returnDate:ret||"N/A",time:tm,tripType:trip,vehicle:`${est.car.title} (${est.car.models})`,ratePerKm:est.rate,driverBata:est.bata,phone:ph,estimatedFare:est.unknown?"On Call":est.total};
+  tocTrackAds("form_estimate",est.unknown?1.0:est.total);
   if(WEBHOOK_URL)fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).catch(()=>{});
-  $("confirmSummary").innerHTML=`<div class="simple-est-card"><h4>${p} → ${d}</h4><p style="font-size:12.5px;color:#475569">${trip} · ${dt}${ret?" to "+ret:""} · ${tm}</p><div style="font-size:20px;font-weight:900;margin:6px 0">Estimate: <span style="color:#dc2626">₹${est.total.toLocaleString("en-IN")}</span></div><table class="simple-est-table"><tbody><tr><td>Car Type</td><td>${est.car.title} (${est.car.models})</td></tr><tr><td>Billed Distance</td><td>${est.approx?"~":""}${est.billed} KM (${est.days}d)</td></tr><tr><td>Rate / Km</td><td>₹${est.rate}/km (KM Fare: ₹${est.kmFare.toLocaleString("en-IN")})</td></tr><tr><td>Driver Bata</td><td>₹${est.bata.toLocaleString("en-IN")}</td></tr><tr><td>Toll / Permit / Parking</td><td>Extra at actuals</td></tr></tbody></table>${est.approx?'<p style="font-size:11.5px;color:#b45309;margin-bottom:8px">*Approximate highway KM; final fare as per actual km reading.</p>':""}<button type="button" id="btnConfirmFinal" class="btn-confirm-booking">CONFIRM BOOKING</button></div>`;
+  const fareDisplay=est.unknown?"On Call":`₹${est.total.toLocaleString("en-IN")}`;
+  const distDisplay=est.unknown?"Confirmed on call":`${est.approx?"~":""}${est.billed} KM (${est.days}d)`;
+  const kmFareDisplay=est.unknown?"Confirmed on call":`₹${est.kmFare.toLocaleString("en-IN")}`;
+  $("confirmSummary").innerHTML=`<div class="simple-est-card"><h4>${p} → ${d}</h4><p style="font-size:12.5px;color:#475569">${trip} · ${dt}${ret?" to "+ret:""} · ${tm}</p><div style="font-size:20px;font-weight:900;margin:6px 0">Estimate: <span style="color:#dc2626">${fareDisplay}</span></div><table class="simple-est-table"><tbody><tr><td>Car Type</td><td>${est.car.title} (${est.car.models})</td></tr><tr><td>Billed Distance</td><td>${distDisplay}</td></tr><tr><td>Rate / Km</td><td>₹${est.rate}/km (KM Fare: ${kmFareDisplay})</td></tr><tr><td>Driver Bata</td><td>₹${est.bata.toLocaleString("en-IN")}</td></tr><tr><td>Toll / Permit / Parking</td><td>Extra at actuals</td></tr></tbody></table>${est.approx?'<p style="font-size:11.5px;color:#b45309;margin-bottom:8px">*Approximate highway KM; final fare as per actual km reading.</p>':""}<button type="button" id="btnConfirmFinal" class="btn-confirm-booking">CONFIRM BOOKING</button></div>`;
   $("tripToggle").classList.add("hidden");$("bookingFormWrap").classList.add("hidden");$("bookingConfirm").classList.remove("hidden");$("bookingBody").classList.add("confirm-open");
   $("book").scrollIntoView({behavior:"smooth",block:"start"});
   const confirmBtn=$("btnConfirmFinal");
@@ -1159,7 +1192,7 @@ $("bookingForm").addEventListener("submit",e=>{
     confirmBtn.addEventListener("click",()=>{
       confirmBtn.disabled=true;
       confirmBtn.textContent="CONFIRMING...";
-      tocTrackAds("form_confirm",est.total);
+      tocTrackAds("form_confirm",est.unknown?1.0:est.total);
       if(WEBHOOK_URL)fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,Booking_Stage:"CONFIRMED"})}).catch(()=>{});
       confirmBtn.textContent="BOOKING CONFIRMED ✓";
     },{once:true});
