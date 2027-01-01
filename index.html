@@ -300,9 +300,7 @@ footer{background:#040918;color:#ffffff;padding:42px 22px 200px;border-top:4px s
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-6px)}
 }
-.float-item .float-circle{
-  animation:floatWaveBounce 2.2s ease-in-out infinite;
-}
+.float-item .float-circle{animation:floatWaveBounce 2.2s ease-in-out infinite}
 .float-wa .float-circle{animation-delay:.25s}
 .float-sms .float-circle{animation-delay:.5s}
 .float-mail .float-circle{animation-delay:.75s}
@@ -325,16 +323,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
 @keyframes tawkDotPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,.85)}50%{transform:scale(1.22);box-shadow:0 0 0 7px rgba(34,197,94,0)}}
 
 @media(min-width:961px){
-  .floatbar{
-    display:flex;
-    left:24px;
-    right:auto;
-    bottom:24px;
-    transform:none;
-    width:auto;
-    padding:8px 14px;
-    gap:12px;
-  }
+  .floatbar{display:flex;left:24px;right:auto;bottom:24px;transform:none;width:auto;padding:8px 14px;gap:12px}
   .float-circle{width:44px;height:44px}
   .tawk-launcher{bottom:24px;right:24px;padding:7px 16px 7px 7px;font-size:12.5px}
 }
@@ -489,7 +478,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
   <div class="hero-stack">
     <div class="hero-content">
       <div class="hero-offer-row">
-        <button type="button" class="offer-pill-red" id="floatingOfferBtn">🏷️ ₹1/km Discount Offer</button>
+        <button type="button" class="offer-pill-red" id="floatingOfferBtn">🏷️ ₹1/km Discount Offer (On Final Bill)</button>
       </div>
       <h1>Pay Only For One Way.<br>Travel With <span>Comfort.</span></h1>
       <p class="hero-copy">Tamil Nadu, Puducherry, Kerala, Karnataka &amp; Andhra Pradesh</p>
@@ -544,8 +533,6 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
       <div id="bookingFormWrap">
         <form id="bookingForm">
           <input type="hidden" id="tripType" value="One-Way Drop">
-          <input type="hidden" id="cabKey" value="sedan">
-          <input type="hidden" id="cabType" value="SEDAN (Swift, Aura, Tigor, Zest)">
           <div class="section-kicker">Where are you going?</div>
           <div class="city-row">
             <div class="field"><label for="pickup">Pickup location *</label><input id="pickup" name="pickup" type="text" list="cityList" autocomplete="off" placeholder="Type pickup city" required></div>
@@ -582,7 +569,7 @@ body.input-focused .tawk-launcher,body.input-focused .floatbar{opacity:.15;point
           </div>
           <div id="bookingError" class="error-msg hidden"></div>
           <button class="btn btn-book-now" type="submit">📅 BOOK NOW →</button>
-          <p class="note">Includes driver bata. Pay directly to driver. Toll, permit &amp; parking extra.</p>
+          <p class="note">Estimate includes driver bata (₹400 one-way · ₹500/day round trip). Toll, permit &amp; parking extra.</p>
         </form>
       </div>
       <div id="bookingConfirm" class="confirm-box hidden">
@@ -820,27 +807,10 @@ extraTnCities.forEach(c=>{if(!cities.includes(c))cities.push(c);});
 cities.sort((a,b)=>a.localeCompare(b));
 
 const cityAliases={
-  "bangalore":"Bengaluru",
-  "blr":"Bengaluru",
-  "trichy":"Tiruchirappalli (Trichy)",
-  "tiruchirappalli":"Tiruchirappalli (Trichy)",
-  "pondicherry":"Puducherry",
-  "pondy":"Puducherry",
-  "mysore":"Mysuru",
-  "mangalore":"Mangaluru",
-  "calicut":"Kozhikode",
-  "trivandrum":"Thiruvananthapuram",
-  "cochin":"Kochi",
-  "alleppey":"Alappuzha",
-  "tuticorin":"Thoothukudi",
-  "tanjore":"Thanjavur",
-  "kovai":"Coimbatore",
-  "madras":"Chennai",
-  "nellai":"Tirunelveli",
-  "hubli":"Hubballi",
-  "belgaum":"Belagavi",
-  "vizag":"Visakhapatnam",
-  "tumkur":"Tumakuru"
+  "bangalore":"Bengaluru","blr":"Bengaluru","trichy":"Tiruchirappalli (Trichy)","tiruchirappalli":"Tiruchirappalli (Trichy)",
+  "pondicherry":"Puducherry","pondy":"Puducherry","mysore":"Mysuru","mangalore":"Mangaluru","calicut":"Kozhikode",
+  "trivandrum":"Thiruvananthapuram","cochin":"Kochi","alleppey":"Alappuzha","tuticorin":"Thoothukudi","tanjore":"Thanjavur",
+  "kovai":"Coimbatore","madras":"Chennai","nellai":"Tirunelveli","hubli":"Hubballi","belgaum":"Belagavi","vizag":"Visakhapatnam","tumkur":"Tumakuru"
 };
 
 const kmMap={
@@ -892,10 +862,7 @@ const cityCoords={
   "Dharwad":[15.4589,75.0078],"Belagavi":[15.8497,74.4977],"Manipal":[13.3524,74.7928],"Udupi":[13.3409,74.7421],
   "Chikkamagaluru":[13.3161,75.7720],"Tumakuru":[13.3392,77.1140],
   "Tirupati":[13.6288,79.4192],"Vijayawada":[16.5062,80.6480],"Visakhapatnam":[17.6868,83.2185],"Nellore":[14.4426,79.9865],
-  "Guntur":[16.3067,80.4365],"Kurnool":[15.8281,78.0373],"Rajahmundry":[17.0005,81.8040],"Anantapur":[14.6819,77.6006]
-};
-
-Object.assign(cityCoords,{
+  "Guntur":[16.3067,80.4365],"Kurnool":[15.8281,78.0373],"Rajahmundry":[17.0005,81.8040],"Anantapur":[14.6819,77.6006],
   "Adirampattinam":[10.3357,79.3831],"Alangudi":[10.3636,78.9722],"Ambasamudram":[8.7089,77.4526],
   "Annamalai Nagar":[11.3917,79.7139],"Aranthangi":[10.1714,78.9956],"Arcot":[12.9056,79.3192],
   "Arni":[12.6699,79.2856],"Aruppukkottai":[9.5084,78.0961],"Attur":[11.5947,78.6003],
@@ -940,7 +907,7 @@ Object.assign(cityCoords,{
   "Vadipatti":[10.0858,77.9617],"Valangaiman":[10.8867,79.3833],"Valparai":[10.3269,76.9511],
   "Vandavasi":[12.5050,79.6050],"Vedaranyam":[10.3714,79.8506],"Vellakoil":[10.9333,77.7167],
   "Vikramasingapuram":[8.7033,77.3267],"Viralimalai":[10.6019,78.5519],"Walajapet":[12.9275,79.3667]
-});
+};
 
 const hillCities = new Set(["Ooty","Coonoor","Kotagiri","Kodaikanal","Munnar","Yercaud","Valparai","Wayanad","Chikkamagaluru","Gudalur (Nilgiris)"]);
 
@@ -1043,8 +1010,6 @@ function renderBookingCards(){
   const list=tariffData[activeMode];
   if(!list.some(x=>x.key===selectedKey))selectedKey=list[0].key;
   const current=list.find(x=>x.key===selectedKey)||list[0];
-  $("cabKey").value=current.key;
-  $("cabType").value=`${current.title} (${current.models})`;
   $("selectedVehSummary").textContent=`${current.title} · ${current.models}`;
   $("selectedVehRatePill").textContent=`₹${current.rate}/km`;
   $("bookingVehCards").innerHTML=list.map(item=>`
@@ -1158,6 +1123,12 @@ $("btnSwapCities").addEventListener("click",()=>{const a=$("pickup").value,b=$("
 });
 ["date","returnDate"].forEach(id=>$(id).addEventListener("change",()=>{if($("date").value)$("returnDate").min=$("date").value;showError("");updatePreview();}));
 
+$("phone").addEventListener("input",e=>{
+  let digits=e.target.value.replace(/\D/g,"");
+  if(digits.startsWith("91")&&digits.length>10)digits=digits.slice(2);
+  e.target.value=digits.slice(0,10);
+});
+
 document.querySelectorAll("#bookingForm input, #bookingForm select").forEach(el=>{
   el.addEventListener("focus",()=>{if(window.innerWidth<=768)document.body.classList.add("input-focused");});
   el.addEventListener("blur",()=>{setTimeout(()=>document.body.classList.remove("input-focused"),120);});
@@ -1253,7 +1224,7 @@ renderTariffs("oneway");
 })();
 </script>
 
-<button type="button" class="tawk-launcher" id="tawkCustomLauncher" aria-label="chat here">
+<button type="button" class="tawk-launcher" id="tawkCustomLauncher" aria-label="Chat Here">
   <svg class="tawk-logo-svg" viewBox="0 0 128 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <linearGradient id="tawkWing" x1="4" y1="16" x2="124" y2="66" gradientUnits="userSpaceOnUse">
@@ -1275,7 +1246,7 @@ renderTariffs("oneway");
   </svg>
   <span class="tawk-launcher-label">
     <span class="tawk-blink-dot" aria-hidden="true"></span>
-    <span class="tawk-blink-text">chat here</span>
+    <span class="tawk-blink-text">Chat Here</span>
     <span class="tawk-launcher-arrow" aria-hidden="true">→</span>
   </span>
   <span class="tawk-unread hidden" id="tawkUnreadBadge">0</span>
@@ -1335,7 +1306,11 @@ renderTariffs("oneway");
         isOpen = true;
         if (badgeEl) badgeEl.classList.add("hidden");
       } else {
-        window.location.href = "tel:+919585951177";
+        var lbl = launcher.querySelector(".tawk-blink-text");
+        if (lbl) {
+          lbl.textContent = "Loading...";
+          setTimeout(function(){ lbl.textContent = "Chat Here"; }, 2000);
+        }
       }
     });
   }
